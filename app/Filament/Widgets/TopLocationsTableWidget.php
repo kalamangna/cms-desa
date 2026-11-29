@@ -56,7 +56,7 @@ class TopLocationsTableWidget extends BaseWidget
                 VisitorLog::query()
                     ->select(
                         DB::raw('min(id) as id'),
-                        DB::raw("COALESCE(city, 'Lokal / Tidak Terdeteksi') as city_name"),
+                        DB::raw("COALESCE(city, 'Lokal atau Tidak Terdeteksi') as city_name"),
                         DB::raw("{$regionSql} as region_name"),
                         DB::raw("COALESCE(country, 'Indonesia') as country_name"),
                         DB::raw('count(distinct ip_hash) as unique_visitors'),
@@ -68,7 +68,7 @@ class TopLocationsTableWidget extends BaseWidget
             )
             ->columns([
                 Tables\Columns\TextColumn::make('city_name')
-                    ->label('Kota / Kabupaten')
+                    ->label('Kota atau Kabupaten')
                     ->searchable()
                     ->sortable()
                     ->weight('bold'),
@@ -91,7 +91,7 @@ class TopLocationsTableWidget extends BaseWidget
                     ->color('info'),
 
                 Tables\Columns\TextColumn::make('total_views')
-                    ->label('Total Dilihat (Views)')
+                    ->label('Total Kunjungan')
                     ->numeric()
                     ->sortable()
                     ->badge()

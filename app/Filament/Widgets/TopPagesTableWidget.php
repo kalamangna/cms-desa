@@ -35,7 +35,7 @@ class TopPagesTableWidget extends BaseWidget
                     ->url(fn ($record) => $record->url, true),
 
                 Tables\Columns\TextColumn::make('total_views')
-                    ->label('Total Dilihat (Views)')
+                    ->label('Total Kunjungan')
                     ->numeric()
                     ->sortable()
                     ->badge()

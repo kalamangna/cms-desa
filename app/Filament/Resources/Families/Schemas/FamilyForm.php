@@ -33,20 +33,20 @@ class FamilyForm
                                     ->schema([
                                         Grid::make(2)
                                             ->schema([
-                                                TextInput::make('kk_number')->label('Nomor Kartu Keluarga (KK)')
-                                                    ->placeholder('Contoh: 7306011203040001')
+                                                TextInput::make('kk_number')->label('Nomor Kartu Keluarga')
+                                                    ->placeholder('16 digit nomor KK')
                                                     ->helperText('Nomor KK 16 digit sesuai dokumen resmi.')
                                                     ->required()
                                                     ->unique(ignoreRecord: true),
                                                 TextInput::make('head_name')->label('Nama Kepala Keluarga')
-                                                    ->placeholder('Contoh: Andi Muhammad')
+                                                    ->placeholder('Andi Muhammad')
                                                     ->helperText('Nama lengkap Kepala Keluarga.')
                                                     ->required(),
                                                 TextInput::make('head_nik')->label('NIK Kepala Keluarga')
-                                                    ->placeholder('Contoh: 7306010506800001')
-                                                    ->helperText('NIK 16 digit Kepala Keluarga (opsional).'),
-                                                TextInput::make('family_member_count')->label('Jumlah Anggota Keluarga (Tinggal Bersama)')
-                                                    ->placeholder('Contoh: 4')
+                                                    ->placeholder('16 digit NIK')
+                                                    ->helperText('NIK 16 digit Kepala Keluarga, opsional.'),
+                                                TextInput::make('family_member_count')->label('Jumlah Anggota Keluarga')
+                                                    ->placeholder('4')
                                                     ->helperText('Total anggota tinggal dalam satu rumah.')
                                                     ->numeric()
                                                     ->default(1),
@@ -65,10 +65,10 @@ class FamilyForm
                                                     ->searchable()
                                                     ->preload(),
                                                 TextInput::make('rt')->label('RT')
-                                                    ->placeholder('Contoh: 001')
+                                                    ->placeholder('001')
                                                     ->helperText('Nomor RT.'),
                                                 TextInput::make('rw')->label('RW')
-                                                    ->placeholder('Contoh: 002')
+                                                    ->placeholder('002')
                                                     ->helperText('Nomor RW.'),
                                                 Select::make('address_matches_kk')->label('Alamat Sesuai KK?')
                                                     ->placeholder('Pilih Kesesuaian')
@@ -80,8 +80,8 @@ class FamilyForm
                                                     ->formatStateUsing(fn ($state) => $state ? 1 : 0),
                                             ]),
                                         Textarea::make('address')->label('Alamat Lengkap')
-                                            ->placeholder('Contoh: Jl. Poros Desa No. 12, Dusun Karawa')
-                                            ->helperText('Alamat rumah/domisili tempat tinggal keluarga.')
+                                            ->placeholder('Jl. Poros Desa No. 12, Dusun Karawa')
+                                            ->helperText('Alamat rumah tempat tinggal keluarga.')
                                             ->columnSpanFull(),
                                     ]),
                             ]),
@@ -119,34 +119,34 @@ class FamilyForm
                                                         'Tidak Punya' => 'Tidak Punya',
                                                     ])
                                                     ->searchable(),
-                                                TextInput::make('floor_area')->label('Luas Lantai Bangunan (m²)')
-                                                    ->placeholder('Contoh: 72')
-                                                    ->helperText('Estimasi luas lantai (meter persegi).')
+                                                TextInput::make('floor_area')->label('Luas Lantai Bangunan')
+                                                    ->placeholder('72')
+                                                    ->helperText('Estimasi luas lantai dalam meter persegi.')
                                                     ->numeric(),
                                             ]),
                                     ]),
 
-                                Section::make('Biaya Sewa / Kontrak')
+                                Section::make('Biaya Sewa dan Kontrak')
                                     ->description('Estimasi biaya sewa atau kontrak.')
                                     ->schema([
                                         Grid::make(3)
                                             ->schema([
-                                                TextInput::make('rental_estimate')->label('Perkiraan Sewa Sebulan (Rp)')
-                                                    ->placeholder('Contoh: 500000')
+                                                TextInput::make('rental_estimate')->label('Perkiraan Sewa Sebulan')
+                                                    ->placeholder('500000')
                                                     ->helperText('Biaya estimasi sewa per bulan.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp'),
-                                                TextInput::make('rental_free_estimate')->label('Estimasi Bebas Sewa / Lainnya (Rp)')
-                                                    ->placeholder('Contoh: 0')
+                                                TextInput::make('rental_free_estimate')->label('Estimasi Bebas Sewa')
+                                                    ->placeholder('0')
                                                     ->helperText('Estimasi nilai jika berstatus bebas sewa.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp'),
-                                                TextInput::make('rental_contract_value')->label('Nilai Kontrak Total (Rp)')
-                                                    ->placeholder('Contoh: 6000000')
+                                                TextInput::make('rental_contract_value')->label('Nilai Kontrak Total')
+                                                    ->placeholder('6000000')
                                                     ->helperText('Nilai total kesepakatan kontrak.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp'),
                                             ]),
                                     ]),
 
-                                Section::make('Material Bangunan (Bahan Terluas)')
+                                Section::make('Material Bangunan Utama')
                                     ->description('Bahan konstruksi lantai, dinding, atap.')
                                     ->schema([
                                         Grid::make(3)
@@ -269,7 +269,7 @@ class FamilyForm
                                                         'Bukan Listrik' => 'Bukan Listrik',
                                                     ])->searchable(),
                                                 TextInput::make('electricity_id')->label('ID Pelanggan PLN')
-                                                    ->placeholder('Contoh: 53123456789')
+                                                    ->placeholder('53123456789')
                                                     ->helperText('Nomor ID Meteran PLN.'),
                                                 Select::make('electricity_power_meter_1')->label('Daya Listrik Meteran 1')
                                                     ->placeholder('Pilih Daya Listrik')
@@ -320,16 +320,16 @@ class FamilyForm
                                     ]),
 
                                 Section::make('Pengeluaran Utilitas')
-                                    ->description('Biaya listrik dan pulsa/internet.')
+                                    ->description('Biaya listrik dan pulsa atau internet.')
                                     ->schema([
                                         Grid::make(2)
                                             ->schema([
-                                                TextInput::make('electricity_cost')->label('Pengeluaran Listrik Sebulan (Rp)')
-                                                    ->placeholder('Contoh: 150000')
-                                                    ->helperText('Tagihan/token listrik rata-rata sebulan.')
+                                                TextInput::make('electricity_cost')->label('Pengeluaran Listrik Sebulan')
+                                                    ->placeholder('150000')
+                                                    ->helperText('Tagihan dan token listrik rata-rata sebulan.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp'),
-                                                TextInput::make('internet_cost')->label('Pengeluaran Pulsa / Internet Sebulan (Rp)')
-                                                    ->placeholder('Contoh: 100000')
+                                                TextInput::make('internet_cost')->label('Pengeluaran Pulsa dan Internet Sebulan')
+                                                    ->placeholder('100000')
                                                     ->helperText('Pulsa dan kuota internet rata-rata sebulan.')
                                                     ->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp'),
                                             ]),
@@ -344,12 +344,12 @@ class FamilyForm
                                     ->schema([
                                         Grid::make(3)
                                             ->schema([
-                                                TextInput::make('gas_3kg_count')->label('Tabung Gas 3 kg (Jumlah)')->placeholder('0')->helperText('Jumlah tabung gas LPG 3kg.')->numeric()->default(0),
-                                                TextInput::make('gas_5kg_count')->label('Tabung Gas >5.5 kg (Jumlah)')->placeholder('0')->helperText('Jumlah tabung gas >5.5kg.')->numeric()->default(0),
-                                                TextInput::make('refrigerator_count')->label('Lemari Es / Kulkas (Jumlah)')->placeholder('0')->helperText('Jumlah unit kulkas.')->numeric()->default(0),
-                                                TextInput::make('ac_count')->label('AC (Jumlah)')->placeholder('0')->helperText('Jumlah unit pendingin ruangan AC.')->numeric()->default(0),
-                                                TextInput::make('jewelry_count')->label('Emas / Perhiasan (Jumlah)')->placeholder('0')->helperText('Jumlah gram/unit perhiasan emas.')->numeric()->default(0),
-                                                TextInput::make('computer_count')->label('Laptop / PC / Tablet (Jumlah)')->placeholder('0')->helperText('Jumlah perangkat komputer.')->numeric()->default(0),
+                                                TextInput::make('gas_3kg_count')->label('Tabung Gas 3 kg')->placeholder('0')->helperText('Jumlah tabung gas LPG 3kg.')->numeric()->default(0),
+                                                TextInput::make('gas_5kg_count')->label('Tabung Gas lebih dari 5.5 kg')->placeholder('0')->helperText('Jumlah tabung gas >5.5kg.')->numeric()->default(0),
+                                                TextInput::make('refrigerator_count')->label('Lemari Es')->placeholder('0')->helperText('Jumlah unit kulkas.')->numeric()->default(0),
+                                                TextInput::make('ac_count')->label('AC')->placeholder('0')->helperText('Jumlah unit pendingin ruangan AC.')->numeric()->default(0),
+                                                TextInput::make('jewelry_count')->label('Emas dan Perhiasan')->placeholder('0')->helperText('Jumlah gram atau unit perhiasan emas.')->numeric()->default(0),
+                                                TextInput::make('computer_count')->label('Laptop dan Tablet')->placeholder('0')->helperText('Jumlah perangkat komputer.')->numeric()->default(0),
                                             ]),
                                     ]),
 
@@ -358,10 +358,10 @@ class FamilyForm
                                     ->schema([
                                         Grid::make(2)
                                             ->schema([
-                                                TextInput::make('motorcycle_count')->label('Sepeda Motor (Jumlah)')->placeholder('0')->helperText('Jumlah unit sepeda motor.')->numeric()->default(0),
-                                                TextInput::make('motorcycle_value')->label('Total Nilai Aset Motor (Rp)')->placeholder('Contoh: 15000000')->helperText('Estimasi nilai taksiran motor.')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
-                                                TextInput::make('car_count')->label('Mobil (Jumlah)')->placeholder('0')->helperText('Jumlah unit mobil.')->numeric()->default(0),
-                                                TextInput::make('car_value')->label('Total Nilai Aset Mobil (Rp)')->placeholder('Contoh: 100000000')->helperText('Estimasi nilai taksiran mobil.')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
+                                                TextInput::make('motorcycle_count')->label('Sepeda Motor')->placeholder('0')->helperText('Jumlah unit sepeda motor.')->numeric()->default(0),
+                                                TextInput::make('motorcycle_value')->label('Total Nilai Aset Motor')->placeholder('15000000')->helperText('Estimasi nilai taksiran motor.')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
+                                                TextInput::make('car_count')->label('Mobil')->placeholder('0')->helperText('Jumlah unit mobil.')->numeric()->default(0),
+                                                TextInput::make('car_value')->label('Total Nilai Aset Mobil')->placeholder('100000000')->helperText('Estimasi nilai taksiran mobil.')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                             ]),
                                     ]),
 
@@ -370,10 +370,10 @@ class FamilyForm
                                     ->schema([
                                         Grid::make(2)
                                             ->schema([
-                                                TextInput::make('other_land_count')->label('Tanah Lain Dimiliki (Jumlah)')->placeholder('0')->helperText('Jumlah bidang tanah lain.')->numeric()->default(0),
-                                                TextInput::make('other_land_value')->label('Total Nilai Jual Tanah (Rp)')->placeholder('Contoh: 50000000')->helperText('Estimasi nilai jual tanah.')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
-                                                TextInput::make('other_building_count')->label('Bangunan Lain Dimiliki (Jumlah)')->placeholder('0')->helperText('Jumlah unit bangunan lain.')->numeric()->default(0),
-                                                TextInput::make('other_building_value')->label('Total Nilai Jual Bangunan (Rp)')->placeholder('Contoh: 75000000')->helperText('Estimasi nilai jual bangunan.')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
+                                                TextInput::make('other_land_count')->label('Tanah Lain Dimiliki')->placeholder('0')->helperText('Jumlah bidang tanah lain.')->numeric()->default(0),
+                                                TextInput::make('other_land_value')->label('Total Nilai Jual Tanah')->placeholder('50000000')->helperText('Estimasi nilai jual tanah.')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
+                                                TextInput::make('other_building_count')->label('Bangunan Lain Dimiliki')->placeholder('0')->helperText('Jumlah unit bangunan lain.')->numeric()->default(0),
+                                                TextInput::make('other_building_value')->label('Total Nilai Jual Bangunan')->placeholder('75000000')->helperText('Estimasi nilai jual bangunan.')->numeric()->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))->stripCharacters('.')->prefix('Rp')->default(0),
                                             ]),
                                     ]),
 
@@ -383,7 +383,7 @@ class FamilyForm
                                         Grid::make(3)
                                             ->schema([
                                                 TextInput::make('cow_count')->label('Jumlah Sapi')->placeholder('0')->helperText('Ekor sapi.')->numeric()->default(0),
-                                                TextInput::make('goat_count')->label('Jumlah Kambing / Domba')->placeholder('0')->helperText('Ekor kambing/domba.')->numeric()->default(0),
+                                                TextInput::make('goat_count')->label('Jumlah Kambing dan Domba')->placeholder('0')->helperText('Ekor kambing dan domba.')->numeric()->default(0),
                                                 TextInput::make('buffalo_count')->label('Jumlah Kerbau')->placeholder('0')->helperText('Ekor kerbau.')->numeric()->default(0),
                                             ]),
                                     ]),
@@ -442,7 +442,7 @@ class FamilyForm
                                                             return new HtmlString('<a href="'.e($url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-50 text-primary-700 dark:bg-primary-950 dark:text-primary-300 border border-primary-200 dark:border-primary-800 font-medium hover:bg-primary-100 transition-colors">🔗 Buka Foto di Google Drive ↗</a>');
                                                         }
 
-                                                        return new HtmlString('<a href="'.asset('storage/'.$url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium hover:bg-emerald-100 transition-colors">🖼️ Lihat Foto Lokal ↗</a>');
+                                                        return new HtmlString('<a href="'.asset('storage/'.$url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium hover:bg-emerald-100 transition-colors"><x-filament::icon icon="heroicon-o-eye" class="h-5 w-5 mr-1"/> Lihat Foto Lokal ↗</a>');
                                                     }),
 
                                                 Placeholder::make('photo_living_room_drive')
@@ -456,7 +456,7 @@ class FamilyForm
                                                             return new HtmlString('<a href="'.e($url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-50 text-primary-700 dark:bg-primary-950 dark:text-primary-300 border border-primary-200 dark:border-primary-800 font-medium hover:bg-primary-100 transition-colors">🔗 Buka Foto di Google Drive ↗</a>');
                                                         }
 
-                                                        return new HtmlString('<a href="'.asset('storage/'.$url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium hover:bg-emerald-100 transition-colors">🖼️ Lihat Foto Lokal ↗</a>');
+                                                        return new HtmlString('<a href="'.asset('storage/'.$url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium hover:bg-emerald-100 transition-colors"><x-filament::icon icon="heroicon-o-eye" class="h-5 w-5 mr-1"/> Lihat Foto Lokal ↗</a>');
                                                     }),
 
                                                 Placeholder::make('photo_bathroom_drive')
@@ -470,7 +470,7 @@ class FamilyForm
                                                             return new HtmlString('<a href="'.e($url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-50 text-primary-700 dark:bg-primary-950 dark:text-primary-300 border border-primary-200 dark:border-primary-800 font-medium hover:bg-primary-100 transition-colors">🔗 Buka Foto di Google Drive ↗</a>');
                                                         }
 
-                                                        return new HtmlString('<a href="'.asset('storage/'.$url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium hover:bg-emerald-100 transition-colors">🖼️ Lihat Foto Lokal ↗</a>');
+                                                        return new HtmlString('<a href="'.asset('storage/'.$url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium hover:bg-emerald-100 transition-colors"><x-filament::icon icon="heroicon-o-eye" class="h-5 w-5 mr-1"/> Lihat Foto Lokal ↗</a>');
                                                     }),
 
                                                 Placeholder::make('photo_kk_drive')
@@ -484,12 +484,12 @@ class FamilyForm
                                                             return new HtmlString('<a href="'.e($url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-50 text-primary-700 dark:bg-primary-950 dark:text-primary-300 border border-primary-200 dark:border-primary-800 font-medium hover:bg-primary-100 transition-colors">🔗 Buka Foto di Google Drive ↗</a>');
                                                         }
 
-                                                        return new HtmlString('<a href="'.asset('storage/'.$url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium hover:bg-emerald-100 transition-colors">🖼️ Lihat Foto Lokal ↗</a>');
+                                                        return new HtmlString('<a href="'.asset('storage/'.$url).'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium hover:bg-emerald-100 transition-colors"><x-filament::icon icon="heroicon-o-eye" class="h-5 w-5 mr-1"/> Lihat Foto Lokal ↗</a>');
                                                     }),
                                             ]),
                                     ]),
 
-                                Section::make('Unggah / Ganti Foto')
+                                Section::make('Unggah atau Ganti Foto')
                                     ->description('Upload foto baru pengganti.')
                                     ->schema([
                                         Grid::make(2)
@@ -505,12 +505,12 @@ class FamilyForm
                                                     ->image()
                                                     ->imageResizeTargetWidth(1200),
                                                 FileUpload::make('photo_bathroom')->label('Foto Kamar Mandi')
-                                                    ->helperText('Unggah foto fasilitas mck/kamar mandi.')
+                                                    ->helperText('Unggah foto fasilitas kamar mandi.')
                                                     ->directory('families/photos')
                                                     ->image()
                                                     ->imageResizeTargetWidth(1200),
                                                 FileUpload::make('photo_kk')->label('Foto Kartu Keluarga')
-                                                    ->helperText('Foto Kartu Keluarga (KK) resmi.')
+                                                    ->helperText('Foto Kartu Keluarga resmi.')
                                                     ->directory('families/photos')
                                                     ->image()
                                                     ->imageResizeTargetWidth(1200),

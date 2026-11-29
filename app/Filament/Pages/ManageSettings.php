@@ -80,7 +80,7 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_name')
                                     ->label('Nama Desa')
-                                    ->placeholder('Contoh: Tompobulu')
+                                    ->placeholder('Tompobulu')
                                     ->helperText('Nama resmi desa, tanpa kata "Desa".')
                                     ->columnSpanFull(),
                                 Grid::make(3)
@@ -101,9 +101,9 @@ class ManageSettings extends Page implements HasForms
                                             ->preload()
                                             ->live(),
                                         Select::make('regency_name')
-                                            ->label('Kabupaten/Kota')
-                                            ->placeholder('Pilih Kabupaten/Kota')
-                                            ->helperText('Pilih kabupaten/kota desa.')
+                                            ->label('Kabupaten atau Kota')
+                                            ->placeholder('Pilih Kabupaten atau Kota')
+                                            ->helperText('Pilih kabupaten atau kota desa.')
                                             ->options(function (Get $get) {
                                                 $opts = $get('province_name') ? self::getRegencies($get('province_name')) : [];
                                                 if ($val = $get('regency_name')) {
@@ -140,12 +140,12 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_period_start')
                                     ->label('Tahun Mulai Jabatan')
-                                    ->placeholder('Contoh: 2022')
+                                    ->placeholder('2022')
                                     ->helperText('Tahun awal masa bhakti pemerintahan.')
                                     ->numeric(),
                                 TextInput::make('village_period_end')
                                     ->label('Tahun Akhir Jabatan')
-                                    ->placeholder('Contoh: 2028')
+                                    ->placeholder('2028')
                                     ->helperText('Tahun akhir masa bhakti pemerintahan.')
                                     ->numeric(),
                                 RichEditor::make('village_head_greeting')->label('Isi Sambutan Kades')
@@ -159,16 +159,16 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_email')
                                     ->label('Email Desa')
-                                    ->placeholder('Contoh: kontak@tompobulu.desa.id')
+                                    ->placeholder('kontak@tompobulu.desa.id')
                                     ->helperText('Email resmi kantor desa.')
                                     ->email(),
                                 TextInput::make('village_phone')
                                     ->label('Nomor Telepon')
-                                    ->placeholder('Contoh: 081234567890 atau 0411123456')
-                                    ->helperText('Nomor kontak resmi / WhatsApp kantor desa.'),
+                                    ->placeholder('081234567890')
+                                    ->helperText('Nomor kontak resmi atau WhatsApp kantor desa.'),
                                 TextInput::make('village_address')
                                     ->label('Alamat Kantor')
-                                    ->placeholder('Contoh: Jl. Poros Desa No. 1, Desa Tompobulu')
+                                    ->placeholder('Jl. Poros Desa No. 1, Desa Tompobulu')
                                     ->helperText('Alamat lengkap lokasi Kantor Desa.')
                                     ->columnSpanFull(),
                             ]),
@@ -196,7 +196,7 @@ class ManageSettings extends Page implements HasForms
                                 Radio::make('primary_color')
                                     ->label('Warna Primer Website')
                                     ->options([
-                                        '#10b981' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #10b981;"></span> Emerald (Default)</span>'),
+                                        '#10b981' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #10b981;"></span> Emerald Bawaan</span>'),
                                         '#14b8a6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #14b8a6;"></span> Teal</span>'),
                                         '#0ea5e9' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #0ea5e9;"></span> Sky Blue</span>'),
                                         '#3b82f6' => new HtmlString('<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 16px; height: 16px; border-radius: 9999px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); background-color: #3b82f6;"></span> Royal Blue</span>'),
@@ -210,13 +210,13 @@ class ManageSettings extends Page implements HasForms
                                     ->default('#10b981')
                                     ->required(),
                                 Toggle::make('enable_a11y_widget')
-                                    ->label('Widget Aksesibilitas Sinjai (a11y-sinjaikab)')
+                                    ->label('Widget Aksesibilitas Sinjai')
                                     ->default(true)
                                     ->helperText('Menampilkan widget aksesibilitas mandiri Pemerintah Kabupaten Sinjai untuk mempermudah penyandang disabilitas.'),
                                 Select::make('a11y_widget_position')
                                     ->label('Posisi Tombol Aksesibilitas')
                                     ->options([
-                                        'bottom-left' => 'Kiri Bawah (Default)',
+                                        'bottom-left' => 'Kiri Bawah',
                                         'bottom-right' => 'Kanan Bawah',
                                         'top-left' => 'Kiri Atas',
                                         'top-right' => 'Kanan Atas',

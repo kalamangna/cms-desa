@@ -29,29 +29,34 @@ class GalleriesTable
                     ->limit(35),
                 TextColumn::make('type')->label('Tipe')
                     ->badge()
+                    ->icon(fn ($state) => match ($state) {
+                        'foto' => 'heroicon-m-photo',
+                        'video' => 'heroicon-m-video-camera',
+                        default => null,
+                    })
                     ->color(fn ($state) => match ($state) {
                         'foto' => 'success',
                         'video' => 'danger',
                         default => 'gray',
                     })
                     ->formatStateUsing(fn ($state) => match ($state) {
-                        'foto' => '🖼️ Foto',
-                        'video' => '🎬 Video',
+                        'foto' => 'Foto',
+                        'video' => 'Video',
                         default => $state,
                     }),
                 TextColumn::make('slug')->label('Slug')
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')->label('Dibuat')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')->label('Diperbarui')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('deleted_at')->label('Dihapus')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

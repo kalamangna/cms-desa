@@ -32,16 +32,16 @@ class OfficialsTable
                     ->formatStateUsing(fn ($state) => match ((int) $state) {
                         1 => 'Kepala Desa',
                         2 => 'Sekretaris Desa',
-                        3 => 'Kasi / Kaur',
+                        3 => 'Kasi atau Kaur',
                         4 => 'Kepala Dusun',
-                        5 => 'Staf / Pendukung',
+                        5 => 'Staf Pendukung',
                         default => 'Lainnya',
                     })
                     ->sortable(),
                 TextColumn::make('order')->label('Urutan')
                     ->sortable(),
                 TextColumn::make('created_at')->label('Dibuat')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

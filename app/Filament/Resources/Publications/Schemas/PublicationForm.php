@@ -15,7 +15,7 @@ class PublicationForm
         return $schema
             ->components([
                 TextInput::make('title')->label('Judul Publikasi')
-                    ->placeholder('Contoh: Kecamatan Dalam Angka 2026')
+                    ->placeholder('Kecamatan Dalam Angka 2026')
                     ->helperText('Nama resmi buku publikasi statistik.')
                     ->required()
                     ->columnSpanFull(),
@@ -31,7 +31,7 @@ class PublicationForm
                             ])
                             ->required(),
                         TextInput::make('year')->label('Tahun Diterbitkan')
-                            ->placeholder('Contoh: 2026')
+                            ->placeholder('2026')
                             ->helperText('Tahun rilis buku.')
                             ->numeric()
                             ->default(date('Y'))
@@ -39,8 +39,8 @@ class PublicationForm
                     ])
                     ->columnSpanFull(),
                 FileUpload::make('cover')
-                    ->label('Sampul (Cover)')
-                    ->helperText('Unggah gambar sampul buku (Maksimal 2MB).')
+                    ->label('Sampul')
+                    ->helperText('Unggah gambar sampul buku. Maksimal 2 MB.')
                     ->disk('public')
                     ->image()
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

@@ -23,15 +23,15 @@ class UsersTable
                     ->searchable(),
                 TextColumn::make('username')->label('Username')
                     ->searchable(),
-                TextColumn::make('roles.name')->label('Peran (Role)')
+                TextColumn::make('roles.name')->label('Peran')
                     ->badge()
                     ->searchable(),
                 TextColumn::make('created_at')->label('Dibuat')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')->label('Diperbarui')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

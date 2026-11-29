@@ -35,7 +35,7 @@ class ServicesTable
                 IconColumn::make('is_tte_enabled')->label('TTE')->boolean()->sortable(),
                 TextColumn::make('slug')->label('Slug')->searchable()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('description')->label('Deskripsi')->limit(50)->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('created_at')->label('Dibuat')->dateTime()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')->label('Dibuat')->dateTime('d/m/Y H:i')->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('sort_order', 'asc')
             ->filters([

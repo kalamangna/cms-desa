@@ -115,7 +115,7 @@ class CitizensTable
             ->filters([
                 SelectFilter::make('dusun_id')
                     ->relationship('dusun', 'name')
-                    ->label('Filter Dusun')
+                    ->label('Dusun')
                     ->searchable()
                     ->preload(),
                 SelectFilter::make('status')

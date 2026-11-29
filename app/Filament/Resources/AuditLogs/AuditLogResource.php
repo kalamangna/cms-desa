@@ -4,12 +4,7 @@ namespace App\Filament\Resources\AuditLogs;
 
 use App\Filament\Resources\AuditLogs\Pages\ListAuditLogs;
 use App\Models\AuditLog;
-use Filament\Actions\ViewAction;
-use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
-use Filament\Schemas\Components\Section;
-use Filament\Schemas\Schema;
-use Filament\Support\Enums\Width;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -91,42 +86,18 @@ class AuditLogResource extends Resource
                 Tables\Columns\TextColumn::make('description')
                     ->label('Deskripsi Log')
                     ->searchable()
-                    ->wrap(),
+                    ->limit(60),
 
                 Tables\Columns\TextColumn::make('ip_address')
                     ->label('IP Address')
                     ->toggleable(isToggledHiddenByDefault: true),
-            ])
-            ->defaultSort('created_at', 'desc')
-            ->actions([
-                ViewAction::make()
-                    ->label('Rincian')
-                    ->modalHeading('Rincian Audit Log')
-                    ->modalWidth(Width::Large),
-            ]);
-    }
 
-    public static function infolist(Schema $schema): Schema
-    {
-        return $schema
-            ->columns(1)
-            ->components([
-                Section::make('Informasi Audit Log')
-                    ->columnSpanFull()
-                    ->columns(2)
-                    ->schema([
-                        TextEntry::make('created_at')->label('Waktu')->dateTime('d M Y, H:i:s'),
-                        TextEntry::make('user_name')->label('Pengguna'),
-                        TextEntry::make('event')->label('Tipe Aksi')->badge(),
-                        TextEntry::make('ip_address')->label('IP Address'),
-                        TextEntry::make('user_agent')
-                            ->label('Perangkat / Browser')
-                            ->formatStateUsing(fn (?string $state): string => static::parseUserAgent($state))
-                            ->tooltip(fn (?string $state): ?string => $state)
-                            ->columnSpanFull(),
-                        TextEntry::make('description')->label('Deskripsi')->columnSpanFull(),
-                    ]),
-            ]);
+                Tables\Columns\TextColumn::make('user_agent')
+                    ->label('Perangkat')
+                    ->formatStateUsing(fn (?string $state): string => static::parseUserAgent($state))
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->defaultSort('created_at', 'desc');
     }
 
     /**

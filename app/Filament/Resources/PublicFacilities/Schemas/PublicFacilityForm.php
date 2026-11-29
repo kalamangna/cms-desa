@@ -17,18 +17,18 @@ class PublicFacilityForm
                 Grid::make(2)
                     ->schema([
                         TextInput::make('name')->label('Nama Fasilitas')
-                            ->placeholder('Contoh: Puskesmas Pembantu Dusun Karawa')
+                            ->placeholder('Puskesmas Pembantu Dusun Karawa')
                             ->helperText('Nama resmi fasilitas umum desa.')
                             ->required(),
                         Select::make('type')->label('Kategori Fasilitas')
                             ->placeholder('Pilih Kategori')
-                            ->helperText('Jenis fasilitas sarana & prasarana.')
+                            ->helperText('Jenis fasilitas sarana dan prasarana.')
                             ->options([
                                 'Pendidikan' => 'Pendidikan',
                                 'Ibadah' => 'Ibadah',
                                 'Kesehatan' => 'Kesehatan',
                                 'Pemerintahan' => 'Pemerintahan',
-                                'Umum' => 'Lainnya / Umum',
+                                'Umum' => 'Umum',
                             ])
                             ->required(),
                     ])
@@ -67,7 +67,7 @@ class PublicFacilityForm
                                 'min_value' => 'Latitude tidak boleh kurang dari -90.',
                                 'max_value' => 'Latitude tidak boleh lebih dari 90.',
                             ])
-                            ->helperText('Contoh: -5.1010335. Bisa tempel link Maps.'),
+                            ->helperText('-5.1010335. Bisa tempel link Maps.'),
                         TextInput::make('longitude')
                             ->label('Longitude')
                             ->live(onBlur: true)
@@ -95,15 +95,15 @@ class PublicFacilityForm
                                 'min_value' => 'Longitude tidak boleh kurang dari -180.',
                                 'max_value' => 'Longitude tidak boleh lebih dari 180.',
                             ])
-                            ->helperText('Contoh: 120.0967011'),
+                            ->helperText('120.0967011'),
                     ])
                     ->columnSpanFull(),
                 TextInput::make('address')->label('Alamat')
-                    ->placeholder('Contoh: Dusun Karawa, RT 003/RW 001')
+                    ->placeholder('Dusun Karawa, RT 003 RW 001')
                     ->helperText('Alamat lengkap lokasi fasilitas.')
                     ->columnSpanFull(),
-                Textarea::make('description')->label('Deskripsi / Catatan')
-                    ->placeholder('Contoh: Gedung dua lantai, beroperasi setiap hari kerja...')
+                Textarea::make('description')->label('Catatan Fasilitas')
+                    ->placeholder('Gedung dua lantai, beroperasi setiap hari kerja')
                     ->helperText('Catatan atau keterangan tambahan fasilitas.')
                     ->rows(3)
                     ->columnSpanFull(),

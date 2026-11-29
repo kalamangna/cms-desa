@@ -84,16 +84,15 @@ trait Auditable
             $modelName = class_basename($model);
 
             $desc = match ($event) {
-                'created' => "Menambahkan {$modelName} baru",
-                'updated' => "Mengubah data {$modelName}",
-                'deleted' => "Menghapus {$modelName}",
-                default => "Melakukan {$event} pada {$modelName}"
+                'created' => "Tambah {$modelName}",
+                'updated' => "Ubah {$modelName}",
+                'deleted' => "Hapus {$modelName}",
+                default => "{$event} {$modelName}",
             };
 
-            if (isset($model->name) && $model->name) {
-                $desc .= ": {$model->name}";
-            } elseif (isset($model->title) && $model->title) {
-                $desc .= ": {$model->title}";
+            $label = $model->name ?: ($model->title ?: null);
+            if ($label) {
+                $desc .= ': '.Str::limit(trim((string) $label), 40);
             }
 
             AuditLog::create([

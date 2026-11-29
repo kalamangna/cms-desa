@@ -2,6 +2,17 @@
 
 Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
+## [1.32.12] - 2026-11-29
+
+### Perbaikan
+- **Konsistensi Copywriting dan UI Panel Admin (`app/Filament/`, `AdminPanelProvider`, `filament-shield`)**:
+  - Memperbaiki *parse error* pada `FamilyForm` (`other_land_value` dan `other_building_value`).
+  - Menjadikan widget sambutan dasbor (`App\Filament\Widgets\AccountWidget`) tampil selebar penuh (`$columnSpan = 'full'`) dan mengecualikannya di `config/filament-shield.php`.
+  - Menyeragamkan format kolom waktu tabel/infolist menjadi `d/m/Y H:i`, melengkapi label Bahasa Indonesia pada `UserInfolist`, serta menghapus tanda kurung, garis miring, dan awalan placeholder basa-basi pada seluruh form dan tabel admin.
+- **Penyederhanaan Halaman dan Deskripsi Audit Log (`AuditLogResource`, `Auditable`, `AppServiceProvider`, `LetterDocumentService`, migrasi `2026_11_29_134006_normalize_audit_log_descriptions`)**:
+  - Menghapus aksi `Rincian` beserta `infolist()` modal rincian dan tooltip pada tabel Audit Log, membatasi panjang tampilan kolom `Deskripsi Log` (`limit(60)`), serta memindahkan informasi `Perangkat` ke kolom tabel opsional.
+  - Mempersingkat format deskripsi log pada `Auditable`, `AppServiceProvider`, dan `LetterDocumentService`, serta menambahkan migrasi untuk menyeragamkan data `audit_logs` eksisting.
+
 ## [1.32.11] - 2026-11-29
 
 ### Perbaikan

@@ -27,7 +27,7 @@ class VillagePotentialsTable
                 ToggleColumn::make('is_active')->label('Aktif')
                     ->sortable(),
                 TextColumn::make('created_at')->label('Dibuat')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

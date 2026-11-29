@@ -25,7 +25,7 @@ class PublicationsTable
                 TextColumn::make('year')->label('Tahun')
                     ->sortable(),
                 TextColumn::make('created_at')->label('Dibuat')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

@@ -40,8 +40,8 @@ class FamiliesTable
                     ->sortable(),
 
                 TextColumn::make('rt')
-                    ->label('RT/RW')
-                    ->formatStateUsing(fn ($state, Family $record) => "RT {$record->rt} / RW {$record->rw}")
+                    ->label('RT dan RW')
+                    ->formatStateUsing(fn ($state, Family $record) => "RT {$record->rt} RW {$record->rw}")
                     ->sortable(),
 
                 TextColumn::make('family_member_count')
@@ -67,14 +67,16 @@ class FamiliesTable
 
                 TextColumn::make('photo_front')
                     ->label('Foto Rumah')
-                    ->formatStateUsing(fn ($state) => empty($state) ? '-' : (str_starts_with($state, 'http') ? '🔗 Google Drive' : '🖼️ Foto Lokal'))
+                    ->formatStateUsing(fn ($state) => empty($state) ? '-' : (str_starts_with($state, 'http') ? 'Google Drive' : 'Foto Lokal'))
+                    ->icon(fn ($state) => empty($state) ? null : (str_starts_with($state, 'http') ? 'heroicon-m-link' : 'heroicon-m-photo'))
                     ->url(fn ($state) => empty($state) ? null : (str_starts_with($state, 'http') ? $state : asset('storage/'.$state)), shouldOpenInNewTab: true)
                     ->color('primary')
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('photo_kk')
                     ->label('Foto KK')
-                    ->formatStateUsing(fn ($state) => empty($state) ? '-' : (str_starts_with($state, 'http') ? '🔗 Google Drive' : '🖼️ Foto Lokal'))
+                    ->formatStateUsing(fn ($state) => empty($state) ? '-' : (str_starts_with($state, 'http') ? 'Google Drive' : 'Foto Lokal'))
+                    ->icon(fn ($state) => empty($state) ? null : (str_starts_with($state, 'http') ? 'heroicon-m-link' : 'heroicon-m-photo'))
                     ->url(fn ($state) => empty($state) ? null : (str_starts_with($state, 'http') ? $state : asset('storage/'.$state)), shouldOpenInNewTab: true)
                     ->color('primary')
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -88,7 +90,7 @@ class FamiliesTable
             ->filters([
                 SelectFilter::make('dusun_id')
                     ->relationship('dusun', 'name')
-                    ->label('Filter Dusun')
+                    ->label('Dusun')
                     ->searchable()
                     ->preload(),
                 TrashedFilter::make(),

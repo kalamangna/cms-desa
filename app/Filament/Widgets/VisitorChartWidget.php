@@ -47,7 +47,7 @@ class VisitorChartWidget extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label' => 'Total Kunjungan (Page Views)',
+                    'label' => 'Total Kunjungan',
                     'data' => $data->pluck('views')->toArray(),
                     'borderColor' => '#10b981',
                     'backgroundColor' => 'rgba(16, 185, 129, 0.05)',

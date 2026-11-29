@@ -18,7 +18,7 @@ class GalleryForm
                 Grid::make(2)
                     ->schema([
                         TextInput::make('title')->label('Judul')
-                            ->placeholder('Contoh: Pelaksanaan Kerja Bakti Dusun')
+                            ->placeholder('Pelaksanaan Kerja Bakti Dusun')
                             ->helperText('Judul atau nama kegiatan galeri.')
                             ->required(),
                         Select::make('type')->label('Tipe Galeri')
@@ -34,7 +34,7 @@ class GalleryForm
                     ])
                     ->columnSpanFull(),
                 FileUpload::make('image')->label('Foto')
-                    ->helperText('Unggah foto dokumentasi kegiatan (Maksimal 2MB).')
+                    ->helperText('Unggah foto dokumentasi kegiatan. Maksimal 2 MB.')
                     ->disk('public')
                     ->image()
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
@@ -52,7 +52,7 @@ class GalleryForm
                     ->required(fn ($get) => $get('type') === 'video')
                     ->columnSpanFull(),
                 Textarea::make('description')->label('Deskripsi')
-                    ->placeholder('Contoh: Dokumentasi foto kegiatan gotong royong warga desa...')
+                    ->placeholder('Dokumentasi foto kegiatan gotong royong warga desa')
                     ->helperText('Keterangan singkat mengenai dokumentasi ini.')
                     ->columnSpanFull(),
             ]);

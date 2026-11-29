@@ -35,7 +35,7 @@ class BudgetRealizationsTable
                     ->suffix('%')
                     ->getStateUsing(fn ($record) => number_format($record->percentage, 2)),
                 TextColumn::make('created_at')->label('Dibuat')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

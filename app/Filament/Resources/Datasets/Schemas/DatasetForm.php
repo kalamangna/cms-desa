@@ -37,13 +37,13 @@ class DatasetForm
                             ->required(),
 
                         TextInput::make('title')->label('Judul Dataset')
-                            ->placeholder('Contoh: Data Sebaran Pendidikan Warga Desa')
+                            ->placeholder('Data Sebaran Pendidikan Warga Desa')
                             ->helperText('Nama resmi kelompok data terbuka.')
                             ->required()
                             ->columnSpanFull(),
 
                         TextInput::make('year')->label('Tahun Data')
-                            ->placeholder('Contoh: 2026')
+                            ->placeholder('2026')
                             ->helperText('Tahun data ini diterbitkan.')
                             ->default(2026)
                             ->readOnly()
@@ -52,9 +52,9 @@ class DatasetForm
                             ->required()
                             ->columnSpan(6),
 
-                        TextInput::make('source')->label('Instansi / Sumber Data')
-                            ->placeholder('Contoh: Pemerintah Desa')
-                            ->helperText('Nama instansi penyedia/pemilik data.')
+                        TextInput::make('source')->label('Instansi Sumber Data')
+                            ->placeholder('Pemerintah Desa')
+                            ->helperText('Nama instansi penyedia atau pemilik data.')
                             ->default('Pemerintah Desa')
                             ->columnSpan(6),
 
@@ -66,7 +66,7 @@ class DatasetForm
                     ]),
 
                 Section::make('Pilih Kolom Data yang Ingin Dipublikasikan')
-                    ->description('Pilih kolom yang dipublikasikan. Data rahasia (NIK/KK) otomatis terlindungi.')
+                    ->description('Pilih kolom yang dipublikasikan. Data rahasia seperti NIK dan nomor KK otomatis terlindungi.')
                     ->columnSpanFull()
                     ->columns(12)
                     ->visible(fn ($get) => in_array($get('source_table'), ['citizens', 'families'], true))
@@ -80,19 +80,19 @@ class DatasetForm
                                 $source = $get('source_table');
                                 if ($source === 'citizens') {
                                     return [
-                                        'gender' => 'Jenis Kelamin (Laki-laki / Perempuan)',
-                                        'age' => 'Umur / Usia Penduduk',
-                                        'marital_status' => 'Status Perkawinan (Kawin / Belum Kawin / Cerai)',
+                                        'gender' => 'Jenis Kelamin',
+                                        'age' => 'Umur Penduduk',
+                                        'marital_status' => 'Status Perkawinan',
                                         'family_relation' => 'Hubungan Dalam Keluarga',
                                         'education_level' => 'Tingkat Pendidikan Terakhir',
                                         'school_participation' => 'Partisipasi Sekolah Anak',
-                                        'job' => 'Pekerjaan / Profesi Utama',
-                                        'job_status' => 'Kedudukan / Status Pekerjaan',
+                                        'job' => 'Pekerjaan Utama',
+                                        'job_status' => 'Status Pekerjaan',
                                         'dusun' => 'Nama Wilayah Dusun',
-                                        'rt_rw' => 'Nomor RT / RW',
-                                        'bpjs_status' => 'Status Kepesertaan Jaminan Kesehatan (BPJS)',
-                                        'pip_status' => 'Status Penerima Bantuan Pendidikan (PIP)',
-                                        'has_digital_wallet' => 'Kepemilikan Dompet Digital (E-Wallet)',
+                                        'rt_rw' => 'Nomor RT dan RW',
+                                        'bpjs_status' => 'Status Kepesertaan BPJS',
+                                        'pip_status' => 'Status Penerima Bantuan PIP',
+                                        'has_digital_wallet' => 'Kepemilikan Dompet Digital',
                                         'disability_type' => 'Ragam Penyandang Disabilitas',
                                     ];
                                 }
@@ -100,13 +100,13 @@ class DatasetForm
                                 if ($source === 'families') {
                                     return [
                                         'dusun' => 'Nama Wilayah Dusun',
-                                        'rt_rw' => 'Nomor RT / RW',
-                                        'assistance_type' => 'Jenis Bantuan Sosial (PKH, BLT, BPNT, dll.)',
-                                        'ownership_status' => 'Status Kepemilikan Rumah (Milik Sendiri / Sewa)',
-                                        'house_condition' => 'Karakteristik Physical Hunian / Rumah',
+                                        'rt_rw' => 'Nomor RT dan RW',
+                                        'assistance_type' => 'Jenis Bantuan Sosial',
+                                        'ownership_status' => 'Status Kepemilikan Rumah',
+                                        'house_condition' => 'Karakteristik Fisik Hunian',
                                         'water_source' => 'Sumber Air Bersih Utama',
-                                        'sanitation_type' => 'Fasilitas Sanitasi / Jamban Keluarga',
-                                        'electricity_power' => 'Penggunaan Daya Listrik (PLN)',
+                                        'sanitation_type' => 'Fasilitas Sanitasi Keluarga',
+                                        'electricity_power' => 'Penggunaan Daya Listrik PLN',
                                         'livestock' => 'Kepemilikan Aset Ternak',
                                     ];
                                 }
@@ -116,25 +116,25 @@ class DatasetForm
                             ->default([]),
                     ]),
 
-                Section::make('Berkas Unduhan Manual (Opsional)')
+                Section::make('Berkas Unduhan Manual')
                     ->description('Isi hanya untuk tipe Upload Manual.')
                     ->columnSpanFull()
                     ->columns(12)
                     ->visible(fn ($get) => $get('source_table') === 'manual')
                     ->schema([
-                        FileUpload::make('file_csv')->label('File CSV (Custom)')
+                        FileUpload::make('file_csv')->label('Berkas CSV')
                             ->helperText('Unggah berkas data CSV.')
                             ->disk('public')
                             ->directory('datasets/csv')
                             ->acceptedFileTypes(['text/csv', 'text/plain'])
                             ->columnSpan(4),
-                        FileUpload::make('file_xlsx')->label('File XLSX (Custom)')
+                        FileUpload::make('file_xlsx')->label('Berkas XLSX')
                             ->helperText('Unggah berkas spreadsheet Excel.')
                             ->disk('public')
                             ->directory('datasets/xlsx')
                             ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])
                             ->columnSpan(4),
-                        FileUpload::make('file_pdf')->label('File PDF (Custom)')
+                        FileUpload::make('file_pdf')->label('Berkas PDF')
                             ->helperText('Unggah dokumen cetak PDF.')
                             ->disk('public')
                             ->directory('datasets/pdf')

@@ -24,7 +24,7 @@ class PublicFacilitiesTable
                 TextColumn::make('latitude')->label('Latitude'),
                 TextColumn::make('longitude')->label('Longitude'),
                 TextColumn::make('created_at')->label('Dibuat')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([

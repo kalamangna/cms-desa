@@ -37,7 +37,7 @@ class ComplaintsTable
                         default => 'gray',
                     }),
                 TextColumn::make('created_at')->label('Tanggal')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable(),
             ])
             ->defaultSort('created_at', 'desc')

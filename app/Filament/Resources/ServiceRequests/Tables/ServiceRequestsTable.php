@@ -70,7 +70,7 @@ class ServiceRequestsTable
                         default => 'gray',
                     }),
                 TextColumn::make('created_at')->label('Diajukan Pada')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable(),
             ])
             ->defaultSort('created_at', 'desc')

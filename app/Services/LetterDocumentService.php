@@ -258,7 +258,7 @@ class LetterDocumentService
         }
         $request->save();
 
-        $this->recordAudit($request, 'tte_draft_generated', 'Draf PDF surat dibuat oleh petugas.', $actor, [
+        $this->recordAudit($request, 'tte_draft_generated', 'Buat draf PDF surat', $actor, [
             'letter_number' => $request->letter_number ?: $previewLetterNumber,
         ]);
 
@@ -309,7 +309,7 @@ class LetterDocumentService
         try {
             $result = $this->bsreService->signPdf($toSignAbsolutePath, $signerNik, $passphrase);
         } catch (Throwable $e) {
-            $this->recordAudit($freshRequest, 'tte_sign_failed', 'Penandatanganan elektronik melalui BSrE gagal diproses.', $actor, [
+            $this->recordAudit($freshRequest, 'tte_sign_failed', 'Gagal tanda tangan elektronik BSrE', $actor, [
                 'letter_number' => $freshRequest->letter_number,
                 'signer_name' => $signer->name,
                 'error' => mb_substr($e->getMessage(), 0, 250),
@@ -345,7 +345,7 @@ class LetterDocumentService
             'revocation_reason' => null,
         ])->save();
 
-        $this->recordAudit($request, 'tte_signed', 'Surat layanan ditandatangani secara elektronik melalui BSrE.', $actor, [
+        $this->recordAudit($request, 'tte_signed', 'Tanda tangan elektronik surat BSrE', $actor, [
             'letter_number' => $request->letter_number,
             'signer_name' => $signer->name,
             'signer_position' => $signer->position,
@@ -372,7 +372,7 @@ class LetterDocumentService
             'revocation_reason' => trim($reason),
         ])->save();
 
-        $this->recordAudit($request, 'tte_revoked', 'Surat TTE dicabut oleh petugas.', $actor, [
+        $this->recordAudit($request, 'tte_revoked', 'Cabut surat TTE', $actor, [
             'letter_number' => $request->letter_number,
             'revocation_reason' => trim($reason),
         ]);

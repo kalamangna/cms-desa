@@ -21,7 +21,7 @@ class PostForm
                     ->columnSpanFull()
                     ->schema([
                         TextInput::make('title')->label('Judul')
-                            ->placeholder('Contoh: Pelaksanaan Musrenbangdes Tahun 2026')
+                            ->placeholder('Pelaksanaan Musrenbangdes Tahun 2026')
                             ->helperText('Judul artikel yang informatif.')
                             ->required()
                             ->columnSpanFull(),
@@ -34,7 +34,7 @@ class PostForm
                             ->preload()
                             ->columnSpanFull(),
                         FileUpload::make('featured_image')->label('Gambar Utama')
-                            ->helperText('Foto sampul artikel (Maksimal 2MB). Foto portrait otomatis disesuaikan ke rasio 16:9 dengan latar belakang blur.')
+                            ->helperText('Foto sampul artikel maksimal 2 MB. Foto portrait otomatis disesuaikan ke rasio 16:9 dengan latar belakang blur.')
                             ->disk('public')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

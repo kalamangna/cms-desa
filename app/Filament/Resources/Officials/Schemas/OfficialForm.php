@@ -17,11 +17,11 @@ class OfficialForm
                 Grid::make(2)
                     ->schema([
                         TextInput::make('name')->label('Nama Lengkap')
-                            ->placeholder('Contoh: Andi Muhammad S.Pd')
+                            ->placeholder('Andi Muhammad S.Pd')
                             ->helperText('Nama lengkap aparatur beserta gelar resmi.')
                             ->required(),
                         TextInput::make('position')->label('Jabatan')
-                            ->placeholder('Contoh: Kepala Desa atau Sekretaris Desa')
+                            ->placeholder('Kepala Desa')
                             ->helperText('Nama jabatan resmi dalam struktur desa.')
                             ->required(),
                     ])
@@ -43,17 +43,17 @@ class OfficialForm
                             ->placeholder('Pilih Tingkat Jabatan')
                             ->helperText('Tingkat hierarki jabatan dalam struktur organisasi.')
                             ->options([
-                                1 => 'Kepala Desa (Tingkat 1)',
-                                2 => 'Sekretaris Desa (Tingkat 2)',
-                                3 => 'Kasi / Kaur / Kabag (Tingkat 3)',
-                                4 => 'Kepala Dusun (Tingkat 4)',
-                                5 => 'Staf Seksi / Staf Urusan / Staf Pendukung (Tingkat 5)',
+                                1 => 'Tingkat 1 - Kepala Desa',
+                                2 => 'Tingkat 2 - Sekretaris Desa',
+                                3 => 'Tingkat 3 - Kasi, Kaur, atau Kabag',
+                                4 => 'Tingkat 4 - Kepala Dusun',
+                                5 => 'Tingkat 5 - Staf Seksi, Staf Urusan, atau Pendukung',
                             ])
                             ->default(4)
                             ->required(),
                         TextInput::make('order')
                             ->label('Urutan Tampilan')
-                            ->placeholder('Contoh: 1')
+                            ->placeholder('1')
                             ->helperText('Nomor urut pada bagan struktur.')
                             ->numeric()
                             ->default(0)
@@ -61,7 +61,7 @@ class OfficialForm
                     ])
                     ->columnSpanFull(),
                 FileUpload::make('photo')->label('Foto')
-                    ->helperText('Unggah pasfoto resmi aparatur (Maksimal 2MB).')
+                    ->helperText('Unggah pasfoto resmi aparatur. Maksimal 2 MB.')
                     ->disk('public')
                     ->image()
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

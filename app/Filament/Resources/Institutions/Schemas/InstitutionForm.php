@@ -19,12 +19,12 @@ class InstitutionForm
                     ->schema([
                         TextInput::make('name')
                             ->label('Nama Lembaga')
-                            ->placeholder('Contoh: BPD (Badan Permusyawaratan Desa) atau Karang Taruna')
+                            ->placeholder('Badan Permusyawaratan Desa')
                             ->helperText('Nama resmi lembaga kemasyarakatan desa.')
                             ->required(),
                         FileUpload::make('logo')
                             ->label('Logo Lembaga')
-                            ->helperText('Unggah logo resmi lembaga (Maksimal 2MB).')
+                            ->helperText('Unggah logo resmi lembaga. Maksimal 2 MB.')
                             ->disk('public')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
@@ -35,7 +35,7 @@ class InstitutionForm
                     ])
                     ->columnSpanFull(),
                 RichEditor::make('description')
-                    ->label('Deskripsi / Profil Lembaga')
+                    ->label('Profil Lembaga')
                     ->helperText('Jelaskan profil, visi, misi, atau peran lembaga ini di desa.')
                     ->nullable()
                     ->columnSpanFull(),
@@ -47,7 +47,7 @@ class InstitutionForm
                             ->schema([
                                 TextInput::make('position')
                                     ->label('Jabatan')
-                                    ->placeholder('Contoh: Ketua')
+                                    ->placeholder('Ketua')
                                     ->required(),
                                 TextInput::make('name')
                                     ->label('Nama Lengkap')

@@ -16,18 +16,18 @@ class UserForm
                 Grid::make(2)
                     ->schema([
                         TextInput::make('name')->label('Nama Lengkap')
-                            ->placeholder('Contoh: Administrator Utama')
+                            ->placeholder('Administrator Utama')
                             ->helperText('Nama pengelola akun.')
                             ->required(),
                         TextInput::make('username')->label('Username')
-                            ->placeholder('Contoh: admin')
+                            ->placeholder('admin')
                             ->helperText('Nama pengguna untuk masuk sistem.')
                             ->required(),
                     ])
                     ->columnSpanFull(),
                 Grid::make(2)
                     ->schema([
-                        Select::make('roles')->label('Peran (Role)')
+                        Select::make('roles')->label('Peran')
                             ->placeholder('Pilih Peran')
                             ->helperText('Hak akses pengguna.')
                             ->relationship('roles', 'name')

@@ -11,15 +11,15 @@ class UserInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('name'),
-                TextEntry::make('username'),
-                TextEntry::make('roles.name')->label('Peran (Role)')
+                TextEntry::make('name')->label('Nama'),
+                TextEntry::make('username')->label('Nama Pengguna'),
+                TextEntry::make('roles.name')->label('Peran')
                     ->badge(),
-                TextEntry::make('created_at')
-                    ->dateTime()
+                TextEntry::make('created_at')->label('Dibuat')
+                    ->dateTime('d/m/Y H:i')
                     ->placeholder('-'),
-                TextEntry::make('updated_at')
-                    ->dateTime()
+                TextEntry::make('updated_at')->label('Diperbarui')
+                    ->dateTime('d/m/Y H:i')
                     ->placeholder('-'),
             ]);
     }

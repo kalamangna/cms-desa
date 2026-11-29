@@ -17,24 +17,24 @@ class DusunForm
                     ->schema([
                         TextInput::make('name')
                             ->label('Nama Dusun')
-                            ->placeholder('Contoh: Karawa')
+                            ->placeholder('Karawa')
                             ->helperText('Tulis nama tanpa kata "Dusun".')
                             ->required()
                             ->unique(ignoreRecord: true),
                         TextInput::make('head_name')
                             ->label('Nama Kepala Dusun')
-                            ->placeholder('Contoh: Andi Amran')
+                            ->placeholder('Andi Amran')
                             ->helperText('Nama pejabat Kepala Dusun.'),
                         TextInput::make('total_rt')
                             ->label('Jumlah RT')
-                            ->placeholder('Contoh: 4')
+                            ->placeholder('4')
                             ->helperText('Jumlah RT di dusun ini.')
                             ->numeric()
                             ->default(0)
                             ->required(),
                         TextInput::make('total_rw')
                             ->label('Jumlah RW')
-                            ->placeholder('Contoh: 2')
+                            ->placeholder('2')
                             ->helperText('Jumlah RW di dusun ini.')
                             ->numeric()
                             ->default(0)
@@ -42,8 +42,8 @@ class DusunForm
                     ])
                     ->columns(2),
 
-                Section::make('Peta Spasial (Batas Wilayah)')
-                    ->description('Masukkan koordinat GeoJSON (warna area akan diacak otomatis).')
+                Section::make('Peta Spasial Batas Wilayah')
+                    ->description('Masukkan koordinat GeoJSON; warna area akan diacak otomatis.')
                     ->schema([
                         Textarea::make('geojson')
                             ->label('Data GeoJSON Poligon')

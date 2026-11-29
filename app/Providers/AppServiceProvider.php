@@ -124,7 +124,7 @@ class AppServiceProvider extends ServiceProvider
                     'user_id' => $event->user?->id,
                     'user_name' => $event->user?->name ?? 'Sistem',
                     'event' => 'login',
-                    'description' => "Pengguna {$event->user?->name} berhasil masuk (login) ke sistem",
+                    'description' => 'Login ke sistem',
                     'ip_address' => request()->ip(),
                     'user_agent' => request()->userAgent(),
                 ]);
@@ -139,7 +139,7 @@ class AppServiceProvider extends ServiceProvider
                         'user_id' => $event->user->id,
                         'user_name' => $event->user->name,
                         'event' => 'logout',
-                        'description' => "Pengguna {$event->user->name} keluar (logout) dari sistem",
+                        'description' => 'Logout dari sistem',
                         'ip_address' => request()->ip(),
                         'user_agent' => request()->userAgent(),
                     ]);

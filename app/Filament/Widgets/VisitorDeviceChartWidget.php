@@ -54,7 +54,7 @@ class VisitorDeviceChartWidget extends ChartWidget
                     ],
                 ],
             ],
-            'labels' => ['Mobile (HP)', 'Desktop (Komputer)', 'Tablet'],
+            'labels' => ['Ponsel', 'Desktop', 'Tablet'],
         ];
     }
 

@@ -14,14 +14,14 @@ class PopupInfographicForm
         return $schema
             ->components([
                 TextInput::make('title')
-                    ->label('Judul / Deskripsi Singkat')
-                    ->placeholder('Misal: Poster Lomba HUT RI')
+                    ->label('Judul Poster')
+                    ->placeholder('Poster Lomba HUT RI')
                     ->helperText('Judul singkat poster atau infografis.')
                     ->nullable()
                     ->columnSpanFull(),
                 FileUpload::make('image')
-                    ->label('Gambar Poster / Infografis')
-                    ->helperText('Unggah gambar poster/infografis (Maksimal 2MB).')
+                    ->label('Gambar Poster atau Infografis')
+                    ->helperText('Unggah gambar poster atau infografis. Maksimal 2 MB.')
                     ->disk('public')
                     ->image()
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
@@ -32,8 +32,8 @@ class PopupInfographicForm
                     ->columnSpanFull(),
                 TextInput::make('sort_order')
                     ->label('Urutan Muncul')
-                    ->placeholder('Contoh: 1')
-                    ->helperText('Urutan tampil (terkecil = pertama).')
+                    ->placeholder('1')
+                    ->helperText('Urutan tampil dari angka terkecil.')
                     ->numeric()
                     ->default(fn () => (PopupInfographic::max('sort_order') ?? 0) + 1)
                     ->required()

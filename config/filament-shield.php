@@ -217,6 +217,7 @@ return [
         'prefix' => 'view',
         'exclude' => [
             AccountWidget::class,
+            App\Filament\Widgets\AccountWidget::class,
             FilamentInfoWidget::class,
         ],
     ],

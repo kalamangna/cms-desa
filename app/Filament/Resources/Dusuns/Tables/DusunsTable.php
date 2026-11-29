@@ -27,7 +27,7 @@ class DusunsTable
                     ->state(fn ($record) => $record->geojson ? 'Terpetakan' : 'Belum')
                     ->badge()
                     ->color(fn ($state) => $state === 'Terpetakan' ? 'success' : 'gray'),
-                TextColumn::make('created_at')->label('Dibuat')->dateTime()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')->label('Dibuat')->dateTime('d/m/Y H:i')->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

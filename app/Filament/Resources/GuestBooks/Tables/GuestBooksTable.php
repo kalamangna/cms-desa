@@ -18,15 +18,15 @@ class GuestBooksTable
                 TextColumn::make('name')->label('Nama Lengkap')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('institution_address')->label('Instansi / Alamat')
+                TextColumn::make('institution_address')->label('Instansi dan Alamat')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('phone')->label('Nomor Kontak')
                     ->searchable(),
-                TextColumn::make('purpose')->label('Keperluan / Pesan')
+                TextColumn::make('purpose')->label('Keperluan')
                     ->limit(50),
                 TextColumn::make('created_at')->label('Tanggal Kunjungan')
-                    ->dateTime()
+                    ->dateTime('d/m/Y H:i')
                     ->sortable(),
             ])
             ->filters([

@@ -22,7 +22,7 @@ class PopupInfographicsTable
                     ->square()
                     ->height(60),
                 TextColumn::make('title')
-                    ->label('Judul / Deskripsi Singkat')
+                    ->label('Judul Poster')
                     ->placeholder('-')
                     ->searchable()
                     ->sortable(),
@@ -33,7 +33,7 @@ class PopupInfographicsTable
                     ->label('Status Aktif'),
                 TextColumn::make('created_at')
                     ->label('Tanggal Unggah')
-                    ->dateTime('d M Y H:i')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable(),
             ])
             ->reorderable('sort_order')

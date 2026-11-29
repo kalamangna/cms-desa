@@ -25,7 +25,7 @@ class StatisticCategoryForm
                                 TextInput::make('name')
                                     ->label('Nama Kategori')
                                     ->required()
-                                    ->placeholder('Contoh: Pendidikan / Pekerjaan')
+                                    ->placeholder('Pendidikan atau Pekerjaan')
                                     ->helperText('Nama unik kategori statistik desa.'),
                                 Select::make('mapping_table')
                                     ->label('Sumber Data Kuesioner')
@@ -39,7 +39,7 @@ class StatisticCategoryForm
                                     ->live(),
                             ]),
                         CheckboxList::make('mapping_column')
-                            ->label('Kolom Pemetaan (Excel / Database)')
+                            ->label('Kolom Pemetaan')
                             ->helperText('Centang kolom kuesioner untuk statistik.')
                             ->options(function (callable $get) {
                                 $table = $get('mapping_table');
@@ -100,7 +100,7 @@ class StatisticCategoryForm
                             ->required()
                             ->minItems(1),
                         CheckboxList::make('secondary_columns')
-                            ->label('Opsi Pembanding Grafik & Tabel (Sumbu Ke-2)')
+                            ->label('Opsi Pembanding Grafik dan Tabel')
                             ->helperText('Centang kolom pembanding untuk grafik.')
                             ->options(function (callable $get) {
                                 $table = $get('mapping_table');

@@ -54,7 +54,7 @@ class ManageProfile extends Page implements HasForms
                                     ->helperText('Uraian riwayat terbentuknya desa.')
                                     ->columnSpanFull(),
                                 TextInput::make('village_vision')->label('Visi Desa')
-                                    ->placeholder('Contoh: Terwujudnya Desa Tompobulu yang Mandiri, Sejahtera, dan Berbudaya')
+                                    ->placeholder('Terwujudnya Desa Tompobulu yang Mandiri, Sejahtera, dan Berbudaya')
                                     ->helperText('Rumusan cita-cita utama pembangunan desa.')
                                     ->columnSpanFull(),
                                 RichEditor::make('village_mission')->label('Misi Desa')
@@ -68,15 +68,15 @@ class ManageProfile extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_area')
                                     ->label('Luas Wilayah')
-                                    ->placeholder('Contoh: 12,5')
+                                    ->placeholder('12,5')
                                     ->helperText('Luas total wilayah desa.'),
                                 Select::make('village_area_unit')
                                     ->label('Satuan Luas')
                                     ->placeholder('Pilih Satuan')
                                     ->helperText('Satuan pengukuran luas wilayah.')
                                     ->options([
-                                        'km²' => 'km² (Kilometer Persegi)',
-                                        'Ha' => 'Ha (Hektar)',
+                                        'km²' => 'km² - Kilometer Persegi',
+                                        'Ha' => 'Ha - Hektar',
                                     ])
                                     ->default('km²')
                                     ->required(),
@@ -89,7 +89,7 @@ class ManageProfile extends Page implements HasForms
                                         'Dataran Tinggi' => 'Dataran Tinggi',
                                         'Pegunungan' => 'Pegunungan',
                                         'Perbukitan' => 'Perbukitan',
-                                        'Pesisir / Pantai' => 'Pesisir / Pantai',
+                                        'Pesisir / Pantai' => 'Pesisir atau Pantai',
                                         'Lembah' => 'Lembah',
                                         'Rawa' => 'Rawa',
                                         'Kepulauan' => 'Kepulauan',

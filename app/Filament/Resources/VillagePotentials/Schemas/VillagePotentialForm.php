@@ -18,7 +18,7 @@ class VillagePotentialForm
                 Grid::make(2)
                     ->schema([
                         TextInput::make('title')->label('Judul Potensi')
-                            ->placeholder('Contoh: Wisata Alam Air Terjun Karawa')
+                            ->placeholder('Wisata Alam Air Terjun Karawa')
                             ->helperText('Nama potensi keunggulan desa.')
                             ->required()
                             ->maxLength(255),
@@ -42,7 +42,7 @@ class VillagePotentialForm
                     ->required()
                     ->columnSpanFull(),
                 FileUpload::make('image')->label('Foto Pendukung')
-                    ->helperText('Unggah foto potensi desa (Maksimal 2MB).')
+                    ->helperText('Unggah foto potensi desa. Maksimal 2 MB.')
                     ->disk('public')
                     ->image()
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
