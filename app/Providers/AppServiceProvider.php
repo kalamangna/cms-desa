@@ -29,6 +29,8 @@ use App\Models\User;
 use App\Models\VillagePotential;
 use App\Models\VisitorLog;
 use App\Notifications\SystemMonitorNotification;
+use App\Services\Backup\PdoMySqlDumper;
+use App\Services\Backup\PdoSqliteDumper;
 use App\Services\GoogleDriveAdapterWrapper;
 use App\Services\SettingChangeNotifier;
 use App\Services\StatisticService;
@@ -54,6 +56,7 @@ use League\Flysystem\Filesystem;
 use League\Flysystem\Local\LocalFilesystemAdapter;
 use Livewire\Livewire;
 use Masbug\Flysystem\GoogleDriveAdapter;
+use Spatie\Backup\Tasks\Backup\DbDumperFactory;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -116,6 +119,13 @@ class AppServiceProvider extends ServiceProvider
 
         // Register custom Livewire backup list records component to prevent polling expiration
         Livewire::component('custom-backup-destination-list-records', CustomBackupDestinationListRecords::class);
+
+        // Gunakan dumper PDO murni PHP saat proc_open dinonaktifkan di shared hosting
+        if (! function_exists('proc_open')) {
+            DbDumperFactory::extend('mysql', fn () => new PdoMySqlDumper);
+            DbDumperFactory::extend('mariadb', fn () => new PdoMySqlDumper);
+            DbDumperFactory::extend('sqlite', fn () => new PdoSqliteDumper);
+        }
 
         // Audit Log Listeners for Auth
         Event::listen(Login::class, function ($event) {

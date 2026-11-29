@@ -2,6 +2,13 @@
 
 Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
+## [1.32.13] - 2026-11-29
+
+### Perbaikan
+- **Backup Database Tanpa `proc_open` (`PdoMySqlDumper`, `PdoSqliteDumper`, `AppServiceProvider`, `PdoBackupDumperTest`)**:
+  - Menambahkan `PdoMySqlDumper` dan `PdoSqliteDumper` berbasis PDO murni PHP sebagai alternatif `mysqldump`/`sqlite3` yang membutuhkan `proc_open`.
+  - Mendaftarkan `DbDumperFactory::extend(...)` secara otomatis di `AppServiceProvider` untuk driver `mysql`, `mariadb`, dan `sqlite` ketika `proc_open` tidak tersedia di lingkungan shared hosting.
+
 ## [1.32.12] - 2026-11-29
 
 ### Perbaikan
