@@ -5,8 +5,10 @@ namespace Tests\Feature;
 use App\Exceptions\BsreException;
 use App\Filament\Resources\ServiceRequests\Pages\EditServiceRequest;
 use App\Filament\Resources\ServiceRequests\ServiceRequestResource;
+use App\Filament\Widgets\ServiceOverviewWidget;
 use App\Models\AuditLog;
 use App\Models\Citizen;
+use App\Models\Complaint;
 use App\Models\Dusun;
 use App\Models\LetterSequence;
 use App\Models\Official;
@@ -1230,5 +1232,49 @@ class ServiceRequestTteTest extends TestCase
             ->assertActionVisible('syncCitizenData')
             ->assertFormFieldIsVisible('letter_payload.rt')
             ->assertFormFieldIsVisible('letter_payload.dusun');
+    }
+
+    public function test_dashboard_service_overview_widget_displays_request_and_complaint_counts(): void
+    {
+        Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
+        $superAdmin = User::factory()->create();
+        $superAdmin->assignRole('super_admin');
+
+        $service = Service::create([
+            'title' => 'Surat Keterangan Domisili',
+            'description' => 'Domisili',
+            'is_tte_enabled' => true,
+        ]);
+
+        ServiceRequest::create([
+            'nik' => '7307011234560026',
+            'name' => 'Nadia',
+            'phone' => '081234567815',
+            'service_id' => $service->id,
+            'status' => 'Menunggu',
+        ]);
+        ServiceRequest::create([
+            'nik' => '7307011234560027',
+            'name' => 'Omar',
+            'phone' => '081234567816',
+            'service_id' => $service->id,
+            'status' => 'Selesai',
+        ]);
+
+        Complaint::create([
+            'name' => 'Putri',
+            'phone' => '081234567817',
+            'title' => 'Lampu jalan padam',
+            'content' => 'Lampu di depan pos ronda padam sejak kemarin.',
+            'status' => 'Menunggu',
+        ]);
+
+        $this->actingAs($superAdmin);
+
+        Livewire::test(ServiceOverviewWidget::class)
+            ->assertSee('Permohonan Layanan')
+            ->assertSee('1 menunggu • 0 diproses • 1 selesai')
+            ->assertSee('Pengaduan Warga')
+            ->assertSee('1 menunggu • 0 diproses • 0 selesai');
     }
 }

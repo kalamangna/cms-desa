@@ -4,7 +4,6 @@ namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\Login;
 use App\Filament\Pages\Cadangan;
-use App\Filament\Widgets\VisitSiteWidget;
 use App\Models\Setting;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
@@ -52,6 +51,23 @@ class AdminPanelProvider extends PanelProvider
                             Kembali ke Halaman Utama
                         </x-filament::link>
                     </div>
+                '),
+            )
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn (): string => Blade::render('
+                    <x-filament::button
+                        href="/"
+                        tag="a"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        icon="heroicon-m-arrow-top-right-on-square"
+                        color="gray"
+                        size="sm"
+                        outlined
+                    >
+                        Lihat Website
+                    </x-filament::button>
                 '),
             )
 
@@ -108,7 +124,6 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                VisitSiteWidget::class,
                 AccountWidget::class,
                 FilamentInfoWidget::class,
             ])

@@ -2,6 +2,14 @@
 
 Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
+## [1.32.11] - 2026-11-29
+
+### Perbaikan
+- **Widget Ringkasan Layanan dan Tombol Lihat Website (`AdminPanelProvider`, `ServiceOverviewWidget`)**:
+  - Memindahkan tombol `Lihat Website` dari widget dasbor `VisitSiteWidget` ke bilah atas panel admin melalui `PanelsRenderHook::USER_MENU_BEFORE` agar selalu tersedia di seluruh halaman admin.
+  - Menambahkan `ServiceOverviewWidget` pada dasbor admin untuk menampilkan ringkasan jumlah `Permohonan Layanan` dan `Pengaduan Warga` beserta rincian status (`menunggu`, `diproses`, `selesai`) yang terhubung langsung ke halaman indeks terkait.
+  - Menghapus `VisitSiteWidget` beserta tampilan Blade-nya (`visit-site-widget.blade.php`) dan menambahkan pengujian widget pada `ServiceRequestTteTest`.
+
 ## [1.32.10] - 2026-11-28
 
 ### Perbaikan
