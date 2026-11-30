@@ -2,6 +2,11 @@
 
 Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
+## [Unreleased]
+
+### Dokumentasi
+- **Perapian `README.md`**: Menyederhanakan deskripsi proyek, menambahkan prasyarat sistem, menyesuaikan panduan instalasi (`composer setup`), perintah operasional, deployment produksi, serta merujuk konfigurasi lingkungan ke `.env.example` tanpa contoh kredensial.
+
 ## [1.32.13] - 2026-11-29
 
 ### Perbaikan
