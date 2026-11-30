@@ -5,7 +5,7 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 ## [Unreleased]
 
 ### Dokumentasi
-- **Perapian `README.md`**: Menyederhanakan deskripsi proyek, menambahkan prasyarat sistem, menyesuaikan panduan instalasi (`composer setup`), perintah operasional, deployment produksi, serta merujuk konfigurasi lingkungan ke `.env.example` tanpa contoh kredensial.
+- **Pembaruan `README.md` dan `GEMINI.md`**: Memperbarui judul `README.md`, menambahkan ringkasan fitur, menghapus bagian testing dan referensi `deploy.sh`/`CRON.md`, serta menggabungkan panduan dari `AGENTS.md` ke `GEMINI.md`.
 
 ## [1.32.13] - 2026-11-29
 

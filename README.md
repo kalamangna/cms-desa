@@ -1,6 +1,15 @@
-# Portal Resmi Website Desa
+# Website Desa
 
 Aplikasi CMS pemerintahan desa berbasis Laravel 12 dan Filament v4 untuk pengelolaan informasi publik, transparansi anggaran, layanan surat mandiri, dan data mikro kependudukan.
+
+## Fitur
+
+- **Data Mikro dan Statistik**: Pengelolaan hierarki wilayah dusun, keluarga, dan penduduk serta visualisasi grafik statistik kependudukan dan ekspor laporan.
+- **Manajemen Konten dan Profil**: Pengelolaan berita dengan kompresi gambar otomatis, pengumuman, galeri, infografis, aparatur desa, dan lembaga kemasyarakatan.
+- **Peta Spasial GIS**: Pemetaan batas wilayah dusun dan titik sebaran fasilitas umum berbasis Leaflet.js.
+- **Transparansi dan Repositori Publik**: Publikasi realisasi APBDes, dokumen publik, terbitan desa, dataset terbuka, dan potensi desa.
+- **Layanan Mandiri dan Interaksi Warga**: Permohonan surat berbasis NIK dengan pelacakan tiket, tanda tangan elektronik BSrE BSSN, pengaduan online, dan buku tamu.
+- **Konfigurasi dan Cadangan**: Pengaturan identitas, tema warna, SEO, hak akses berbasis peran, notifikasi Telegram, serta backup harian otomatis ke lokal dan Google Drive.
 
 ## Prasyarat Sistem
 
@@ -31,15 +40,8 @@ Aplikasi CMS pemerintahan desa berbasis Laravel 12 dan Filament v4 untuk pengelo
 
 ```bash
 composer dev        # Menjalankan server lokal, queue listener, log, dan Vite secara bersamaan
-composer test       # Membersihkan cache konfigurasi dan menjalankan seluruh suite PHPUnit
 ./vendor/bin/pint   # Memformat kode PHP sesuai standar proyek
 npm run build       # Mengompilasi aset frontend untuk produksi
-```
-
-Untuk menjalankan pengujian spesifik:
-
-```bash
-php artisan test --filter=StatisticDashboardTest
 ```
 
 ## Deployment Produksi
@@ -66,7 +68,10 @@ Langkah ringkas untuk lingkungan shared hosting atau cPanel:
 
 4. Jika fungsi `symlink` dinonaktifkan pada server, login ke panel admin sebagai `super_admin` lalu akses `/init` melalui browser untuk menyalin aset media secara fisik ke folder publik.
 
-5. Atur cron job sesuai panduan pada [CRON.md](CRON.md). Untuk pembaruan multi-server, gunakan skrip [deploy.sh](deploy.sh) yang sudah disesuaikan dengan kredensial masing-masing server.
+5. Atur cron job setiap menit pada server untuk menjalankan penjadwalan sistem:
+   ```bash
+   /path/ke/php /path/ke/cms-desa/artisan schedule:run
+   ```
 
 ## Konfigurasi Lingkungan
 
@@ -77,7 +82,5 @@ Untuk mengaktifkan TTE BSrE BSSN setelah variabel lingkungan terpasang, buka pan
 ## Dokumentasi Terkait
 
 - [GEMINI.md](GEMINI.md) — Arsitektur aplikasi, konvensi kode, dan alur kerja pengembangan
-- [AGENTS.md](AGENTS.md) — Struktur modul, standar pengujian, dan panduan kontribusi
 - [DESIGN.md](DESIGN.md) — Sistem desain dan panduan antarmuka Tailwind CSS
-- [CRON.md](CRON.md) — Konfigurasi cron job untuk shared hosting
 - [CHANGELOG.md](CHANGELOG.md) — Catatan riwayat perubahan aplikasi

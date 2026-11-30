@@ -4,7 +4,7 @@ This file provides guidance to Gemini (or any AI Agent) when working with code i
 
 ## Project Overview
 
-A multi-tenant-style village government CMS ("Portal Resmi Website Desa"). Each deployment serves one village (`desa`) and combines a public-facing informational site with a Filament admin panel for content and micro-population data management (Regsosek/SDGs Desa). A single codebase is deployed per-village on shared hosting (Hostinger/cPanel); see `CRON.md` for the per-village server layout.
+A multi-tenant-style village government CMS ("Portal Resmi Website Desa"). Each deployment serves one village (`desa`) and combines a public-facing informational site with a Filament admin panel for content and micro-population data management (Regsosek/SDGs Desa). A single codebase is deployed per-village on shared hosting (Hostinger/cPanel).
 
 **Stack:** Laravel 12 (PHP 8.2+), Filament v4 admin, Tailwind CSS v4 + Vite, Alpine.js / ApexCharts / Leaflet.js on the frontend, Spatie Permission (RBAC via filament-shield), Spatie Backup with dual local + Google Drive storage.
 
@@ -27,6 +27,11 @@ npm run build         # Compile production assets (run before committing fronten
 Tests run against an in-memory SQLite DB (see `phpunit.xml`) — no local DB needed for the suite.
 
 ## Architecture
+
+### Project structure & module organization
+- Application code lives in `app/` (models, controllers, services, policies, and Filament admin resources); routes are in `routes/`; configuration is in `config/`; database migrations, factories, and seeders are in `database/`.
+- Blade views and frontend assets live in `resources/`, with Vite output in `public/`.
+- Automated tests are under `tests/Feature` (HTTP/integration behavior) and `tests/Unit` (isolated logic), named with a `Test.php` suffix. Keep new code in the matching Laravel namespace and layer.
 
 ### Two-surface application
 - **Public site** (`routes/web.php` → `app/Http/Controllers/*`): thin controllers rendering Blade views. Indonesian URL slugs (`/berita`, `/pengumuman`, `/apbdes`, `/peta`, `/layanan`). SEO routes (`/sitemap.xml`, `/robots.txt`) via `SitemapController`. `/init` is a super-admin-only route that physically copies `storage/app/public` into `public/storage` — a workaround for shared hosts where `symlink()` is disabled.
@@ -51,7 +56,7 @@ Population hierarchy: `Dusun` → `Family` → `Citizen`. Statistics are a separ
 - **`Auditable`** — hooks create/update/delete to write `AuditLog` entries automatically.
 
 ### Scheduling & queue (`routes/console.php`)
-Scheduled via `schedule:run` (one cron per village, every minute — see `CRON.md`). Notably, `queue:work --stop-when-empty` runs every minute `withoutOverlapping()` because shared hosts have no Supervisor daemon. Backups run daily (clean 01:00, run 02:00); old statistic data is pruned yearly. There is also a custom `app:compress-post-images` command (GD-based, compresses post images >300KB and reconciles a legacy `photo`→`featured_image` column rename).
+Scheduled via `schedule:run` (one cron per village, every minute). Notably, `queue:work --stop-when-empty` runs every minute `withoutOverlapping()` because shared hosts have no Supervisor daemon. Backups run daily (clean 01:00, run 02:00); old statistic data is pruned yearly. There is also a custom `app:compress-post-images` command (GD-based, compresses post images >300KB and reconciles a legacy `photo`→`featured_image` column rename).
 
 ## Development Standards
 
@@ -60,14 +65,16 @@ Prioritize **quality** (security, stability, readability, performance) over spee
 
 ### Code modification protocol
 - **Analyze first:** understand context before editing. Make minimal changes. Ask if uncertain.
+- **Formatting & naming:** follow PSR-4 namespaces, `.editorconfig` (UTF-8, LF endings, final newline, four spaces, two for YAML), `StudlyCase` classes, `camelCase` methods/variables, and `snake_case` database columns.
 - **Type safety:** use type hints and return types consistently.
 - **Separation of concerns:** keep business logic out of Controllers. Controllers should be thin — delegate to Services/Models.
 - **Frontend:** build reusable components. Never execute queries directly from Blade views. All data retrieval happens in Controllers or Services.
 - **Performance:** avoid N+1 queries (use eager loading), unnecessary loops, and missing cache/index opportunities. Check `composer dev` logs (Pail) for query performance during development.
-- **Testing:** write or update tests (Unit/Feature) for every feature addition or bug fix. Run `composer test` before committing.
+- **Testing:** write or update tests (`tests/Unit` or `tests/Feature` with `*Test.php` suffix) for every feature addition or bug fix. Run `composer test` before committing.
 
 ### Security requirements
 - **Input validation:** whitelist approach. Never trust raw client data. Use Laravel's validation rules and Form Requests.
+- **Secrets & citizen data:** never commit `.env`, credentials, deployment secrets, or real citizen data; document required keys in `.env.example` with safe placeholders.
 - **File uploads:** strict MIME type and extension validation, randomize filenames, reject executable extensions. See existing `ImageHelper` for the pattern.
 - **Path traversal:** never allow `../` in file path operations. Validate and sanitize all filesystem operations.
 - **SQL injection:** already handled by Eloquent ORM — avoid raw queries. If you must use `DB::raw()`, use parameter binding.
