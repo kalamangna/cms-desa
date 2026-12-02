@@ -91,7 +91,7 @@ class AdminPanelProvider extends PanelProvider
                 'danger' => Color::Rose,
                 'info' => Color::Blue,
                 'success' => Color::Emerald,
-                'warning' => Color::Orange,
+                'warning' => Color::Amber,
                 'gray' => Color::Slate,
             ])
             ->sidebarCollapsibleOnDesktop()

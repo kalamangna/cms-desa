@@ -198,38 +198,12 @@
 >
 
     {{-- ===================== HERO ===================== --}}
-    <div class="relative bg-slate-900 py-16 md:py-24 lg:py-28 overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <div class="absolute inset-0 bg-gradient-to-br from-primary-600/20 via-slate-900 to-slate-900"></div>
-            <div class="absolute top-0 left-0 w-full h-full opacity-5 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:20px_20px]"></div>
-            <div class="absolute -top-24 right-0 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-0 -left-24 w-80 h-80 bg-primary-600/10 rounded-full blur-3xl"></div>
-        </div>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav class="flex mb-8 text-xs font-black uppercase tracking-widest text-primary-500/60" aria-label="Breadcrumb">
-                <ol class="inline-flex items-center gap-2">
-                    <li>
-                        <a href="/" class="hover:text-primary-400 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-slate-900 transition-all duration-200 flex items-center gap-1.5 rounded-md px-1 py-0.5">
-                            <i class="fa-solid fa-house text-[10px]"></i> Beranda
-                        </a>
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <i class="fa-solid fa-chevron-right text-[9px] text-primary-500/40"></i>
-                        <span class="text-white">Layanan</span>
-                    </li>
-                </ol>
-            </nav>
-            <div class="max-w-3xl">
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-black tracking-tight text-white leading-tight mb-4 sm:mb-6 drop-shadow-2xl">
-                    Layanan <span class="text-primary-500 italic">Mandiri</span>
-                </h1>
-                <p class="text-slate-300 text-base sm:text-lg mt-2 leading-relaxed">
-                    Panduan persyaratan dan pengajuan surat administrasi warga Desa {{ $site_settings['village_name'] ?? '' }}.
-                </p>
-            </div>
-        </div>
-    </div>
+    <x-page-header
+        breadcrumb="Layanan"
+        title="Layanan"
+        highlight="Mandiri"
+        :description="'Panduan persyaratan dan pengajuan surat administrasi warga Desa ' . ($site_settings['village_name'] ?? '') . '.'"
+    />
 
     {{-- ===================== SERVICES GRID ===================== --}}
     <div class="bg-slate-50 dark:bg-slate-950 min-h-screen">
@@ -273,14 +247,14 @@
                         <button type="button"
                                 @click="activeCategory = 'Semua'"
                                 :class="activeCategory === 'Semua' ? 'bg-primary-600 text-white border-primary-600' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary-400'"
-                                class="min-h-10 px-4 py-2 rounded-full border text-xs font-bold transition cursor-pointer">
+                                class="min-h-10 px-4 py-2 rounded-xl border text-xs font-bold transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 cursor-pointer">
                             Semua
                         </button>
                         @foreach($serviceCategories as $category)
                             <button type="button"
                                     @click="activeCategory = @js($category)"
                                     :class="activeCategory === @js($category) ? 'bg-primary-600 text-white border-primary-600' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary-400'"
-                                    class="min-h-10 px-4 py-2 rounded-full border text-xs font-bold transition cursor-pointer">
+                                    class="min-h-10 px-4 py-2 rounded-xl border text-xs font-bold transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 cursor-pointer">
                                 {{ $category }}
                             </button>
                         @endforeach
@@ -485,7 +459,11 @@
                                         </template>
                                     </div>
 
-                                    <form action="{{ route('service-requests.download-letter') }}" method="POST" class="flex flex-col sm:flex-row gap-3">
+                                    <form action="{{ route('service-requests.download-letter') }}"
+                                          method="POST"
+                                          x-data="{ downloading: false }"
+                                          @submit="downloading = true; setTimeout(() => downloading = false, 4000)"
+                                          class="flex flex-col sm:flex-row gap-3">
                                         @csrf
                                         <input type="hidden" name="ticket_number" :value="result.ticket_number">
                                         <div class="flex-1">
@@ -501,9 +479,11 @@
                                                 <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                                             @enderror
                                         </div>
-                                        <button type="submit" class="h-11 px-5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
-                                            <i class="fa-solid fa-download"></i>
-                                            Unduh Surat PDF
+                                        <button type="submit"
+                                                :disabled="downloading"
+                                                class="h-11 px-5 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed active:scale-95 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
+                                            <i class="fa-solid" :class="downloading ? 'fa-spinner fa-spin' : 'fa-download'"></i>
+                                            <span x-text="downloading ? 'Mengunduh...' : 'Unduh Surat PDF'"></span>
                                         </button>
                                     </form>
                                 </div>

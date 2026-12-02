@@ -50,7 +50,6 @@ class ManageProfile extends Page implements HasForms
                             ->columns(2)
                             ->components([
                                 RichEditor::make('village_history')->label('Sejarah Desa')
-                                    ->placeholder('Tuliskan naskah sejarah asal-usul terbentuknya desa...')
                                     ->helperText('Uraian riwayat terbentuknya desa.')
                                     ->columnSpanFull(),
                                 TextInput::make('village_vision')->label('Visi Desa')
@@ -58,7 +57,6 @@ class ManageProfile extends Page implements HasForms
                                     ->helperText('Rumusan cita-cita utama pembangunan desa.')
                                     ->columnSpanFull(),
                                 RichEditor::make('village_mission')->label('Misi Desa')
-                                    ->placeholder('Tuliskan poin-poin misi pembangunan desa...')
                                     ->helperText('Langkah-langkah strategis pencapaian visi.')
                                     ->columnSpanFull(),
                             ]),

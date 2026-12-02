@@ -44,7 +44,6 @@ class PostForm
                             ->directory('posts')
                             ->columnSpanFull(),
                         RichEditor::make('content')->label('Konten')
-                            ->placeholder('Tuliskan rincian isi artikel berita secara lengkap di sini...')
                             ->helperText('Isikan uraian naskah lengkap berita.')
                             ->required()
                             ->columnSpanFull(),

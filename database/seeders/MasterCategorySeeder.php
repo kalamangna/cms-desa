@@ -16,8 +16,6 @@ class MasterCategorySeeder extends Seeder
         $newsCategories = [
             'Berita Utama',
             'Program Desa',
-            'Kegiatan',
-            'Pemerintahan',
         ];
 
         foreach ($newsCategories as $name) {

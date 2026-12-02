@@ -14,21 +14,21 @@
                 $downloadUrl = route('admin.service-request-attachments.download', $attachment);
                 $isImage = $attachment->isImage();
             @endphp
-            <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.28);">
+            <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--gray-400) 28%, transparent);">
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     @if($isImage)
                         <a href="{{ $previewUrl }}"
                            target="_blank"
                            rel="noopener noreferrer"
                            aria-label="Lihat {{ $attachment->requirement_name }}"
-                           style="display: block; width: 64px; height: 64px; flex-shrink: 0; overflow: hidden; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.28);">
+                           style="display: block; width: 64px; height: 64px; flex-shrink: 0; overflow: hidden; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--gray-400) 28%, transparent);">
                             <img src="{{ $previewUrl }}"
                                  alt="{{ $attachment->requirement_name }}"
                                  loading="lazy"
                                  style="width: 100%; height: 100%; object-fit: cover; display: block;">
                         </a>
                     @else
-                        <div style="display: flex; width: 64px; height: 64px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid rgba(244, 63, 94, 0.35); background-color: rgba(244, 63, 94, 0.1); font-size: 12px; font-weight: 700; color: #e11d48;">
+                        <div style="display: flex; width: 64px; height: 64px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--danger-500) 35%, transparent); background-color: color-mix(in srgb, var(--danger-500) 12%, transparent); font-size: 12px; font-weight: 700; color: light-dark(var(--danger-600), var(--danger-400));">
                             PDF
                         </div>
                     @endif
@@ -47,7 +47,7 @@
                     </div>
                 </div>
 
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.2);">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--gray-400) 22%, transparent);">
                     <x-filament::button
                         tag="a"
                         :href="$previewUrl"

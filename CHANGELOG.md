@@ -4,8 +4,24 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.32.14] - 2026-12-02
+
+### Perbaikan
+- **Konsistensi UI Halaman Publik (`404.blade.php`, `page-header.blade.php`, `layouts/app.blade.php`, 18 view publik)**:
+  - Mengganti seluruh warna statis `emerald-*` pada halaman 404 ke token tema `primary-*`, melengkapi varian dark mode, `active:scale-95`, `focus-visible:ring-2`, serta menyelaraskan judul menjadi `Halaman Tidak Ditemukan`.
+  - Mengekstrak blok hero 18 halaman publik menjadi komponen reusable `<x-page-header>` dengan dukungan slot `aside` dan default slot, sekaligus menyinkronkan mode gelap hero pada halaman Layanan.
+  - Menambahkan indikator aktif pada seluruh 16 submenu dropdown navigasi desktop dan menyeragamkan warna `Peta Spasial` ke `primary-700`.
+  - Menyeragamkan tombol filter kategori (`rounded-xl`, fokus, dan skala aktif) pada halaman Layanan, Peta, dan Potensi, serta menambahkan pencegahan klik ganda pada formulir unduh surat PDF.
+  - Mengganti nilai arbitrer `min-h-[44px]`/`min-h-[40px]` ke `min-h-11`/`min-h-10`, menyelaraskan placeholder pencarian dengan contoh riil beserta `aria-label`, dan menghapus tanda kurung pada opsi serta header satuan tabel statistik.
+- **Konsistensi UI Panel Admin (`AdminPanelProvider`, `app/Filament/`, `resources/views/filament/`)**:
+  - Mengganti badge dan warna teks hex hardcode pada `tte-status.blade.php` dan `attachments-list.blade.php` dengan komponen `<x-filament::badge>` serta token CSS Filament adaptif mode gelap (`light-dark(...)`).
+  - Menyelaraskan warna semantik `warning` ke `Color::Amber`, menyeragamkan format `navigationIcon` ke string `'heroicon-o-...'`, menyederhanakan label navigasi grup `Master` (`Dusun` dan `Layanan`), dan menambahkan `defaultSort` pada 6 tabel kronologis.
+  - Merapikan copywriting notifikasi import tanpa garis miring dan tanda kurung, menyelaraskan placeholder formulir admin, serta menghapus view tidak terpakai `resources/views/filament/admin/logo.blade.php`.
+- **Seeder Kategori Berita (`MasterCategorySeeder`, `DatabaseSeederTest`)**:
+  - Menyederhanakan kategori berita bawaan seeder menjadi `Berita Utama` dan `Program Desa`.
+
 ### Dokumentasi
-- **Pembaruan `README.md` dan `GEMINI.md`**: Memperbarui judul `README.md`, menambahkan ringkasan fitur, menghapus bagian testing dan referensi `deploy.sh`/`CRON.md`, serta menggabungkan panduan dari `AGENTS.md` ke `GEMINI.md`.
+- **Pembaruan `README.md` dan `GEMINI.md`**: Memperbarui judul `README.md`, menambahkan ringkasan fitur, menghapus bagian testing dan referensi `deploy.sh`/`CRON.md`, menggabungkan panduan dari `AGENTS.md` ke `GEMINI.md`, serta menegaskan eksekusi pengujian otomatis pada alur pra-push.
 
 ## [1.32.13] - 2026-11-29
 

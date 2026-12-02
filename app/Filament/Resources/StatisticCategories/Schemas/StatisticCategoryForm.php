@@ -131,7 +131,7 @@ class StatisticCategoryForm
                             ->columns(3),
                         Textarea::make('description')
                             ->label('Deskripsi')
-                            ->placeholder('Tuliskan deskripsi singkat mengenai kategori statistik ini...')
+                            ->placeholder('Data demografi penduduk berdasarkan kelompok umur dan jenis kelamin')
                             ->helperText('Keterangan tambahan mengenai kategori ini.')
                             ->rows(3),
                     ])

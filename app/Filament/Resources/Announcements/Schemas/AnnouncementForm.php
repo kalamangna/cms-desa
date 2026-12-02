@@ -19,7 +19,6 @@ class AnnouncementForm
                     ->required()
                     ->columnSpanFull(),
                 RichEditor::make('content')->label('Konten')
-                    ->placeholder('Tuliskan rincian isi pengumuman secara lengkap di sini...')
                     ->helperText('Uraian isi pengumuman atau instruksi resmi.')
                     ->required()
                     ->columnSpanFull(),

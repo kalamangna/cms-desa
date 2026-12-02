@@ -112,8 +112,8 @@ class ListCitizens extends ListRecords
 
                     if ($isFamilySheet || ! $isCitizenSheet) {
                         Notification::make()
-                            ->title('Gagal: File Salah / Tertukar!')
-                            ->body('Anda mengunggah file data KELUARGA (atau file dengan format salah) di form Penduduk. Harap unggah file data INDIVIDU/PENDUDUK.')
+                            ->title('Berkas Import Tidak Sesuai')
+                            ->body('Berkas yang diunggah bukan format data penduduk. Unggah berkas Excel data penduduk yang sesuai templat.')
                             ->danger()
                             ->persistent()
                             ->send();
@@ -367,7 +367,7 @@ class ListCitizens extends ListRecords
                         @unlink($filePath);
 
                         Notification::make()
-                            ->title('Import Gagal (Rollback)')
+                            ->title('Import Data Penduduk Gagal')
                             ->body("Terjadi kesalahan pada Baris #{$rowNumber}: {$errorMessage}. Seluruh transaksi dibatalkan.")
                             ->danger()
                             ->persistent()

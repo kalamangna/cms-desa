@@ -9,20 +9,20 @@
         default => 'Belum Dibuat',
     };
 
-    $badgeStyle = match ($status) {
-        ServiceRequest::TTE_DRAFT => 'background-color: #fef3c7; color: #b45309; border: 1px solid #fcd34d;',
-        ServiceRequest::TTE_SIGNED => 'background-color: #d1fae5; color: #047857; border: 1px solid #6ee7b7;',
-        ServiceRequest::TTE_REVOKED => 'background-color: #ffe4e6; color: #be123c; border: 1px solid #fda4af;',
-        default => 'background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;',
+    $badgeColor = match ($status) {
+        ServiceRequest::TTE_DRAFT => 'warning',
+        ServiceRequest::TTE_SIGNED => 'success',
+        ServiceRequest::TTE_REVOKED => 'danger',
+        default => 'gray',
     };
 @endphp
 
-<div style="display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 16px 2px; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 16px 2px; border-bottom: 1px solid color-mix(in srgb, var(--gray-400) 28%, transparent);">
     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
-            <span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 700; line-height: 1.4; {{ $badgeStyle }}">
+            <x-filament::badge :color="$badgeColor">
                 {{ $statusLabel }}
-            </span>
+            </x-filament::badge>
 
             @if($record?->signer_name)
                 <span style="font-size: 13px; font-weight: 500; opacity: 0.85;">
@@ -90,17 +90,17 @@
             Layanan ini belum mengaktifkan fitur pembuatan surat TTE.
         </p>
     @elseif(! ($isGlobalTteEnabled ?? false))
-        <p style="margin: 0; font-size: 12px; font-weight: 500; color: #b45309;">
+        <p style="margin: 0; font-size: 12px; font-weight: 500; color: light-dark(var(--warning-700), var(--warning-400));">
             Fitur TTE BSrE belum diaktifkan pada menu Pengaturan.
         </p>
     @elseif(($isGlobalTteEnabled ?? false) && config('bsre.mock'))
-        <p style="margin: 0; font-size: 12px; font-weight: 500; color: #b45309;">
+        <p style="margin: 0; font-size: 12px; font-weight: 500; color: light-dark(var(--warning-700), var(--warning-400));">
             Mode simulasi BSrE sedang aktif. Surat yang diterbitkan tidak menggunakan sertifikat elektronik nyata.
         </p>
     @endif
 
     @if($status === ServiceRequest::TTE_REVOKED && $record?->revocation_reason)
-        <p style="margin: 0; font-size: 12px; font-weight: 500; color: #be123c;">
+        <p style="margin: 0; font-size: 12px; font-weight: 500; color: light-dark(var(--danger-700), var(--danger-400));">
             Alasan pencabutan: {{ $record->revocation_reason }}
         </p>
     @endif

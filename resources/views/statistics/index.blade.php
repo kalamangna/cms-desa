@@ -9,50 +9,24 @@
 {{-- ═══════════════════════════════════════════════════════
      HERO
 ═══════════════════════════════════════════════════════ --}}
-<div class="relative bg-slate-900 dark:bg-slate-950 py-16 md:py-24 lg:py-28 overflow-hidden transition-colors duration-500">
-    <div class="absolute inset-0 z-0">
-        <div class="absolute inset-0 bg-gradient-to-br from-primary-600/20 via-slate-900 to-slate-900 dark:via-slate-950 dark:to-slate-950 transition-colors duration-500"></div>
-        <div class="absolute top-0 left-0 w-full h-full opacity-5 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:20px_20px]"></div>
-        <div class="absolute -top-24 right-0 w-96 h-96 bg-primary-500/10 dark:bg-primary-500/5 rounded-full blur-3xl transition-colors duration-500"></div>
-        <div class="absolute bottom-0 -left-24 w-80 h-80 bg-primary-600/10 dark:bg-primary-600/5 rounded-full blur-3xl transition-colors duration-500"></div>
-    </div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="flex mb-8 text-xs font-black uppercase tracking-widest text-primary-500/60" aria-label="Breadcrumb">
-            <ol class="inline-flex items-center gap-2">
-                <li>
-                    <a href="/" class="hover:text-primary-400 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-slate-900 transition-all duration-200 flex items-center gap-1.5 rounded-md px-1 py-0.5">
-                        <i class="fa-solid fa-house text-[10px]"></i> Beranda
-                    </a>
-                </li>
-                <li class="flex items-center gap-2">
-                    <i class="fa-solid fa-chevron-right text-[9px] text-primary-500/40"></i>
-                    <span class="text-white">Statistik</span>
-                </li>
-            </ol>
-        </nav>
-
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-            <div class="max-w-3xl">
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-black tracking-tight text-white leading-tight mb-4 sm:mb-6 drop-shadow-2xl">
-                    Statistik <span class="text-primary-500 italic">Desa</span>
-                </h1>
-                <p class="text-slate-300 text-base sm:text-lg mt-2 leading-relaxed">
-                    Data kependudukan, sosial, dan ekonomi Desa {{ $site_settings['village_name'] ?? '' }}.
-                </p>
-            </div>
-            {{-- Live indicator --}}
-            <div class="flex items-center gap-3 bg-white/5 dark:bg-slate-900/5 backdrop-blur border border-white/10 rounded-2xl px-5 py-3 w-fit mb-2">
-                <span class="relative flex h-3 w-3">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-3 w-3 bg-primary-500"></span>
-                </span>
-                <span class="text-primary-400 text-xs font-black uppercase tracking-widest">Live Data</span>
-                <span class="text-slate-400 text-xs font-medium">{{ date('d M Y') }}</span>
-            </div>
+<x-page-header
+    breadcrumb="Statistik"
+    title="Statistik"
+    highlight="Desa"
+    :description="'Data kependudukan, sosial, dan ekonomi Desa ' . ($site_settings['village_name'] ?? '') . '.'"
+>
+    <x-slot:aside>
+        {{-- Live indicator --}}
+        <div class="flex items-center gap-3 bg-white/5 dark:bg-slate-900/5 backdrop-blur border border-white/10 rounded-2xl px-5 py-3 w-fit mb-2">
+            <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-primary-500"></span>
+            </span>
+            <span class="text-primary-400 text-xs font-black uppercase tracking-widest">Live Data</span>
+            <span class="text-slate-400 text-xs font-medium">{{ date('d M Y') }}</span>
         </div>
-    </div>
-</div>
+    </x-slot:aside>
+</x-page-header>
 
 {{-- ═══════════════════════════════════════════════════════
      MAIN CONTENT
@@ -139,7 +113,7 @@
                     id="stat-category-select"
                     aria-label="Pilih Kategori Statistik">
                     @foreach($categories as $category)
-                    <option value="{{ $category->slug }}">{{ $category->name }} ({{ $category->indicators->count() }} indikator)</option>
+                    <option value="{{ $category->slug }}">{{ $category->name }} — {{ $category->indicators->count() }} indikator</option>
                     @endforeach
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-400">
@@ -397,7 +371,7 @@
                         <div class="relative shrink-0" x-data="{ open: false }">
                             <button @click="open = !open" @click.outside="open = false"
                                     :aria-expanded="open"
-                                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200 cursor-pointer">
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-10 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200 cursor-pointer">
                                 <i class="fa-solid fa-download text-[11px]"></i>
                                 <span>Ekspor</span>
                                 <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
@@ -429,7 +403,7 @@
                                     <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>
                                     <th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                                         Total<br>
-                                        <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">({{ $firstIndicatorUnit }})</span>
+                                        <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">{{ $firstIndicatorUnit }}</span>
                                     </th>
                                 </tr>
                             </thead>
@@ -641,12 +615,12 @@
                     const colColor = colors[idx] || '#64748b';
                     ths += `<th class="text-right px-3 sm:px-4 py-2.5 text-[10px] font-black uppercase tracking-widest whitespace-nowrap leading-tight" style="color: ${colColor}">
                         ${opt}<br>
-                        <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">(${firstUnit})</span>
+                        <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
                     </th>`;
                 });
                 ths += `<th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                     Total<br>
-                    <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">(${firstUnit})</span>
+                    <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
                 </th></tr>`;
                 thead.innerHTML = ths;
             }
@@ -715,7 +689,7 @@
                     <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>
                     <th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                         Total<br>
-                        <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">(${firstUnit})</span>
+                        <span class="text-[9px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
                     </th>
                 </tr>`;
             }

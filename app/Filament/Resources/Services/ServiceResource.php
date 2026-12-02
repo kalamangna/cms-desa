@@ -19,7 +19,7 @@ class ServiceResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Master';
 
-    protected static ?string $navigationLabel = 'Master Layanan';
+    protected static ?string $navigationLabel = 'Layanan';
 
     public static function getModelLabel(): string
     {

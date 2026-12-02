@@ -70,7 +70,7 @@ Prioritize **quality** (security, stability, readability, performance) over spee
 - **Separation of concerns:** keep business logic out of Controllers. Controllers should be thin — delegate to Services/Models.
 - **Frontend:** build reusable components. Never execute queries directly from Blade views. All data retrieval happens in Controllers or Services.
 - **Performance:** avoid N+1 queries (use eager loading), unnecessary loops, and missing cache/index opportunities. Check `composer dev` logs (Pail) for query performance during development.
-- **Testing:** write or update tests (`tests/Unit` or `tests/Feature` with `*Test.php` suffix) for every feature addition or bug fix. Run `composer test` before committing.
+- **Testing:** write or update tests (`tests/Unit` or `tests/Feature` with `*Test.php` suffix) for every feature addition or bug fix. Run the full test suite only when explicitly asked to `push` (or when requested directly by the user), not after every individual edit or stage.
 
 ### Security requirements
 - **Input validation:** whitelist approach. Never trust raw client data. Use Laravel's validation rules and Form Requests.
@@ -90,12 +90,13 @@ Do **not** modify these without explicit instruction:
 ### Pre-push checklist (only when explicitly asked to push)
 1. **Format Code**: Run `./vendor/bin/pint`
 2. **Compile CSS**: If CSS/Tailwind classes changed, run `npm run build` exactly once. (Do NOT run build repeatedly during the `npm run dev` coding phase). Skip this if no CSS changes.
-3. **Documentation**: Update `CHANGELOG.md` (Keep a Changelog format, in Indonesian), sync `'version'` in `config/app.php`, and update `README.md` (if config changed).
+3. **Run Tests**: Run `composer test` (or `php -d memory_limit=512M vendor/bin/phpunit` if memory limit is exceeded) and ensure all tests pass.
+4. **Documentation**: Update `CHANGELOG.md` (Keep a Changelog format, in Indonesian), sync `'version'` in `config/app.php`, and update `README.md` (if config changed).
    - **Versioning Guidelines (SemVer `MAJOR.MINOR.PATCH`)**:
      - **PATCH (`+1`)**: Bug fix, perapian UI kecil, penyesuaian teks/label, optimasi minor.
      - **MINOR (`+1, patch reset ke 0`)**: Penambahan modul/fitur baru, migrasi/tabel baru, standarisasi data besar, atau jika patch telah mencapai batas wajar (~20-30).
      - **MAJOR (`+1, minor & patch reset ke 0`)**: *Breaking changes* atau perombakan arsitektur besar.
-4. **Deploy**: `git commit` and `git push`.
+5. **Deploy**: `git commit` and `git push`.
 
 ### Language & format conventions
 - **Code identifiers** (classes, methods, variables, DB tables): **English** only

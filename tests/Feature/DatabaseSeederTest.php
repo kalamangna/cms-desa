@@ -32,7 +32,9 @@ class DatabaseSeederTest extends TestCase
 
         $this->assertSame(10, Service::count());
         $this->assertSame(10, Service::where('is_active', true)->where('is_tte_enabled', true)->count());
-        $this->assertSame(4, Category::count());
+        $this->assertSame(2, Category::count());
+        $this->assertDatabaseHas('categories', ['name' => 'Berita Utama', 'slug' => 'berita-utama']);
+        $this->assertDatabaseHas('categories', ['name' => 'Program Desa', 'slug' => 'program-desa']);
         $this->assertSame(3, BudgetCategory::count());
 
         $this->assertSame('0', Setting::where('key', 'tte_enabled')->value('value'));

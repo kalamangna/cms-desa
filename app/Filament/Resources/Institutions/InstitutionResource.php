@@ -11,7 +11,6 @@ use App\Models\Institution;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class InstitutionResource extends Resource
@@ -34,7 +33,7 @@ class InstitutionResource extends Resource
         return static::getModelLabel();
     }
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingLibrary;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-library';
 
     public static function form(Schema $schema): Schema
     {

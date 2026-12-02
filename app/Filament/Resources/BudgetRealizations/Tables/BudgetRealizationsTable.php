@@ -16,6 +16,7 @@ class BudgetRealizationsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('year', 'desc')
             ->columns([
                 TextColumn::make('category.name')->label('Kategori')
                     ->sortable()

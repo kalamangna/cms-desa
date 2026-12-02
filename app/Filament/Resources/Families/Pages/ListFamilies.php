@@ -36,7 +36,7 @@ class ListFamilies extends ListRecords
                     Select::make('dusun_id')
                         ->label('Pilih Dusun')
                         ->options(Dusun::pluck('name', 'id'))
-                        ->placeholder('Pilih Dusun...')
+                        ->placeholder('Pilih Dusun')
                         ->searchable()
                         ->preload()
                         ->required(),
@@ -109,8 +109,8 @@ class ListFamilies extends ListRecords
 
                     if ($isCitizenSheet || ! $isFamilySheet) {
                         Notification::make()
-                            ->title('Gagal: File Salah / Tertukar!')
-                            ->body('Anda mengunggah file data PENDUDUK/INDIVIDU (atau file dengan format salah) di form Keluarga. Harap unggah file data KELUARGA.')
+                            ->title('Berkas Import Tidak Sesuai')
+                            ->body('Berkas yang diunggah bukan format data keluarga. Unggah berkas Excel data keluarga yang sesuai templat.')
                             ->danger()
                             ->persistent()
                             ->send();
@@ -344,7 +344,7 @@ class ListFamilies extends ListRecords
                         @unlink($filePath);
 
                         Notification::make()
-                            ->title('Import Gagal (Rollback)')
+                            ->title('Import Data Keluarga Gagal')
                             ->body("Terjadi kesalahan pada Baris #{$rowNumber}: {$errorMessage}. Seluruh transaksi dibatalkan.")
                             ->danger()
                             ->persistent()
