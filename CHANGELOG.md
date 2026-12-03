@@ -4,6 +4,13 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-03
+
+### Fitur
+- **Bagian Bupati dan Wakil Bupati di Beranda (`home.blade.php`, `public/img/bupati_sinjai.webp`, `public/img/wakil_bupati_sinjai.webp`)**:
+  - Menambahkan bagian pimpinan daerah **Bupati & Wakil Bupati** pada halaman Beranda setelah menu Akses Layanan Cepat dan sebelum Sambutan Kepala Desa.
+  - Menyediakan dua aset potret WebP teroptimasi beserta nama lengkap dan jabatan resmi dalam tata letak responsif 1 kolom di ponsel dan 2 kolom di layar lebih lebar dengan dukungan mode gelap.
+
 ## [1.33.5] - 2026-12-03
 
 ### Perbaikan

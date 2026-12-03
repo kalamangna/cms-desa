@@ -336,8 +336,68 @@
     </div>
 </div>
 
+{{-- 2.8 PIMPINAN DAERAH KABUPATEN SINJAI --}}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 md:mt-24">
+    <div class="bg-gradient-to-b from-primary-50/80 via-white to-white dark:from-slate-800/80 dark:via-slate-900 dark:to-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 overflow-hidden">
+        <div class="px-4 sm:px-6 pt-8 sm:pt-10 text-center">
+            <div class="flex items-center gap-3 justify-center mb-2">
+                <div class="h-px w-6 sm:w-8 bg-primary-600 shrink-0"></div>
+                <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Pemerintah Kabupaten Sinjai</span>
+                <div class="h-px w-6 sm:w-8 bg-primary-600 shrink-0"></div>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100">
+                Bupati & <span class="text-primary-700 dark:text-primary-400">Wakil Bupati</span>
+            </h2>
+        </div>
+
+        <div class="px-4 sm:px-8 lg:px-12 pt-6 sm:pt-8">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-full max-w-xs mx-auto">
+                        <img src="{{ asset('img/bupati_sinjai.webp') }}"
+                             alt="Bupati Sinjai Dra. Hj. Ratnawati Arif, M.Si."
+                             width="600"
+                             height="777"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-auto block mx-auto select-none">
+                    </div>
+                    <div class="w-full border-t border-slate-200/80 dark:border-slate-800 pt-4 pb-6 sm:pb-8">
+                        <p class="font-heading font-extrabold text-sm md:text-base text-slate-900 dark:text-slate-100 leading-snug">
+                            Dra. Hj. Ratnawati Arif, M.Si.
+                        </p>
+                        <p class="text-xs font-bold uppercase tracking-wider sm:tracking-widest text-primary-700 dark:text-primary-400 mt-1">
+                            Bupati Sinjai
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-full max-w-xs mx-auto">
+                        <img src="{{ asset('img/wakil_bupati_sinjai.webp') }}"
+                             alt="Wakil Bupati Sinjai Andi Mahyanto Mazda, S.H., M.H."
+                             width="600"
+                             height="777"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-auto block mx-auto select-none">
+                    </div>
+                    <div class="w-full border-t border-slate-200/80 dark:border-slate-800 pt-4 pb-6 sm:pb-8">
+                        <p class="font-heading font-extrabold text-sm md:text-base text-slate-900 dark:text-slate-100 leading-snug">
+                            Andi Mahyanto Mazda, S.H., M.H.
+                        </p>
+                        <p class="text-xs font-bold uppercase tracking-wider sm:tracking-widest text-primary-700 dark:text-primary-400 mt-1">
+                            Wakil Bupati Sinjai
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 {{-- 3. SAMBUTAN KEPALA DESA --}}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 lg:py-28">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 lg:py-24">
     <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-[2rem] shadow-2xl shadow-slate-200/50 dark:shadow-slate-950/50 overflow-hidden border border-white/40 dark:border-slate-800 relative">
         {{-- Decorative Quote Mark in Background --}}
         <div class="absolute -top-12 -right-12 text-primary-500/10 pointer-events-none z-0">
