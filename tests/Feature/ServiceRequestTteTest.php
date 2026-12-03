@@ -140,8 +140,8 @@ class ServiceRequestTteTest extends TestCase
         ]);
 
         $letterService = app(LetterDocumentService::class);
-        $path1 = $letterService->generateDraftPdf($req1);
-        $path2 = $letterService->generateDraftPdf($req2);
+        $path1 = $letterService->generateDraftPdf($req1, null, true);
+        $path2 = $letterService->generateDraftPdf($req2, null, true);
 
         $req1->refresh();
         $req2->refresh();
@@ -472,9 +472,6 @@ class ServiceRequestTteTest extends TestCase
         $response->assertRedirect(route('service-requests.track', ['ticket_number' => 'SRV-20261125-ABC123']));
         $response->assertSessionHasErrors('download_nik');
 
-        $this->assertFalse(app(LetterDocumentService::class)->isGlobalTteEnabled());
-
-        Setting::updateOrCreate(['key' => 'tte_enabled'], ['value' => '1']);
         $this->assertTrue(app(LetterDocumentService::class)->isGlobalTteEnabled());
 
         // Pastikan view publik layanan tidak membocorkan NIK penanda tangan ke $site_settings
@@ -858,11 +855,6 @@ class ServiceRequestTteTest extends TestCase
 
         $letterService = app(LetterDocumentService::class);
 
-        Setting::updateOrCreate(['key' => 'tte_enabled'], ['value' => '0']);
-        $wetSignHtml = $letterService->renderHtml($serviceRequest, false);
-        $this->assertStringNotContainsString('Draf belum ditandatangani secara elektronik', $wetSignHtml);
-
-        Setting::updateOrCreate(['key' => 'tte_enabled'], ['value' => '1']);
         $tteDraftHtml = $letterService->renderHtml($serviceRequest, false);
         $this->assertStringContainsString('Draf belum ditandatangani secara elektronik', $tteDraftHtml);
     }

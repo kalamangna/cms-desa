@@ -13,7 +13,7 @@ class SyncSiskeudesCommand extends Command
     protected $signature = 'siskeudes:sync
         {--year= : Tahun anggaran Siskeudes}
         {--kd-desa= : Kode desa Siskeudes}
-        {--force : Paksa sinkronisasi meski fitur belum diaktifkan di pengaturan}';
+        {--force : Paksa kembalikan status gagal jika konfigurasi belum lengkap}';
 
     protected $description = 'Sinkronkan data APBDes dari Siskeudes Monitoring API ke database lokal';
 
@@ -23,14 +23,6 @@ class SyncSiskeudesCommand extends Command
     public function handle(SiskeudesService $siskeudesService): int
     {
         $force = (bool) $this->option('force');
-        $enabledSetting = Setting::where('key', 'siskeudes_enabled')->value('value');
-        $isEnabled = filter_var($enabledSetting, FILTER_VALIDATE_BOOLEAN);
-
-        if (! $force && ! $isEnabled) {
-            $this->info('Sinkronisasi Siskeudes tidak aktif di pengaturan.');
-
-            return self::SUCCESS;
-        }
 
         $kdDesaOption = $this->option('kd-desa');
         $kdDesa = is_string($kdDesaOption) && trim($kdDesaOption) !== ''

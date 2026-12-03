@@ -77,7 +77,7 @@ Langkah ringkas untuk lingkungan shared hosting atau cPanel:
 
 Seluruh variabel lingkungan utama dan integrasi opsional tersedia pada [.env.example](.env.example), meliputi pengaturan basis data, backup Google Drive, notifikasi Telegram, TTE BSrE BSSN, dan Siskeudes Monitoring API.
 
-Untuk mengaktifkan TTE BSrE BSSN setelah variabel lingkungan terpasang, buka panel admin Filament pada menu **Pengaturan**, submenu **Surat dan TTE**. Untuk mengaktifkan sinkronisasi otomatis APBDes Siskeudes, buka menu **Pengaturan**, tab **Integrasi Siskeudes**, isi **Kode Desa Siskeudes**, lalu uji koneksi sebelum mengaktifkan jadwal sinkronisasi.
+Untuk melengkapi konfigurasi TTE BSrE BSSN dan sinkronisasi APBDes Siskeudes setelah variabel lingkungan terpasang, buka panel admin Filament pada menu **Pengaturan**, tab **Surat dan TTE** serta tab **Integrasi Siskeudes**.
 
 ## Dokumentasi Terkait
 

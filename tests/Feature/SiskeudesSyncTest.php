@@ -228,7 +228,7 @@ class SiskeudesSyncTest extends TestCase
         app(SiskeudesService::class)->checkVillage('01.2003.', 2026);
     }
 
-    public function test_artisan_command_respects_enabled_setting(): void
+    public function test_artisan_command_skips_when_village_code_missing_and_syncs_when_configured(): void
     {
         Http::fake([
             'https://siskeudes.example.test/api/v1/apbdes/rincian*' => Http::response([
@@ -249,16 +249,15 @@ class SiskeudesSyncTest extends TestCase
             ]),
         ]);
 
-        Setting::updateOrCreate(['key' => 'siskeudes_enabled'], ['value' => '0']);
-        Setting::updateOrCreate(['key' => 'siskeudes_kd_desa'], ['value' => '01.2003.']);
+        Setting::where('key', 'siskeudes_kd_desa')->delete();
 
         $this->artisan('siskeudes:sync', ['--year' => 2026])
-            ->expectsOutput('Sinkronisasi Siskeudes tidak aktif di pengaturan.')
+            ->expectsOutput('Kode desa Siskeudes belum diatur pada pengaturan aplikasi.')
             ->assertExitCode(0);
 
         $this->assertDatabaseCount('budget_realizations', 0);
 
-        Setting::updateOrCreate(['key' => 'siskeudes_enabled'], ['value' => '1']);
+        Setting::updateOrCreate(['key' => 'siskeudes_kd_desa'], ['value' => '01.2003.']);
 
         $this->artisan('siskeudes:sync', ['--year' => 2026])
             ->assertExitCode(0);

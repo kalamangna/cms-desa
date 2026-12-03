@@ -34,9 +34,7 @@ class LetterDocumentService
 
     public function isGlobalTteEnabled(): bool
     {
-        $raw = Setting::where('key', 'tte_enabled')->value('value');
-
-        return filter_var($raw, FILTER_VALIDATE_BOOLEAN);
+        return true;
     }
 
     /**

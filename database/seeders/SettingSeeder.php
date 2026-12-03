@@ -24,7 +24,6 @@ class SettingSeeder extends Seeder
             ['key' => 'a11y_widget_position', 'value' => 'bottom-left'],
 
             // Pengaturan awal surat dan TTE
-            ['key' => 'tte_enabled', 'value' => '0'],
             ['key' => 'tte_village_code', 'value' => 'DESA'],
             ['key' => 'tte_letter_number_format', 'value' => LetterNumberService::DEFAULT_FORMAT],
         ];

@@ -37,7 +37,6 @@ class DatabaseSeederTest extends TestCase
         $this->assertDatabaseHas('categories', ['name' => 'Program Desa', 'slug' => 'program-desa']);
         $this->assertSame(3, BudgetCategory::count());
 
-        $this->assertSame('0', Setting::where('key', 'tte_enabled')->value('value'));
         $this->assertSame('DESA', Setting::where('key', 'tte_village_code')->value('value'));
         $this->assertSame(
             LetterNumberService::DEFAULT_FORMAT,

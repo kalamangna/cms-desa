@@ -64,12 +64,6 @@ class ManageSettings extends Page implements HasForms
         } else {
             $settings['enable_a11y_widget'] = true;
         }
-        $settings['tte_enabled'] = isset($settings['tte_enabled'])
-            ? filter_var($settings['tte_enabled'], FILTER_VALIDATE_BOOLEAN)
-            : false;
-        $settings['siskeudes_enabled'] = isset($settings['siskeudes_enabled'])
-            ? filter_var($settings['siskeudes_enabled'], FILTER_VALIDATE_BOOLEAN)
-            : false;
         $this->form->fill($settings);
     }
 
@@ -237,11 +231,6 @@ class ManageSettings extends Page implements HasForms
                                     ->visible(fn (): bool => (bool) config('bsre.mock'))
                                     ->content(new HtmlString('<div style="padding: 10px 14px; border-radius: 8px; background-color: #fef3c7; border: 1px solid #fcd34d; color: #92400e; font-size: 12px; font-weight: 500;">Mode simulasi BSrE sedang aktif. Nonaktifkan BSRE_MOCK pada berkas lingkungan sebelum menerbitkan surat resmi.</div>'))
                                     ->columnSpanFull(),
-                                Toggle::make('tte_enabled')
-                                    ->label('Aktifkan Fitur TTE BSrE')
-                                    ->default(false)
-                                    ->helperText('Mengaktifkan pembuatan surat PDF dan tanda tangan elektronik BSrE pada layanan warga.')
-                                    ->columnSpanFull(),
                                 TextInput::make('tte_village_code')
                                     ->label('Kode Desa pada Nomor Surat')
                                     ->placeholder('TPB')
@@ -305,11 +294,6 @@ class ManageSettings extends Page implements HasForms
                             ->icon('heroicon-o-banknotes')
                             ->columns(2)
                             ->components([
-                                Toggle::make('siskeudes_enabled')
-                                    ->label('Aktifkan Sinkronisasi Siskeudes')
-                                    ->default(false)
-                                    ->helperText('Menyinkronkan data APBDes secara otomatis setiap hari pukul 05.00 dari Siskeudes Monitoring API.')
-                                    ->columnSpanFull(),
                                 TextInput::make('siskeudes_kd_desa')
                                     ->label('Kode Desa Siskeudes')
                                     ->placeholder('01.2003.')

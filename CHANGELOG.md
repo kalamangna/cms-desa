@@ -4,6 +4,13 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.33.2] - 2026-12-03
+
+### Perbaikan
+- **Aktivasi TTE BSrE dan Sinkronisasi Siskeudes Tanpa Switch (`ManageSettings`, `LetterDocumentService`, `SyncSiskeudesCommand`, `SettingSeeder`, `README.md`, `DatabaseSeederTest`, `ServiceRequestTteTest`, `SiskeudesSyncTest`)**:
+  - Menghapus toggle `Aktifkan Fitur TTE BSrE` (`tte_enabled`) dan `Aktifkan Sinkronisasi Siskeudes` (`siskeudes_enabled`) dari halaman Pengaturan sehingga kedua fitur selalu aktif selama konfigurasi dan kode desa tersedia.
+  - Memperbarui `LetterDocumentService::isGlobalTteEnabled()` agar selalu mengembalikan `true` dan menghapus pemeriksaan `siskeudes_enabled` dari `SyncSiskeudesCommand` beserta penyesuaian seeder, dokumentasi, dan pengujian terkait.
+
 ## [1.33.1] - 2026-12-03
 
 ### Perbaikan
