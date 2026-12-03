@@ -4,6 +4,13 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.33.3] - 2026-12-03
+
+### Perbaikan
+- **UI dan Konteks Halaman Publik APBDes (`APBDesController`, `resources/views/apbdes/index.blade.php`)**:
+  - Menambahkan informasi tanggal pembaruan sinkronisasi Siskeudes (`$lastSyncedAt`) pada hero halaman APBDes tanpa menambah query basis data.
+  - Menyesuaikan teks deskripsi hero, lencana kartu ringkasan (`Siskeudes`), badge kode rekening pada pos rincian, pesan *empty state*, serta penanganan status pos pagu nol atau pembiayaan.
+
 ## [1.33.2] - 2026-12-03
 
 ### Perbaikan

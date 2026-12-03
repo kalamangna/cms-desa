@@ -33,7 +33,7 @@
     breadcrumb="APBDes"
     title="APBDes"
     :highlight="(string) $selectedYear"
-    :description="'Transparansi anggaran pendapatan dan realisasi belanja Desa ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Transparansi anggaran dan realisasi APBDes Desa ' . ($site_settings['village_name'] ?? '') . ' tersinkronisasi dari Siskeudes.'"
 >
     <x-slot:aside>
         <div class="flex flex-wrap items-center gap-3 mb-2">
@@ -51,6 +51,11 @@
                 <i class="fa-solid fa-shield-halved text-emerald-400"></i>
                 <span class="text-white text-xs font-black uppercase tracking-widest">Integrasi Siskeudes</span>
             </div>
+            @if(! empty($lastSyncedAt))
+                <span class="text-xs font-semibold text-slate-300">
+                    Pembaruan {{ \Illuminate\Support\Carbon::parse($lastSyncedAt)->translatedFormat('d M Y') }}
+                </span>
+            @endif
         </div>
     </x-slot:aside>
 </x-page-header>
@@ -64,7 +69,7 @@
             <x-empty-state
                 icon="fa-solid fa-scale-balanced"
                 title="Data APBDes Belum Tersedia"
-                description="Belum ada data anggaran yang diinput."
+                description="Belum ada data APBDes yang tersinkronisasi dari Siskeudes."
             />
         </div>
     @else
@@ -125,7 +130,7 @@
                     </div>
                     <span class="px-3 py-1.5 rounded-full {{ $theme['light-bg'] }} {{ $theme['text'] }}
                                  text-[10px] font-black uppercase tracking-widest border border-current opacity-80">
-                        Terverifikasi
+                        Siskeudes
                     </span>
                 </div>
 
@@ -261,7 +266,7 @@
                                     <i class="fa-solid fa-chart-pie text-xl"></i>
                                 </div>
                                 <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Grafik Tidak Tersedia</p>
-                                <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-1">Belum ada realisasi dana diisi</p>
+                                <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-1">Belum ada realisasi dana tercatat</p>
                             </div>
                             @endif
                         </div>
@@ -290,14 +295,22 @@
                         <div class="space-y-4" x-show="open" x-transition>
                             @forelse($category->realizations as $realization)
                             @php
-                                $rPct = $realization->budget_amount > 0
-                                    ? ($realization->realization_amount / $realization->budget_amount) * 100
-                                    : 0;
-                                $status = $rPct >= 90
-                                    ? ['label' => 'Sangat Baik', 'cls' => 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900']
-                                    : ($rPct >= 60
-                                        ? ['label' => 'Sedang', 'cls' => 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-900']
-                                        : ['label' => 'Rendah', 'cls' => 'bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-900']);
+                                if ($realization->budget_amount <= 0 && $realization->realization_amount > 0) {
+                                    $rPct = 100;
+                                    $status = ['label' => 'Terealisasi', 'cls' => 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900'];
+                                } elseif ($category->slug === 'pembiayaan' && $realization->realization_amount <= 0) {
+                                    $rPct = 0;
+                                    $status = ['label' => 'Pagu Tercatat', 'cls' => 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-900'];
+                                } else {
+                                    $rPct = $realization->budget_amount > 0
+                                        ? ($realization->realization_amount / $realization->budget_amount) * 100
+                                        : 0;
+                                    $status = $rPct >= 90
+                                        ? ['label' => 'Sangat Baik', 'cls' => 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900']
+                                        : ($rPct >= 60
+                                            ? ['label' => 'Sedang', 'cls' => 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-900']
+                                            : ['label' => 'Rendah', 'cls' => 'bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-900']);
+                                }
                             @endphp
                             <div class="group bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
                                 {{-- Progress accent top --}}
@@ -318,9 +331,16 @@
                                                     <h4 class="text-base md:text-lg font-heading font-bold text-slate-900 dark:text-slate-100 group-hover:text-primary-700 dark:group-hover:text-primary-400 transition leading-snug break-words">
                                                         {{ $realization->title }}
                                                     </h4>
-                                                    <span class="mt-1 inline-block text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border {{ $status['cls'] }}">
-                                                        {{ $status['label'] }}
-                                                    </span>
+                                                    <div class="mt-1 flex flex-wrap items-center gap-2">
+                                                        <span class="inline-block text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border {{ $status['cls'] }}">
+                                                            {{ $status['label'] }}
+                                                        </span>
+                                                        @if(! empty($realization->external_code))
+                                                            <span class="inline-block text-[10px] font-bold tracking-wide px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                                                Kode {{ $realization->external_code }}
+                                                            </span>
+                                                        @endif
+                                                    </div>
                                                 </div>
                                             </div>
 
@@ -367,7 +387,7 @@
                                 <x-empty-state 
                                     icon="fa-solid fa-coins" 
                                     title="Belum Ada Rincian Pos Anggaran" 
-                                    description="Pos rincian anggaran untuk {{ strtolower($category->name) }} belum diinput." 
+                                    description="Belum ada pos rincian anggaran untuk {{ strtolower($category->name) }} pada tahun {{ $selectedYear }}." 
                                     compact="true"
                                 />
                             </div>

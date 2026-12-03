@@ -41,6 +41,10 @@ class APBDesController extends Controller
             ])->get();
         });
 
-        return view('apbdes.index', compact('categories', 'availableYears', 'selectedYear'));
+        $lastSyncedAt = $categories
+            ->flatMap(fn (BudgetCategory $category) => $category->realizations)
+            ->max('synced_at');
+
+        return view('apbdes.index', compact('categories', 'availableYears', 'selectedYear', 'lastSyncedAt'));
     }
 }
