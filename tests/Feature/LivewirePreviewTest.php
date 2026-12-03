@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Support\Facades\URL;
 use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 use Tests\TestCase;
@@ -26,11 +27,16 @@ class LivewirePreviewTest extends TestCase
             $this->assertStringContainsString('inline', $disposition);
             $this->assertStringNotContainsString('attachment', $disposition);
 
-            // Test fallback ketika query string dilucuti oleh reverse proxy / CDN
+            // Permintaan tanpa login dan tanpa signature wajib ditolak (401)
             $urlWithoutQuery = url('/livewire/preview-file/'.$filename);
-            $fallbackResponse = $this->get($urlWithoutQuery);
-            $fallbackResponse->assertStatus(200);
-            $this->assertStringContainsString('inline', (string) $fallbackResponse->headers->get('Content-Disposition'));
+            $this->get($urlWithoutQuery)->assertStatus(401);
+
+            // Pengguna terautentikasi tetap dapat mengakses pratinjau meski query string dilucuti CDN
+            $authResponse = $this->actingAs(User::factory()->make())->get($urlWithoutQuery);
+            $authResponse->assertStatus(200);
+            $authDisposition = (string) $authResponse->headers->get('Content-Disposition');
+            $this->assertStringContainsString('inline', $authDisposition);
+            $this->assertStringNotContainsString('attachment', $authDisposition);
         } finally {
             $storage->delete('livewire-tmp/'.$filename);
         }

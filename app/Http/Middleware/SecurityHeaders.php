@@ -32,15 +32,20 @@ class SecurityHeaders
             return $response;
         }
 
-        // Terapkan Content Security Policy (CSP) modern yang memperbolehkan Vite Dev Server & 'unsafe-eval' untuk Alpine.js
+        // Terapkan Content Security Policy (CSP) modern; sumber dev Vite hanya diizinkan pada lingkungan lokal
+        $isLocal = app()->isLocal();
+        $scriptSrc = $isLocal ? "'self' 'unsafe-inline' 'unsafe-eval' http://*:5173 https:" : "'self' 'unsafe-inline' 'unsafe-eval' https:";
+        $styleSrc = $isLocal ? "'self' 'unsafe-inline' http://*:5173 https:" : "'self' 'unsafe-inline' https:";
+        $connectSrc = $isLocal ? "'self' https: http: ws://*:5173 wss://*:5173" : "'self' https:";
+
         $csp = "default-src 'self'; ".
-               "script-src 'self' 'unsafe-inline' 'unsafe-eval' http://*:5173 https:; ".
+               "script-src {$scriptSrc}; ".
                "worker-src 'self' blob:; ".
-               "style-src 'self' 'unsafe-inline' http://*:5173 https:; ".
+               "style-src {$styleSrc}; ".
                "font-src 'self' data: https:; ".
                "img-src 'self' data: blob: https:; ".
                "frame-src 'self' https:; ".
-               "connect-src 'self' https: http: ws://*:5173 wss://*:5173; ".
+               "connect-src {$connectSrc}; ".
                "object-src 'none'; ".
                "base-uri 'self';";
 

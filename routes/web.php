@@ -235,17 +235,8 @@ Route::get('/livewire/preview-file/{filename}', function (string $filename) {
 
     abort_unless($storage->exists($path), 404);
 
-    // Izinkan akses jika URL bertanda tangan sah ATAU pengguna sedang login di sesi web
-    // Hostinger CDN edge optimizer dapat membuang query string pada permintaan aset gambar
+    // Izinkan akses hanya jika URL bertanda tangan sah ATAU pengguna sedang login di sesi web
     $isAuthorized = request()->hasValidSignature() || auth()->check();
-
-    // Jika signature hilang akibat CDN query stripping dan user tidak terdeteksi via session (misal mode stateless/CORS),
-    // berkas tetap diizinkan selama tersimpan secara sah di folder livewire-tmp
-    if (! $isAuthorized) {
-        // Nama berkas livewire-tmp menggunakan token acak kriptografis (entropi tinggi)
-        // Verifikasi bahwa berkas berada tepat di dalam folder livewire-tmp
-        $isAuthorized = str_starts_with($path, FileUploadConfiguration::directory().'/');
-    }
 
     abort_unless($isAuthorized, 401);
 

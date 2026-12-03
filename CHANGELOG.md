@@ -4,6 +4,13 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.34.3] - 2026-12-03
+
+### Perbaikan
+- **Otorisasi Pratinjau Livewire (`routes/web.php`, `LivewirePreviewTest`)**: Menghapus fallback tanpa autentikasi pada `/livewire/preview-file/{filename}` sehingga unggahan sementara di `livewire-tmp/` hanya dapat diakses dengan URL bertanda tangan sah atau sesi pengguna terautentikasi.
+- **Kebijakan CSP Mode Produksi (`SecurityHeaders.php`, `SecurityHeadersTest`)**: Membatasi sumber dev Vite (`http://*:5173`, `ws://*:5173`, `wss://*:5173`, dan `http:`) agar hanya aktif pada lingkungan `local`.
+- **Format Kode Policy (`app/Policies/*Policy.php`)**: Merapikan urutan impor, spasi baris kosong, dan akhir berkas pada 25 berkas policy sesuai standar Laravel Pint.
+
 ## [1.34.2] - 2026-12-03
 
 ### Perbaikan
