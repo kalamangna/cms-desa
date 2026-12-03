@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.33.1] - 2026-12-03
+
+### Perbaikan
+- **Badge Halaman APBDes (`resources/views/apbdes/index.blade.php`)**: Mengganti teks badge hero `Data Terverifikasi` menjadi `Integrasi Siskeudes`.
+
 ## [1.33.0] - 2026-12-03
 
 ### Fitur

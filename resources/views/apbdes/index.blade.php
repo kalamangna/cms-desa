@@ -49,7 +49,7 @@
             @endif
             <div class="flex items-center gap-3 bg-white/5 backdrop-blur border border-white/10 rounded-2xl px-5 py-3 w-fit">
                 <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-                <span class="text-white text-xs font-black uppercase tracking-widest">Data Terverifikasi</span>
+                <span class="text-white text-xs font-black uppercase tracking-widest">Integrasi Siskeudes</span>
             </div>
         </div>
     </x-slot:aside>
