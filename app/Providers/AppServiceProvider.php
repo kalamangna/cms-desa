@@ -304,14 +304,31 @@ class AppServiceProvider extends ServiceProvider
         Institution::saved($clearInstitutionCache);
         Institution::deleted($clearInstitutionCache);
 
-        $clearBudgetCache = function () use ($clearHomeData): void {
+        $clearBudgetCache = function ($model = null) use ($clearHomeData): void {
             $clearHomeData();
             Cache::forget('apbdes_categories');
+            Cache::forget('apbdes_available_years');
+
+            $years = BudgetRealization::withTrashed()
+                ->distinct()
+                ->pluck('year')
+                ->map(fn ($year): int => (int) $year)
+                ->push((int) date('Y'));
+
+            if ($model instanceof BudgetRealization && $model->year) {
+                $years->push((int) $model->year);
+            }
+
+            foreach ($years->unique() as $year) {
+                Cache::forget("apbdes_categories_{$year}");
+            }
         };
         BudgetRealization::saved($clearBudgetCache);
         BudgetRealization::deleted($clearBudgetCache);
+        BudgetRealization::restored($clearBudgetCache);
         BudgetCategory::saved($clearBudgetCache);
         BudgetCategory::deleted($clearBudgetCache);
+        BudgetCategory::restored($clearBudgetCache);
 
         $clearStatisticCache = function (): void {
             StatisticService::clearCache();

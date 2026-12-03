@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\Auditable;
 use App\Traits\HasSlug;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class BudgetCategory extends Model
 {
-    use HasSlug, SoftDeletes;
+    use Auditable, HasSlug, SoftDeletes;
 
     protected $fillable = ['name', 'slug'];
 

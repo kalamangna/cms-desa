@@ -18,6 +18,7 @@ class BudgetRealizationForm
                     ->placeholder('Dana Desa atau Pembangunan Jalan Tani')
                     ->helperText('Pos penerimaan atau pengeluaran APBDes.')
                     ->required()
+                    ->maxLength(255)
                     ->columnSpanFull(),
                 Grid::make(2)
                     ->schema([
@@ -32,6 +33,9 @@ class BudgetRealizationForm
                             ->placeholder('2026')
                             ->helperText('Tahun anggaran penetapan APBDes.')
                             ->numeric()
+                            ->integer()
+                            ->minValue(2000)
+                            ->maxValue(2100)
                             ->default(date('Y'))
                             ->required(),
                     ])
@@ -42,6 +46,7 @@ class BudgetRealizationForm
                             ->placeholder('150000000')
                             ->helperText('Jumlah alokasi anggaran yang ditetapkan dalam Rupiah.')
                             ->numeric()
+                            ->minValue(0)
                             ->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))
                             ->stripCharacters('.')
                             ->prefix('Rp')
@@ -50,6 +55,7 @@ class BudgetRealizationForm
                             ->placeholder('120000000')
                             ->helperText('Total realisasi serapan anggaran dalam Rupiah.')
                             ->numeric()
+                            ->minValue(0)
                             ->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))
                             ->stripCharacters('.')
                             ->prefix('Rp')

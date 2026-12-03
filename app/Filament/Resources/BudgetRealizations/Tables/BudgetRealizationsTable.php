@@ -3,10 +3,6 @@
 namespace App\Filament\Resources\BudgetRealizations\Tables;
 
 use App\Models\BudgetRealization;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteAction;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -17,10 +13,16 @@ class BudgetRealizationsTable
     {
         return $table
             ->defaultSort('year', 'desc')
+            ->emptyStateHeading('Belum ada data APBDes')
+            ->emptyStateDescription('Atur Kode Desa Siskeudes di menu Pengaturan lalu klik Sinkronkan Siskeudes.')
             ->columns([
                 TextColumn::make('category.name')->label('Kategori')
                     ->sortable()
                     ->searchable(),
+                TextColumn::make('external_code')->label('Kode Rekening')
+                    ->searchable()
+                    ->placeholder('-')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('title')->label('Judul')
                     ->searchable(),
                 TextColumn::make('year')->label('Tahun')
@@ -35,6 +37,11 @@ class BudgetRealizationsTable
                     ->label('%')
                     ->suffix('%')
                     ->getStateUsing(fn ($record) => number_format($record->percentage, 2)),
+                TextColumn::make('synced_at')
+                    ->label('Terakhir Disinkronkan')
+                    ->dateTime('d/m/Y H:i')
+                    ->placeholder('-')
+                    ->sortable(),
                 TextColumn::make('created_at')->label('Dibuat')
                     ->dateTime('d/m/Y H:i')
                     ->sortable()
@@ -49,15 +56,6 @@ class BudgetRealizationsTable
                     ->relationship('category', 'name')
                     ->searchable()
                     ->preload(),
-            ])
-            ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
             ]);
     }
 }

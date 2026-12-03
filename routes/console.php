@@ -36,6 +36,11 @@ Schedule::call(fn () => Artisan::call('model:prune'))
     ->daily()
     ->at('04:00');
 
+Schedule::call(fn () => Artisan::call('siskeudes:sync'))
+    ->name('siskeudes-sync')
+    ->dailyAt('05:00')
+    ->withoutOverlapping();
+
 // Menjalankan antrean (queue) di proses yang sama agar tidak membutuhkan proc_open di shared hosting
 Schedule::call(fn () => Artisan::call('queue:work', ['--stop-when-empty' => true]))
     ->name('queue-work')

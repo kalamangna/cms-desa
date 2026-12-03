@@ -7,7 +7,7 @@ Aplikasi CMS pemerintahan desa berbasis Laravel 12 dan Filament v4 untuk pengelo
 - **Data Mikro dan Statistik**: Pengelolaan hierarki wilayah dusun, keluarga, dan penduduk serta visualisasi grafik statistik kependudukan dan ekspor laporan.
 - **Manajemen Konten dan Profil**: Pengelolaan berita dengan kompresi gambar otomatis, pengumuman, galeri, infografis, aparatur desa, dan lembaga kemasyarakatan.
 - **Peta Spasial GIS**: Pemetaan batas wilayah dusun dan titik sebaran fasilitas umum berbasis Leaflet.js.
-- **Transparansi dan Repositori Publik**: Publikasi realisasi APBDes, dokumen publik, terbitan desa, dataset terbuka, dan potensi desa.
+- **Transparansi dan Repositori Publik**: Publikasi realisasi APBDes terintegrasi Siskeudes, dokumen publik, terbitan desa, dataset terbuka, dan potensi desa.
 - **Layanan Mandiri dan Interaksi Warga**: Permohonan surat berbasis NIK dengan pelacakan tiket, tanda tangan elektronik BSrE BSSN, pengaduan online, dan buku tamu.
 - **Konfigurasi dan Cadangan**: Pengaturan identitas, tema warna, SEO, hak akses berbasis peran, notifikasi Telegram, serta backup harian otomatis ke lokal dan Google Drive.
 
@@ -75,9 +75,9 @@ Langkah ringkas untuk lingkungan shared hosting atau cPanel:
 
 ## Konfigurasi Lingkungan
 
-Seluruh variabel lingkungan utama dan integrasi opsional tersedia pada [.env.example](.env.example), meliputi pengaturan basis data, backup Google Drive, notifikasi Telegram, dan TTE BSrE BSSN.
+Seluruh variabel lingkungan utama dan integrasi opsional tersedia pada [.env.example](.env.example), meliputi pengaturan basis data, backup Google Drive, notifikasi Telegram, TTE BSrE BSSN, dan Siskeudes Monitoring API.
 
-Untuk mengaktifkan TTE BSrE BSSN setelah variabel lingkungan terpasang, buka panel admin Filament pada menu **Pengaturan**, submenu **Surat dan TTE**.
+Untuk mengaktifkan TTE BSrE BSSN setelah variabel lingkungan terpasang, buka panel admin Filament pada menu **Pengaturan**, submenu **Surat dan TTE**. Untuk mengaktifkan sinkronisasi otomatis APBDes Siskeudes, buka menu **Pengaturan**, tab **Integrasi Siskeudes**, isi **Kode Desa Siskeudes**, lalu uji koneksi sebelum mengaktifkan jadwal sinkronisasi.
 
 ## Dokumentasi Terkait
 

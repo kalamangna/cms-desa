@@ -42,7 +42,7 @@ class DefaultDataSeeder extends Seeder
         });
         $adminDesaRole->syncPermissions($adminDesaPermissions);
 
-        $user = User::firstOrCreate(
+        $user = User::withTrashed()->firstOrCreate(
             ['username' => 'kalamangna'],
             [
                 'name' => 'Super Admin',

@@ -15,6 +15,8 @@ class BudgetCategoryForm
                     ->placeholder('Pendapatan, Belanja, atau Pembiayaan')
                     ->helperText('Nama kelompok utama transaksi APBDes.')
                     ->required()
+                    ->maxLength(255)
+                    ->unique(ignoreRecord: true)
                     ->columnSpanFull(),
             ]);
     }

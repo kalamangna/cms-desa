@@ -18,10 +18,10 @@ class VillageProfileSeeder extends Seeder
         $this->command->info('Membersihkan dan membuat data Perangkat Desa dan Kelembagaan...');
 
         // 1. Data Dusun (Dikosongkan agar wilayah diisi manual/riil oleh desa)
-        Dusun::query()->forceDelete();
+        Dusun::query()->delete();
 
         // 2. Data Perangkat Desa (Hanya Kepala Desa)
-        Official::query()->forceDelete();
+        Official::withTrashed()->forceDelete();
         Official::create([
             'name' => 'Andi Syamsuddin',
             'position' => 'Kepala Desa',

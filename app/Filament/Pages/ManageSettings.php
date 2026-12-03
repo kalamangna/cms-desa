@@ -3,10 +3,12 @@
 namespace App\Filament\Pages;
 
 use App\Exceptions\BsreException;
+use App\Exceptions\SiskeudesException;
 use App\Models\Official;
 use App\Models\Setting;
 use App\Services\BsreService;
 use App\Services\LetterNumberService;
+use App\Services\SiskeudesService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
@@ -64,6 +66,9 @@ class ManageSettings extends Page implements HasForms
         }
         $settings['tte_enabled'] = isset($settings['tte_enabled'])
             ? filter_var($settings['tte_enabled'], FILTER_VALIDATE_BOOLEAN)
+            : false;
+        $settings['siskeudes_enabled'] = isset($settings['siskeudes_enabled'])
+            ? filter_var($settings['siskeudes_enabled'], FILTER_VALIDATE_BOOLEAN)
             : false;
         $this->form->fill($settings);
     }
@@ -290,6 +295,54 @@ class ManageSettings extends Page implements HasForms
                                                     Notification::make()
                                                         ->danger()
                                                         ->title('Pemeriksaan sertifikat BSrE gagal')
+                                                        ->body($e->getMessage())
+                                                        ->send();
+                                                }
+                                            })
+                                    ),
+                            ]),
+                        Tabs\Tab::make('Integrasi Siskeudes')
+                            ->icon('heroicon-o-banknotes')
+                            ->columns(2)
+                            ->components([
+                                Toggle::make('siskeudes_enabled')
+                                    ->label('Aktifkan Sinkronisasi Siskeudes')
+                                    ->default(false)
+                                    ->helperText('Menyinkronkan data APBDes secara otomatis setiap hari pukul 05.00 dari Siskeudes Monitoring API.')
+                                    ->columnSpanFull(),
+                                TextInput::make('siskeudes_kd_desa')
+                                    ->label('Kode Desa Siskeudes')
+                                    ->placeholder('01.2003.')
+                                    ->helperText('Kode desa sesuai format Siskeudes Kabupaten Sinjai.')
+                                    ->maxLength(30)
+                                    ->suffixAction(
+                                        Action::make('checkSiskeudesConnection')
+                                            ->label('Cek Koneksi Siskeudes')
+                                            ->icon('heroicon-o-signal')
+                                            ->color('info')
+                                            ->action(function (?string $state, SiskeudesService $siskeudesService): void {
+                                                $kdDesa = trim((string) $state);
+                                                if ($kdDesa === '') {
+                                                    Notification::make()
+                                                        ->danger()
+                                                        ->title('Kode desa Siskeudes masih kosong')
+                                                        ->body('Isi kode desa terlebih dahulu sebelum memeriksa koneksi ke Siskeudes.')
+                                                        ->send();
+
+                                                    return;
+                                                }
+
+                                                try {
+                                                    $village = $siskeudesService->checkVillage($kdDesa);
+                                                    Notification::make()
+                                                        ->success()
+                                                        ->title('Koneksi Siskeudes berhasil')
+                                                        ->body('Terhubung ke '.$village['nama_desa'].' pada '.$village['nama_kecamatan'].'.')
+                                                        ->send();
+                                                } catch (SiskeudesException $e) {
+                                                    Notification::make()
+                                                        ->danger()
+                                                        ->title('Koneksi Siskeudes gagal')
                                                         ->body($e->getMessage())
                                                         ->send();
                                                 }

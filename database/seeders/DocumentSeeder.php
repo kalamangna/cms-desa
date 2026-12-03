@@ -17,7 +17,7 @@ class DocumentSeeder extends Seeder
         $this->command->info('Membersihkan dan membuat data Dokumen Publik...');
 
         // Membersihkan data lama dokumen
-        Document::query()->forceDelete();
+        Document::withTrashed()->forceDelete();
 
         // 1. Dokumen
         $documents = [

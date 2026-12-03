@@ -17,8 +17,8 @@ class PopulationSeeder extends Seeder
     {
         $this->command->info('Membuat data Keluarga dan Penduduk...');
 
-        Citizen::query()->forceDelete();
-        Family::query()->forceDelete();
+        Citizen::withTrashed()->forceDelete();
+        Family::withTrashed()->forceDelete();
 
         $faker = Faker::create('id_ID');
 

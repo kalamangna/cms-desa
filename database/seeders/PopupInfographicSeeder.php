@@ -16,7 +16,7 @@ class PopupInfographicSeeder extends Seeder
         $this->command->info('Membersihkan dan membuat data Popup Infografis...');
 
         // Membersihkan data lama popup
-        PopupInfographic::query()->forceDelete();
+        PopupInfographic::query()->delete();
 
         // Kategori Statistik sengaja tidak di-seed agar tetap dikelola manual/ril desa.
 
@@ -32,7 +32,7 @@ class PopupInfographicSeeder extends Seeder
         // 2. Popup Infografis
         $popups = [
             [
-                'title' => 'Selamat Datang di Website Desa Tompobulu',
+                'title' => 'Selamat Datang di Website Resmi Desa',
                 'image' => 'popup-infographics/meta.webp',
                 'sort_order' => 1,
                 'is_active' => true,

@@ -15,9 +15,9 @@ class ArticleSeeder extends Seeder
     {
         $this->command->info('Membersihkan dan membuat data Kategori, Artikel, dan Pengumuman...');
 
-        Category::query()->forceDelete();
-        Post::query()->forceDelete();
-        Announcement::query()->forceDelete();
+        Post::withTrashed()->forceDelete();
+        Announcement::withTrashed()->forceDelete();
+        Category::withTrashed()->forceDelete();
 
         $faker = Faker::create('id_ID');
 

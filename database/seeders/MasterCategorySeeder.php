@@ -19,7 +19,7 @@ class MasterCategorySeeder extends Seeder
         ];
 
         foreach ($newsCategories as $name) {
-            Category::firstOrCreate(
+            Category::withTrashed()->firstOrCreate(
                 ['slug' => Str::slug($name)],
                 ['name' => $name]
             );
@@ -32,7 +32,7 @@ class MasterCategorySeeder extends Seeder
         ];
 
         foreach ($budgetCategories as $name) {
-            BudgetCategory::firstOrCreate(
+            BudgetCategory::withTrashed()->firstOrCreate(
                 ['slug' => Str::slug($name)],
                 ['name' => $name]
             );

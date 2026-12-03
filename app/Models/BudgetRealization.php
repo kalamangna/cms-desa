@@ -2,13 +2,17 @@
 
 namespace App\Models;
 
+use App\Traits\Auditable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Cache;
 
 class BudgetRealization extends Model
 {
-    use SoftDeletes;
+    use Auditable, SoftDeletes;
+
+    public const SOURCE_MANUAL = 'manual';
+
+    public const SOURCE_SISKEUDES = 'siskeudes';
 
     protected $fillable = [
         'budget_category_id',
@@ -16,12 +20,16 @@ class BudgetRealization extends Model
         'year',
         'budget_amount',
         'realization_amount',
+        'source',
+        'external_code',
+        'synced_at',
     ];
 
     protected $casts = [
         'budget_amount' => 'float',
         'realization_amount' => 'float',
         'year' => 'integer',
+        'synced_at' => 'datetime',
     ];
 
     public function category()
@@ -36,17 +44,5 @@ class BudgetRealization extends Model
         }
 
         return min(($this->realization_amount / $this->budget_amount) * 100, 100);
-    }
-
-    protected static function booted()
-    {
-        $clearCache = function ($realization) {
-            $year = $realization->year ?? date('Y');
-            Cache::forget("home_budget_summary_{$year}");
-            Cache::forget("home_belanja_details_{$year}");
-        };
-
-        static::saved($clearCache);
-        static::deleted($clearCache);
     }
 }

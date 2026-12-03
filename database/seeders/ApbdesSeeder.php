@@ -16,8 +16,8 @@ class ApbdesSeeder extends Seeder
         $this->command->info('Membersihkan dan membuat data APBDes...');
 
         // Membersihkan data lama APBDes
-        BudgetRealization::query()->forceDelete();
-        BudgetCategory::query()->forceDelete();
+        BudgetRealization::withTrashed()->forceDelete();
+        BudgetCategory::withTrashed()->forceDelete();
 
         // 1. APBDes (Kategori)
         $catPendapatan = BudgetCategory::create(['name' => 'Pendapatan', 'slug' => 'pendapatan']);

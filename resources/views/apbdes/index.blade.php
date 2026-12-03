@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'APBDes ' . date('Y') . ' | Desa ' . ($site_settings['village_name'] ?? ''))
+@section('title', 'APBDes ' . $selectedYear . ' | Desa ' . ($site_settings['village_name'] ?? ''))
 @section('meta_description', 'Laporan transparansi APBDes dan realisasi anggaran Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
@@ -18,7 +18,7 @@
                 "name": "Pemerintah Desa {{ $site_settings['village_name'] ?? '' }}",
                 "url": "{{ url('/') }}"
             },
-            "description": "Laporan transparansi Anggaran Pendapatan dan Belanja Desa (APBDes) Desa {{ $site_settings['village_name'] ?? '' }} tahun berjalan."
+            "description": "Laporan transparansi Anggaran Pendapatan dan Belanja Desa (APBDes) Desa {{ $site_settings['village_name'] ?? '' }} tahun {{ $selectedYear }}."
         }
     ]
 }
@@ -32,13 +32,25 @@
 <x-page-header
     breadcrumb="APBDes"
     title="APBDes"
-    :highlight="date('Y')"
+    :highlight="(string) $selectedYear"
     :description="'Transparansi anggaran pendapatan dan realisasi belanja Desa ' . ($site_settings['village_name'] ?? '') . '.'"
 >
     <x-slot:aside>
-        <div class="flex items-center gap-3 bg-white/5 backdrop-blur border border-white/10 rounded-2xl px-5 py-3 w-fit mb-2">
-            <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-            <span class="text-white text-xs font-black uppercase tracking-widest">Data Terverifikasi</span>
+        <div class="flex flex-wrap items-center gap-3 mb-2">
+            @if($availableYears->count() > 1)
+                <form method="GET" action="{{ route('apbdes.index') }}">
+                    <label for="apbdes-year" class="sr-only">Tahun Anggaran</label>
+                    <select id="apbdes-year" name="year" onchange="this.form.submit()" class="min-h-11 rounded-2xl bg-white/10 backdrop-blur border border-white/15 px-4 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer">
+                        @foreach($availableYears as $yearOption)
+                            <option value="{{ $yearOption }}" class="bg-slate-900 text-white" @selected($selectedYear === $yearOption)>Tahun {{ $yearOption }}</option>
+                        @endforeach
+                    </select>
+                </form>
+            @endif
+            <div class="flex items-center gap-3 bg-white/5 backdrop-blur border border-white/10 rounded-2xl px-5 py-3 w-fit">
+                <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                <span class="text-white text-xs font-black uppercase tracking-widest">Data Terverifikasi</span>
+            </div>
         </div>
     </x-slot:aside>
 </x-page-header>
@@ -64,38 +76,38 @@
             $percentage       = $totalBudget > 0 ? ($totalRealization / $totalBudget) * 100 : 0;
 
             // Catatan: Warna statis khusus visualisasi data APBDes sesuai Poin 2 DESIGN.md
-            $theme = match($category->name) {
-                'Pendapatan' => [
-                    'text'     => 'text-emerald-600',
+            $theme = match($category->slug) {
+                'pendapatan' => [
+                    'text'     => 'text-emerald-600 dark:text-emerald-400',
                     'bg'       => 'bg-emerald-500',
                     'bar'      => 'bg-emerald-500',
-                    'light-bg' => 'bg-emerald-50',
+                    'light-bg' => 'bg-emerald-50 dark:bg-emerald-950/60',
                     'shadow'   => 'shadow-emerald-200/40',
                     'ring'     => 'ring-emerald-500/30',
                     'icon'     => 'fa-solid fa-coins',
-                    'icon-bg'  => 'bg-emerald-100 text-emerald-700',
+                    'icon-bg'  => 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300',
                     'gradient' => 'from-emerald-500 to-emerald-700',
                 ],
-                'Belanja' => [
-                    'text'     => 'text-sky-600',
+                'belanja' => [
+                    'text'     => 'text-sky-600 dark:text-sky-400',
                     'bg'       => 'bg-sky-500',
                     'bar'      => 'bg-sky-500',
-                    'light-bg' => 'bg-sky-50',
+                    'light-bg' => 'bg-sky-50 dark:bg-sky-950/60',
                     'shadow'   => 'shadow-sky-200/40',
                     'ring'     => 'ring-sky-500/30',
                     'icon'     => 'fa-solid fa-arrow-trend-down',
-                    'icon-bg'  => 'bg-sky-100 text-sky-700',
+                    'icon-bg'  => 'bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300',
                     'gradient' => 'from-sky-500 to-sky-700',
                 ],
                 default => [
-                    'text'     => 'text-amber-600',
+                    'text'     => 'text-amber-600 dark:text-amber-400',
                     'bg'       => 'bg-amber-500',
                     'bar'      => 'bg-amber-500',
-                    'light-bg' => 'bg-amber-50',
+                    'light-bg' => 'bg-amber-50 dark:bg-amber-950/60',
                     'shadow'   => 'shadow-amber-200/40',
                     'ring'     => 'ring-amber-500/30',
                     'icon'     => 'fa-solid fa-building-columns',
-                    'icon-bg'  => 'bg-amber-100 text-amber-700',
+                    'icon-bg'  => 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300',
                     'gradient' => 'from-amber-500 to-amber-700',
                 ],
             };
@@ -155,17 +167,19 @@
         </div>
         @endforeach
     </div>
+    @endif
 </div>
 
 {{-- ═══════════════════════════════════════════════════════
      DETAIL PER CATEGORY – accordion style with Alpine.js
 ═══════════════════════════════════════════════════════ --}}
+@if($categories->isNotEmpty())
 <div class="bg-slate-50 dark:bg-slate-950 min-h-screen">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20">
         <div class="mb-12 text-center md:text-left">
             <div class="flex items-center gap-3 mb-4 md:justify-start justify-center">
                 <div class="h-px w-8 bg-primary-600"></div>
-                <span class="text-primary-700 font-black text-xs uppercase tracking-[0.25em]">Rincian Anggaran</span>
+                <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-[0.25em]">Rincian Anggaran</span>
             </div>
             <h2 class="text-2xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Detail Transparansi Dana</h2>
         </div>
@@ -174,27 +188,27 @@
             @foreach($categories as $category)
             @php
                 // Warna visualisasi grafik & ring per kategori (statis sesuai Poin 2 DESIGN.md)
-                $theme = match($category->name) {
-                    'Pendapatan' => [
-                        'text'   => 'text-emerald-600',
+                $theme = match($category->slug) {
+                    'pendapatan' => [
+                        'text'   => 'text-emerald-600 dark:text-emerald-400',
                         'border' => 'border-emerald-500',
                         'bar'    => 'bg-emerald-500',
                         'chart'  => '#10b981',
-                        'label'  => 'bg-emerald-50 text-emerald-700 border-emerald-100',
+                        'label'  => 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900',
                     ],
-                    'Belanja' => [
-                        'text'   => 'text-sky-600',
+                    'belanja' => [
+                        'text'   => 'text-sky-600 dark:text-sky-400',
                         'border' => 'border-sky-500',
                         'bar'    => 'bg-sky-500',
                         'chart'  => '#0ea5e9',
-                        'label'  => 'bg-sky-50 text-sky-700 border-sky-100',
+                        'label'  => 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-100 dark:border-sky-900',
                     ],
                     default => [
-                        'text'   => 'text-amber-600',
+                        'text'   => 'text-amber-600 dark:text-amber-400',
                         'border' => 'border-amber-500',
                         'bar'    => 'bg-amber-500',
                         'chart'  => '#f59e0b',
-                        'label'  => 'bg-amber-50 text-amber-700 border-amber-100',
+                        'label'  => 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-100 dark:border-amber-900',
                     ],
                 };
                 $totalBudget      = $category->realizations->sum('budget_amount');
@@ -211,7 +225,7 @@
                         <div class="mb-6">
                             <div class="flex items-center gap-3 mb-4">
                                 <div class="h-px w-8 bg-primary-600"></div>
-                                <span class="text-primary-700 font-black text-xs uppercase tracking-[0.25em]">Detail Transparansi</span>
+                                <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-[0.25em]">Detail Transparansi</span>
                             </div>
                             <h3 class="text-3xl md:text-4xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mb-4 leading-tight">
                                 Rincian <br class="hidden lg:block">{{ $category->name }}
@@ -285,7 +299,7 @@
                                         ? ['label' => 'Sedang', 'cls' => 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-900']
                                         : ['label' => 'Rendah', 'cls' => 'bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-900']);
                             @endphp
-                            <div class="bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+                            <div class="group bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
                                 {{-- Progress accent top --}}
                                 <div class="h-1 w-full bg-slate-100 dark:bg-slate-800">
                                     <div class="{{ $theme['bar'] }} h-full transition-all duration-700 rounded-full"
@@ -336,7 +350,7 @@
                                                             stroke="{{ $theme['chart'] }}"
                                                             stroke-width="8"
                                                             stroke-linecap="round"
-                                                            stroke-dasharray="{{ $rPct * 2.136 }}, 213.6"
+                                                            stroke-dasharray="{{ min($rPct, 100) * 2.136 }}, 213.6"
                                                             style="transition: stroke-dasharray 1s ease;"/>
                                                 </svg>
                                                 <div class="absolute inset-0 flex items-center justify-center">
@@ -365,9 +379,9 @@
             </div>{{-- /category block --}}
             @endforeach
         </div>
-        @endif
     </div>
 </div>
+@endif
 
 @endsection
 

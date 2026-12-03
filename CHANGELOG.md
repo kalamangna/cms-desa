@@ -4,6 +4,21 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-03
+
+### Fitur
+- **Integrasi Penuh APBDes dengan Siskeudes Monitoring API (`SiskeudesService`, `SiskeudesException`, `SyncSiskeudesCommand`, `routes/console.php`, `ManageSettings`, `ListBudgetRealizations`, `BudgetRealizationResource`, `BudgetCategoryResource`, `SiskeudesSyncTest`)**:
+  - Menambahkan `SiskeudesService` beserta `SiskeudesException`, konfigurasi `services.siskeudes` di `config/services.php`, dan variabel lingkungan di `.env.example` untuk menarik dan mengagregasikan rincian anggaran (`4.*`, `5.1.`–`5.4.`, `6.*`) serta realisasi mutasi BKU dari Siskeudes Monitoring API.
+  - Menambahkan migrasi `2026_12_03_092500_add_siskeudes_sync_columns_to_budget_realizations_table` (`source`, `external_code`, `synced_at`, dan indeks `budget_realizations_sync_lookup_idx`) beserta pembaruan model `BudgetRealization`.
+  - Menambahkan perintah `siskeudes:sync` dan jadwal sinkronisasi otomatis harian pukul `05:00` di `routes/console.php`.
+  - Menambahkan tab `Integrasi Siskeudes` pada `ManageSettings` untuk pengaturan `siskeudes_enabled`, `siskeudes_kd_desa`, dan pengecekan koneksi desa, serta tombol `Sinkronkan Siskeudes` di `ListBudgetRealizations`.
+  - Menonaktifkan seluruh input, ubah, dan hapus manual pada `BudgetRealizationResource` serta menyembunyikan `BudgetCategoryResource` dari navigasi agar APBDes 100% dikelola melalui sinkronisasi Siskeudes, lengkap dengan cakupan pengujian di `SiskeudesSyncTest`.
+
+### Perbaikan
+- **Halaman Publik APBDes dan Seeder (`APBDesController`, `resources/views/apbdes/index.blade.php`, `AppServiceProvider`, `APBDesTest`, `database/seeders/`)**:
+  - Menambahkan filter tahun anggaran, dukungan mode gelap, dan pemetaan tema berbasis `slug` pada halaman publik APBDes beserta pembersihan cache per tahun dan pengujian `APBDesTest`.
+  - Menyesuaikan berkas seeder agar konsisten dengan struktur kategori dan data APBDes.
+
 ## [1.32.14] - 2026-12-02
 
 ### Perbaikan

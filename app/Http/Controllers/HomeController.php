@@ -69,6 +69,7 @@ class HomeController extends Controller
 
             $aggregates = BudgetRealization::where('budget_realizations.year', $currentYear)
                 ->join('budget_categories', 'budget_realizations.budget_category_id', '=', 'budget_categories.id')
+                ->whereNull('budget_categories.deleted_at')
                 ->groupBy('budget_categories.slug')
                 ->select(
                     'budget_categories.slug',

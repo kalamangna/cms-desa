@@ -18,9 +18,9 @@ class GalleryAndPotentialSeeder extends Seeder
         $this->command->info('Membersihkan dan membuat data modul tambahan (Galeri, Potensi)...');
 
         // Membersihkan data lama
-        Gallery::query()->forceDelete();
-        VillagePotential::query()->forceDelete();
-        PublicFacility::query()->forceDelete();
+        Gallery::withTrashed()->forceDelete();
+        VillagePotential::query()->delete();
+        PublicFacility::query()->delete();
 
         // 1. Galeri
         $galleries = [
