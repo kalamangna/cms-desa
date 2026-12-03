@@ -4,6 +4,13 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.33.4] - 2026-12-03
+
+### Perbaikan
+- **Tampilan Pembiayaan dan Deskripsi Hero APBDes (`resources/views/apbdes/index.blade.php`)**:
+  - Menghapus pengulangan frasa `tersinkronisasi dari Siskeudes` pada deskripsi hero halaman APBDes.
+  - Menyesuaikan tampilan kategori Pembiayaan tanpa realisasi BKU agar menampilkan pagu anggaran dan grafik berbasis anggaran tanpa menampilkan realisasi atau persentase nol.
+
 ## [1.33.3] - 2026-12-03
 
 ### Perbaikan

@@ -33,7 +33,7 @@
     breadcrumb="APBDes"
     title="APBDes"
     :highlight="(string) $selectedYear"
-    :description="'Transparansi anggaran dan realisasi APBDes Desa ' . ($site_settings['village_name'] ?? '') . ' tersinkronisasi dari Siskeudes.'"
+    :description="'Transparansi anggaran dan realisasi APBDes Desa ' . ($site_settings['village_name'] ?? '') . '.'"
 >
     <x-slot:aside>
         <div class="flex flex-wrap items-center gap-3 mb-2">
@@ -79,6 +79,7 @@
             $totalBudget      = $category->realizations->sum('budget_amount');
             $totalRealization = $category->realizations->sum('realization_amount');
             $percentage       = $totalBudget > 0 ? ($totalRealization / $totalBudget) * 100 : 0;
+            $isBudgetOnlyPembiayaan = $category->slug === 'pembiayaan' && $totalRealization <= 0;
 
             // Catatan: Warna statis khusus visualisasi data APBDes sesuai Poin 2 DESIGN.md
             $theme = match($category->slug) {
@@ -143,6 +144,7 @@
                             Rp {{ number_format($totalBudget, 0, ',', '.') }}
                         </p>
                     </div>
+                    @if(! $isBudgetOnlyPembiayaan)
                     <div>
                         <p class="text-slate-400 dark:text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">Realisasi</p>
                         <p class="text-xl sm:text-2xl font-heading font-black tracking-tight tabular-nums {{ $theme['text'] }} break-words">
@@ -167,6 +169,16 @@
                             {{ $category->realizations->count() }} pos anggaran
                         </p>
                     </div>
+                    @else
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                            Pagu pembiayaan dan penyeimbang SILPA desa
+                        </p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-2">
+                            {{ $category->realizations->count() }} pos anggaran
+                        </p>
+                    </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -219,6 +231,7 @@
                 $totalBudget      = $category->realizations->sum('budget_amount');
                 $totalRealization = $category->realizations->sum('realization_amount');
                 $pct              = $totalBudget > 0 ? ($totalRealization / $totalBudget) * 100 : 0;
+                $isBudgetOnlyPembiayaan = $category->slug === 'pembiayaan' && $totalRealization <= 0;
             @endphp
 
             <div class="relative" x-data="{ open: true }">
@@ -243,11 +256,19 @@
 
                         {{-- Summary pill --}}
                         <div class="flex items-center gap-3 mb-6 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs">
-                            <div class="flex-1">
-                                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Total Realisasi</p>
-                                <p class="font-extrabold text-slate-900 dark:text-slate-100 text-lg">Rp {{ number_format($totalRealization, 0, ',', '.') }}</p>
-                            </div>
-                            <span class="text-2xl font-black {{ $theme['text'] }}">{{ number_format($pct, 0) }}%</span>
+                            @if(! $isBudgetOnlyPembiayaan)
+                                <div class="flex-1">
+                                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Total Realisasi</p>
+                                    <p class="font-extrabold text-slate-900 dark:text-slate-100 text-lg">Rp {{ number_format($totalRealization, 0, ',', '.') }}</p>
+                                </div>
+                                <span class="text-2xl font-black {{ $theme['text'] }}">{{ number_format($pct, 0) }}%</span>
+                            @else
+                                <div class="flex-1">
+                                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Total Anggaran</p>
+                                    <p class="font-extrabold text-slate-900 dark:text-slate-100 text-lg">Rp {{ number_format($totalBudget, 0, ',', '.') }}</p>
+                                </div>
+                                <span class="text-xs font-black uppercase tracking-widest {{ $theme['text'] }}">Pagu</span>
+                            @endif
                         </div>
 
                         {{-- Doughnut Chart card --}}
@@ -256,7 +277,7 @@
                             <h4 class="text-center font-heading font-bold text-slate-900 dark:text-slate-100 mb-6 relative z-10 text-sm">
                                 Distribusi Dana
                             </h4>
-                            @if($category->realizations->sum('realization_amount') > 0)
+                            @if($totalRealization > 0 || ($isBudgetOnlyPembiayaan && $totalBudget > 0))
                             <div class="h-56 relative z-10">
                                 <div id="chart-{{ $category->id }}"></div>
                             </div>
@@ -295,10 +316,11 @@
                         <div class="space-y-4" x-show="open" x-transition>
                             @forelse($category->realizations as $realization)
                             @php
+                                $isItemBudgetOnlyPembiayaan = $category->slug === 'pembiayaan' && $realization->realization_amount <= 0;
                                 if ($realization->budget_amount <= 0 && $realization->realization_amount > 0) {
                                     $rPct = 100;
                                     $status = ['label' => 'Terealisasi', 'cls' => 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900'];
-                                } elseif ($category->slug === 'pembiayaan' && $realization->realization_amount <= 0) {
+                                } elseif ($isItemBudgetOnlyPembiayaan) {
                                     $rPct = 0;
                                     $status = ['label' => 'Pagu Tercatat', 'cls' => 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-900'];
                                 } else {
@@ -313,11 +335,13 @@
                                 }
                             @endphp
                             <div class="group bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+                                @if(! $isItemBudgetOnlyPembiayaan)
                                 {{-- Progress accent top --}}
                                 <div class="h-1 w-full bg-slate-100 dark:bg-slate-800">
                                     <div class="{{ $theme['bar'] }} h-full transition-all duration-700 rounded-full"
                                          style="width: {{ min($rPct, 100) }}%"></div>
                                 </div>
+                                @endif
 
                                 <div class="p-4 sm:p-6 md:p-7">
                                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
@@ -345,22 +369,25 @@
                                             </div>
 
                                             {{-- Budget vs realization row --}}
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-100 dark:border-slate-700">
+                                            <div class="grid grid-cols-1 {{ $isItemBudgetOnlyPembiayaan ? '' : 'sm:grid-cols-2' }} gap-3 sm:gap-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-100 dark:border-slate-700">
                                                 <div>
                                                     <p class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Anggaran</p>
                                                     <p class="font-bold text-slate-800 dark:text-slate-100 text-sm md:text-base">
                                                         Rp {{ number_format($realization->budget_amount, 0, ',', '.') }}
                                                     </p>
                                                 </div>
+                                                @if(! $isItemBudgetOnlyPembiayaan)
                                                 <div>
                                                     <p class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Realisasi</p>
                                                     <p class="font-extrabold {{ $theme['text'] }} text-sm md:text-base">
                                                         Rp {{ number_format($realization->realization_amount, 0, ',', '.') }}
                                                     </p>
                                                 </div>
+                                                @endif
                                             </div>
                                         </div>
 
+                                        @if(! $isItemBudgetOnlyPembiayaan)
                                         {{-- Right: percentage ring --}}
                                         <div class="flex-shrink-0 flex flex-col items-center gap-1.5 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-800 pt-5 md:pt-0 md:pl-7">
                                             <div class="relative w-18 h-18 md:w-20 md:h-20">
@@ -379,6 +406,7 @@
                                             </div>
                                             <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Capaian</span>
                                         </div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -415,6 +443,11 @@
         const chartTheme = isDark ? 'dark' : 'light';
 
         @foreach($categories as $category)
+        @php
+            $chartMetric = $category->slug === 'pembiayaan' && $category->realizations->sum('realization_amount') <= 0
+                ? 'budget_amount'
+                : 'realization_amount';
+        @endphp
         (function() {
             const element = document.getElementById('chart-{{ $category->id }}');
             if (!element) return;
@@ -428,7 +461,7 @@
                 dataLabels: {
                     enabled: false
                 },
-                series: {!! json_encode($category->realizations->pluck('realization_amount')->map(fn($v) => (float)$v)) !!},
+                series: {!! json_encode($category->realizations->pluck($chartMetric)->map(fn($v) => (float)$v)) !!},
                 labels: {!! json_encode($category->realizations->pluck('title')) !!},
                 colors: [
                     '#10b981', '#0ea5e9', '#f59e0b', '#6366f1', '#ec4899', '#8b5cf6',
