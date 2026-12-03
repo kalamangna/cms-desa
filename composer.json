@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "kalamangna/cms-desa",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Aplikasi CMS pemerintahan desa berbasis Laravel 12 dan Filament v4.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {

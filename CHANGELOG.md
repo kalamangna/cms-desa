@@ -4,6 +4,12 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.34.2] - 2026-12-03
+
+### Perbaikan
+- **Metadata Paket Proyek (`composer.json`, `package.json`, `package-lock.json`)**: Memperbarui nama dan deskripsi paket proyek dari bawaan template ke identitas `cms-desa`.
+- **Aset Gambar Pimpinan Daerah (`public/img/bupati_wakil_sinjai.png`)**: Menambahkan aset gambar potret pimpinan daerah Kabupaten Sinjai.
+
 ## [1.34.1] - 2026-12-03
 
 ### Fitur
