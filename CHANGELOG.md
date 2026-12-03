@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.33.5] - 2026-12-03
+
+### Perbaikan
+- **Rendering Hero Safari iOS (`home.blade.php`, `page-header.blade.php`)**: Menghapus elemen dekorasi latar `blur-3xl` pada hero beranda dan komponen header halaman guna mencegah munculnya artefak kotak hitam GPU compositing pada peramban Safari iOS.
+
 ## [1.33.4] - 2026-12-03
 
 ### Perbaikan
