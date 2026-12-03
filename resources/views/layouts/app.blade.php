@@ -745,7 +745,7 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
         <div class="absolute -top-px left-0 right-0 h-24 bg-gradient-to-b from-primary-500/5 to-transparent pointer-events-none"></div>
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-8">
 
                 <!-- Brand col -->
                 <div class="md:col-span-2 lg:col-span-2">
@@ -828,6 +828,37 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60"></i>
                                     <span class="text-slate-300 text-sm font-medium">08.00 – 16.00 WITA</span>
                                 </div>
                             </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tautan Terkait -->
+                <div>
+                    <h2 class="text-xs font-black uppercase tracking-widest mb-6 text-primary-400">Tautan Terkait</h2>
+                    <ul class="space-y-3 text-sm text-slate-300 font-medium">
+                        <li>
+                            <a href="https://sinjaikab.go.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
+                                <span>Pemkab Sinjai</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://humas.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
+                                <span>Humas Sinjai</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://ppidkab.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
+                                <span>PPID Sinjai</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://satudata.sinjaikab.go.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-1 hover:text-primary-400 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm">
+                                <span>Satu Data Sinjai</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                            </a>
                         </li>
                     </ul>
                 </div>

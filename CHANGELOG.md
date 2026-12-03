@@ -4,6 +4,12 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.34.1] - 2026-12-03
+
+### Fitur
+- **Tautan Terkait Pemerintah Kabupaten Sinjai di Footer (`resources/views/layouts/app.blade.php`)**:
+  - Menambahkan kolom **Tautan Terkait** pada footer yang memuat tautan ke **Pemkab Sinjai**, **Humas Sinjai**, **PPID Sinjai**, dan **Satu Data Sinjai** dengan atribut keamanan `rel="noopener noreferrer"` serta menyesuaikan grid desktop footer menjadi 6 kolom.
+
 ## [1.34.0] - 2026-12-03
 
 ### Fitur
