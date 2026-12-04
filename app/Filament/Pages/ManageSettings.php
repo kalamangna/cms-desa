@@ -221,16 +221,19 @@ class ManageSettings extends Page implements HasForms
                                     ->placeholder(LetterNumberService::DEFAULT_FORMAT)
                                     ->default(LetterNumberService::DEFAULT_FORMAT)
                                     ->helperText('Token tersedia: {kode_klasifikasi}, {nomor_urut}, {kode_desa}, {bulan_romawi}, {tahun}.'),
-                                Select::make('tte_default_signer_official_id')
+                                Placeholder::make('tte_default_signer_info')
                                     ->label('Pejabat Penanda Tangan')
-                                    ->placeholder('Pilih Pejabat Desa')
-                                    ->options(fn () => Official::query()->orderBy('order')->get()->mapWithKeys(fn (Official $official) => [
-                                        $official->id => $official->name.' - '.$official->position,
-                                    ])->all())
-                                    ->searchable()
-                                    ->preload(),
+                                    ->content(function (): string {
+                                        $head = Official::where('level', 1)->orderBy('order')->first()
+                                            ?? Official::whereNull('parent_id')->orderBy('order')->first()
+                                            ?? Official::orderBy('order')->first();
+
+                                        return $head
+                                            ? $head->name.' - '.$head->position
+                                            : 'Belum ada data Kepala Desa. Lengkapi di menu Aparatur Desa.';
+                                    }),
                                 TextInput::make('tte_default_signer_nik')
-                                    ->label('NIK Penanda Tangan')
+                                    ->label('NIK Kepala Desa Penanda Tangan')
                                     ->placeholder('16 digit NIK')
                                     ->helperText('NIK pejabat yang terdaftar pada layanan BSrE BSSN.')
                                     ->maxLength(16)
@@ -346,6 +349,7 @@ class ManageSettings extends Page implements HasForms
     public function save(): void
     {
         $data = $this->form->getState();
+        unset($data['tte_default_signer_official_id']);
 
         foreach ($data as $key => $value) {
             $valueToStore = is_array($value) ? json_encode($value) : $value;

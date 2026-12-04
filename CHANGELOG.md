@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.34.5] - 2026-12-05
+
+### Perbaikan
+- **Penanda Tangan TTE Otomatis Kepala Desa (`LetterDocumentService`, `ManageSettings`, `EditServiceRequest`)**: Menghapus dropdown manual Pejabat Penanda Tangan pada tab Surat dan TTE sehingga penanda tangan TTE otomatis mengambil Kepala Desa aktif (`level = 1`).
+
 ## [1.34.4] - 2026-12-05
 
 ### Perbaikan
