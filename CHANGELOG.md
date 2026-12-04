@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.34.4] - 2026-12-05
+
+### Perbaikan
+- **Widget Aksesibilitas Sinjai Statis (`ManageSettings`, `layouts/app.blade.php`, `SettingSeeder`, `A11yWidgetTest`)**: Menghapus switch dan pengaturan posisi widget aksesibilitas dari halaman Pengaturan sehingga skrip `a11y-sinjaikab` selalu dimuat statis di posisi `bottom-left`.
+
 ## [1.34.3] - 2026-12-03
 
 ### Perbaikan

@@ -15,7 +15,6 @@ use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
@@ -58,11 +57,6 @@ class ManageSettings extends Page implements HasForms
                     $settings[$key] = $decoded;
                 }
             }
-        }
-        if (isset($settings['enable_a11y_widget'])) {
-            $settings['enable_a11y_widget'] = filter_var($settings['enable_a11y_widget'], FILTER_VALIDATE_BOOLEAN);
-        } else {
-            $settings['enable_a11y_widget'] = true;
         }
         $this->form->fill($settings);
     }
@@ -207,20 +201,6 @@ class ManageSettings extends Page implements HasForms
                                     ])
                                     ->default('#10b981')
                                     ->required(),
-                                Toggle::make('enable_a11y_widget')
-                                    ->label('Widget Aksesibilitas Sinjai')
-                                    ->default(true)
-                                    ->helperText('Menampilkan widget aksesibilitas mandiri Pemerintah Kabupaten Sinjai untuk mempermudah penyandang disabilitas.'),
-                                Select::make('a11y_widget_position')
-                                    ->label('Posisi Tombol Aksesibilitas')
-                                    ->options([
-                                        'bottom-left' => 'Kiri Bawah',
-                                        'bottom-right' => 'Kanan Bawah',
-                                        'top-left' => 'Kiri Atas',
-                                        'top-right' => 'Kanan Atas',
-                                    ])
-                                    ->default('bottom-left')
-                                    ->visible(fn (Get $get) => (bool) $get('enable_a11y_widget')),
                             ]),
                         Tabs\Tab::make('Surat dan TTE')
                             ->icon('heroicon-o-document-check')
