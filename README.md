@@ -1,86 +1,44 @@
-# Website Desa
+# CMS Desa Kabupaten Sinjai
 
-Aplikasi CMS pemerintahan desa berbasis Laravel 12 dan Filament v4 untuk pengelolaan informasi publik, transparansi anggaran, layanan surat mandiri, dan data mikro kependudukan.
-
-## Fitur
-
-- **Data Mikro dan Statistik**: Pengelolaan hierarki wilayah dusun, keluarga, dan penduduk serta visualisasi grafik statistik kependudukan dan ekspor laporan.
-- **Manajemen Konten dan Profil**: Pengelolaan berita dengan kompresi gambar otomatis, pengumuman, galeri, infografis, aparatur desa, dan lembaga kemasyarakatan.
-- **Peta Spasial GIS**: Pemetaan batas wilayah dusun dan titik sebaran fasilitas umum berbasis Leaflet.js.
-- **Transparansi dan Repositori Publik**: Publikasi realisasi APBDes terintegrasi Siskeudes, dokumen publik, terbitan desa, dataset terbuka, dan potensi desa.
-- **Layanan Mandiri dan Interaksi Warga**: Permohonan surat berbasis NIK dengan pelacakan tiket, tanda tangan elektronik BSrE BSSN, pengaduan online, dan buku tamu.
-- **Konfigurasi dan Cadangan**: Pengaturan identitas, tema warna, SEO, hak akses berbasis peran, notifikasi Telegram, serta backup harian otomatis ke lokal dan Google Drive.
+Sistem informasi portal resmi, transparansi anggaran, layanan surat mandiri, dan data mikro kependudukan desa berbasis Laravel 12 dan Filament v4. Setiap instansi desa dijalankan pada basis kode yang sama dengan basis data terpisah.
 
 ## Prasyarat Sistem
 
-- PHP 8.2 atau lebih baru dengan ekstensi standar Laravel dan GD
-- Composer
-- Node.js dan NPM
-- Basis data MySQL, MariaDB, PostgreSQL, SQLite, atau SQL Server
+- PHP 8.2 atau lebih baru dengan ekstensi `mbstring`, `openssl`, `pdo_mysql` atau `pdo_sqlite`, `gd`, `zip`, dan `curl`
+- Composer 2.x
+- Node.js 20+ dan npm
+- MySQL 8.0+ atau MariaDB 10.6+ untuk produksi, atau SQLite untuk pengembangan lokal
 
 ## Instalasi Lokal
 
-1. Clone repositori dan masuk ke direktori proyek:
-   ```bash
-   git clone https://github.com/kalamangna/cms-desa.git
-   cd cms-desa
-   ```
-
-2. Jalankan skrip setup awal untuk memasang dependensi, menyalin `.env`, membuat `APP_KEY`, menjalankan migrasi, dan membangun aset frontend:
-   ```bash
-   composer setup
-   ```
-
-3. Sesuaikan konfigurasi basis data pada `.env`, lalu isi data awal jika diperlukan:
-   ```bash
-   php artisan migrate:fresh --seed
-   ```
-
-## Perintah Operasional
-
 ```bash
-composer dev        # Menjalankan server lokal, queue listener, log, dan Vite secara bersamaan
-./vendor/bin/pint   # Memformat kode PHP sesuai standar proyek
-npm run build       # Mengompilasi aset frontend untuk produksi
+composer setup
+php artisan migrate:fresh --seed
 ```
 
-## Deployment Produksi
+Jalankan server pengembangan:
 
-Langkah ringkas untuk lingkungan shared hosting atau cPanel:
+```bash
+composer dev
+```
 
-1. Clone repositori, pasang dependensi produksi, dan siapkan `.env`:
-   ```bash
-   composer install --no-dev --optimize-autoloader
-   cp .env.example .env
-   php artisan key:generate
-   ```
+## Perintah Operasional Utama
 
-2. Jalankan migrasi basis data dan optimasi cache:
-   ```bash
-   php artisan migrate --force
-   php artisan config:cache && php artisan route:cache && php artisan view:cache
-   ```
+- `composer dev` — Menjalankan server lokal, antrean pekerjaan, pemantau log, dan Vite secara bersamaan.
+- `composer test` — Membersihkan cache konfigurasi dan menjalankan seluruh pengujian PHPUnit.
+- `./vendor/bin/pint` — Memformat kode PHP sesuai standar proyek.
+- `npm run build` — Mengompilasi aset frontend untuk produksi.
+- `php artisan backup:run --only-db` — Mencadangkan basis data ke penyimpanan lokal dan Google Drive.
+- `php artisan schedule:run` — Menjalankan jadwal otomatis antrean pekerjaan, backup harian, dan pemangkasan data berkala.
 
-3. Arahkan `public_html` ke direktori `public` milik aplikasi:
-   ```bash
-   ln -s cms-desa/public public_html
-   ```
+## Konfigurasi Lingkungan Penting
 
-4. Jika fungsi `symlink` dinonaktifkan pada server, login ke panel admin sebagai `super_admin` lalu akses `/init` melalui browser untuk menyalin aset media secara fisik ke folder publik.
+Salin `.env.example` ke `.env` dan sesuaikan variabel berikut pada lingkungan produksi:
 
-5. Atur cron job setiap menit pada server untuk menjalankan penjadwalan sistem:
-   ```bash
-   /path/ke/php /path/ke/cms-desa/artisan schedule:run
-   ```
+- `APP_ENV=production` dan `APP_DEBUG=false`
+- `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`
+- `TELEGRAM_BOT_TOKEN` dan `TELEGRAM_CHAT_ID` untuk notifikasi sistem dan laporan backup
+- `GOOGLE_DRIVE_CLIENT_ID`, `GOOGLE_DRIVE_CLIENT_SECRET`, `GOOGLE_DRIVE_REFRESH_TOKEN`, dan `GOOGLE_DRIVE_FOLDER` untuk backup Google Drive
+- `MONITORING_API_KEY` untuk otorisasi endpoint telemetri ke portal monitoring terpusat
 
-## Konfigurasi Lingkungan
-
-Seluruh variabel lingkungan utama dan integrasi opsional tersedia pada [.env.example](.env.example), meliputi pengaturan basis data, backup Google Drive, notifikasi Telegram, TTE BSrE BSSN, dan Siskeudes Monitoring API.
-
-Untuk melengkapi konfigurasi TTE BSrE BSSN dan sinkronisasi APBDes Siskeudes setelah variabel lingkungan terpasang, buka panel admin Filament pada menu **Pengaturan**, tab **Surat dan TTE** serta tab **Integrasi Siskeudes**.
-
-## Dokumentasi Terkait
-
-- [GEMINI.md](GEMINI.md) — Arsitektur aplikasi, konvensi kode, dan alur kerja pengembangan
-- [DESIGN.md](DESIGN.md) — Sistem desain dan panduan antarmuka Tailwind CSS
-- [CHANGELOG.md](CHANGELOG.md) — Catatan riwayat perubahan aplikasi
+Panduan konfigurasi lanjutan tersedia pada [GEMINI.md](GEMINI.md) dan [DESIGN.md](DESIGN.md).
