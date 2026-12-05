@@ -4,6 +4,13 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.0] - 2026-12-05
+
+### Keamanan
+- **Penguatan Header & Proxy (`public/.htaccess`, `SecurityHeaders`, `bootstrap/app.php`)**: Menghapus header CSP duplikat dari `public/.htaccess`, menerapkan header keamanan non-CSP pada `/admin*` dan `/livewire*`, serta menambahkan konfigurasi `TRUSTED_PROXIES`.
+- **Pembaruan Dependensi & Kredensial Seeder (`composer.lock`, `DefaultDataSeeder`)**: Memperbarui `filament/*` (`4.17.4`), `dompdf/dompdf` (`3.1.6`), `laravel/framework` (`12.75.0`), `ueberdosis/tiptap-php`, dan `symfony/*` hingga 0 advisori `composer audit`, serta menghapus kata sandi bawaan hardcoded di `DefaultDataSeeder`.
+- **Sanitasi HTML Server-Side (`HtmlSanitizer`, Blade views)**: Menambahkan `App\Support\HtmlSanitizer` berbasis `symfony/html-sanitizer` dan menerapkannya pada seluruh tampilan publik yang merender konten `RichEditor`.
+
 ## [1.34.7] - 2026-12-05
 
 ### Perbaikan
