@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.34.7] - 2026-12-05
+
+### Perbaikan
+- **Perapian Label Pengaturan (`ManageSettings`)**: Mengubah label tab `Tampilan & Tema` menjadi `Tema` dan label warna `Emerald Bawaan` menjadi `Emerald`.
+
 ## [1.34.6] - 2026-12-05
 
 ### Perbaikan
