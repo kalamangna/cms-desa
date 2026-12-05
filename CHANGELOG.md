@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.3] - 2026-12-06
+
+### Perbaikan
+- **Format Bulan Notifikasi Telegram (`TelegramHelper`)**: Menggunakan `locale('id')->translatedFormat('d M Y, H:i')` pada footer notifikasi Telegram agar nama bulan tampil dalam bahasa Indonesia.
+
 ## [1.35.2] - 2026-12-05
 
 ### Fitur
