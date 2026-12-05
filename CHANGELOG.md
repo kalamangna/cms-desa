@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.34.6] - 2026-12-05
+
+### Perbaikan
+- **Standarisasi Form Card Filament (19 berkas `*Form.php`)**: Menyeragamkan seluruh form admin dengan membungkus form polos ke dalam `Section::make(...)->columnSpanFull()`, melengkapi `->columnSpanFull()` pada `DusunForm` dan `StatisticCategoryForm`, serta menghilangkan card bersarang di dalam `Tabs` menggunakan `->contained(false)` pada `CitizenForm`, `FamilyForm`, `ServiceRequestForm`, dan `ServiceForm`.
+
 ## [1.34.5] - 2026-12-05
 
 ### Perbaikan

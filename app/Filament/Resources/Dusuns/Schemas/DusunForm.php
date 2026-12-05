@@ -40,7 +40,8 @@ class DusunForm
                             ->default(0)
                             ->required(),
                     ])
-                    ->columns(2),
+                    ->columns(2)
+                    ->columnSpanFull(),
 
                 Section::make('Peta Spasial Batas Wilayah')
                     ->description('Masukkan koordinat GeoJSON; warna area akan diacak otomatis.')
@@ -52,7 +53,8 @@ class DusunForm
                             ->rows(6)
                             ->nullable(),
                     ])
-                    ->columns(1),
+                    ->columns(1)
+                    ->columnSpanFull(),
             ])
             ->columns(1);
     }
