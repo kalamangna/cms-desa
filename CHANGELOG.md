@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.1] - 2026-12-05
+
+### Perbaikan
+- **Kompatibilitas `composer.lock` PHP 8.3**: Mengunci ulang `composer.lock` menggunakan PHP 8.3 (`spatie/laravel-backup` 10.3.3, `spatie/db-dumper` 4.1.1, dan paket `symfony/*` 7.4.x) agar `composer install` pada skrip `deploy.sh` di server Hostinger (`/opt/alt/php83/usr/bin/php`) berjalan tanpa konflik versi PHP.
+
 ## [1.35.0] - 2026-12-05
 
 ### Keamanan
