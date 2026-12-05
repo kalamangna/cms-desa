@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.2] - 2026-12-05
+
+### Fitur
+- **Notifikasi Telegram Backup Gabungan (`BackupNotificationAggregator`, `HasTelegramNotification`, `config/backup.php`)**: Mengaktifkan notifikasi Telegram saat backup berhasil dan menggabungkan laporan disk `local` serta `google` menjadi satu pesan ringkasan Telegram (`BACKUP SUKSES`, `BACKUP SEBAGIAN GAGAL`, atau `BACKUP GAGAL`).
+
 ## [1.35.1] - 2026-12-05
 
 ### Perbaikan

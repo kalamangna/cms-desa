@@ -245,7 +245,7 @@ return [
             BackupHasFailedNotification::class => ['mail', 'telegram'],
             UnhealthyBackupWasFoundNotification::class => ['mail', 'telegram'],
             CleanupHasFailedNotification::class => ['mail', 'telegram'],
-            BackupWasSuccessfulNotification::class => [],
+            BackupWasSuccessfulNotification::class => ['telegram'],
             HealthyBackupWasFoundNotification::class => [],
             CleanupWasSuccessfulNotification::class => [],
         ],

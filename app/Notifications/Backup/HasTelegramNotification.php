@@ -3,6 +3,7 @@
 namespace App\Notifications\Backup;
 
 use App\Helpers\TelegramHelper;
+use App\Services\Backup\BackupNotificationAggregator;
 use App\Services\Backup\CustomCleanupStrategy;
 use NotificationChannels\Telegram\TelegramChannel;
 use NotificationChannels\Telegram\TelegramMessage;
@@ -13,18 +14,35 @@ trait HasTelegramNotification
 {
     public function via(): array
     {
+        $channels = parent::via();
+
         if (app()->runningUnitTests() || app()->environment('testing') || empty(config('services.telegram-bot-api.token')) || empty(config('services.telegram-bot-api.chat_id'))) {
             return array_filter(
-                parent::via(),
+                $channels,
                 fn ($channel) => $channel !== 'telegram' && $channel !== TelegramChannel::class
             );
         }
 
-        return parent::via();
+        if (in_array('telegram', $channels, true) && ($this instanceof BackupWasSuccessfulNotification || $this instanceof BackupHasFailedNotification)) {
+            if (! BackupNotificationAggregator::recordAndShouldSendTelegram($this)) {
+                return array_filter(
+                    $channels,
+                    fn ($channel) => $channel !== 'telegram' && $channel !== TelegramChannel::class
+                );
+            }
+        }
+
+        return $channels;
     }
 
     public function toTelegram($notifiable): TelegramMessage
     {
+        if ($this instanceof BackupWasSuccessfulNotification || $this instanceof BackupHasFailedNotification) {
+            $batch = BackupNotificationAggregator::consumeReadyBatch();
+            if (count($batch) > 1) {
+                return $this->buildCombinedBackupTelegramMessage($batch);
+            }
+        }
         $className = class_basename($this);
         $isSuccess = str_contains($className, 'Successful') || str_contains($className, 'Healthy');
 
@@ -92,6 +110,58 @@ trait HasTelegramNotification
         }
 
         // ── Footer ────────────────────────────────────────────
+        $content = rtrim($content).TelegramHelper::footer();
+
+        return TelegramMessage::create()
+            ->to(config('services.telegram-bot-api.chat_id'))
+            ->options(['parse_mode' => 'HTML'])
+            ->content($content);
+    }
+
+    /**
+     * Menyusun satu pesan Telegram gabungan untuk beberapa disk backup (misalnya Local dan Google Drive).
+     *
+     * @param  list<array<string, mixed>>  $batch
+     */
+    protected function buildCombinedBackupTelegramMessage(array $batch): TelegramMessage
+    {
+        $successCount = count(array_filter($batch, fn (array $item) => $item['isSuccess']));
+        $totalCount = count($batch);
+
+        if ($successCount === $totalCount) {
+            $emoji = '✅';
+            $title = 'BACKUP SUKSES';
+        } elseif ($successCount === 0) {
+            $emoji = '❌';
+            $title = 'BACKUP GAGAL';
+        } else {
+            $emoji = '⚠️';
+            $title = 'BACKUP SEBAGIAN GAGAL';
+        }
+
+        $content = "{$emoji} <b>{$title}</b>\n\n";
+        $content .= "📌 Backup Data\n";
+
+        foreach ($batch as $item) {
+            $diskName = $item['diskName'];
+            $diskIcon = $diskName === 'google' ? '☁️' : '🗄';
+            $diskLabel = $diskName === 'google' ? 'Google Drive' : ucfirst($diskName);
+            $statusIcon = $item['isSuccess'] ? '✅' : '❌';
+
+            $content .= "\n{$diskIcon} <b>{$diskLabel}:</b> {$statusIcon}\n";
+
+            if ($item['isSuccess']) {
+                if (! empty($item['filename'])) {
+                    $content .= '📦 <code>'.htmlspecialchars((string) $item['filename'], ENT_QUOTES, 'UTF-8')."</code>\n";
+                }
+                if (! empty($item['size'])) {
+                    $content .= "💾 {$item['size']}\n";
+                }
+            } elseif (! empty($item['errorMessage'])) {
+                $content .= '⚠️ <code>'.htmlspecialchars((string) $item['errorMessage'], ENT_QUOTES, 'UTF-8')."</code>\n";
+            }
+        }
+
         $content = rtrim($content).TelegramHelper::footer();
 
         return TelegramMessage::create()

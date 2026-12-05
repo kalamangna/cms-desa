@@ -1,0 +1,87 @@
+<?php
+
+namespace Tests\Unit;
+
+use App\Notifications\Backup\BackupHasFailedNotification;
+use App\Notifications\Backup\BackupWasSuccessfulNotification;
+use App\Services\Backup\BackupNotificationAggregator;
+use Exception;
+use Spatie\Backup\Events\BackupHasFailed;
+use Spatie\Backup\Events\BackupWasSuccessful;
+use Tests\TestCase;
+
+class BackupNotificationAggregatorTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        BackupNotificationAggregator::reset();
+        config()->set('services.telegram-bot-api.chat_id', '123456');
+    }
+
+    public function test_combines_local_and_google_success_into_single_telegram_message(): void
+    {
+        config()->set('backup.backup.destination.disks', ['local', 'google']);
+
+        $localNotif = new BackupWasSuccessfulNotification(new BackupWasSuccessful('local', 'desa-test'));
+        $googleNotif = new BackupWasSuccessfulNotification(new BackupWasSuccessful('google', 'desa-test'));
+
+        $this->assertFalse(BackupNotificationAggregator::recordAndShouldSendTelegram($localNotif));
+        $this->assertTrue(BackupNotificationAggregator::recordAndShouldSendTelegram($googleNotif));
+
+        $payload = $googleNotif->toTelegram(new \stdClass)->toArray();
+        $text = $payload['text'] ?? '';
+
+        $this->assertStringContainsString('BACKUP SUKSES', $text);
+        $this->assertStringContainsString('Local:', $text);
+        $this->assertStringContainsString('Google Drive:', $text);
+    }
+
+    public function test_combines_partial_success_and_failure_into_single_telegram_message(): void
+    {
+        config()->set('backup.backup.destination.disks', ['local', 'google']);
+
+        $localNotif = new BackupWasSuccessfulNotification(new BackupWasSuccessful('local', 'desa-test'));
+        $googleFail = new BackupHasFailedNotification(new BackupHasFailed(new Exception('Quota exceeded'), 'google', 'desa-test'));
+
+        $this->assertFalse(BackupNotificationAggregator::recordAndShouldSendTelegram($localNotif));
+        $this->assertTrue(BackupNotificationAggregator::recordAndShouldSendTelegram($googleFail));
+
+        $payload = $googleFail->toTelegram(new \stdClass)->toArray();
+        $text = $payload['text'] ?? '';
+
+        $this->assertStringContainsString('BACKUP SEBAGIAN GAGAL', $text);
+        $this->assertStringContainsString('Local:', $text);
+        $this->assertStringContainsString('Google Drive:', $text);
+        $this->assertStringContainsString('Quota exceeded', $text);
+    }
+
+    public function test_suppresses_duplicate_all_failed_summary_notification(): void
+    {
+        config()->set('backup.backup.destination.disks', ['local', 'google']);
+
+        $localFail = new BackupHasFailedNotification(new BackupHasFailed(new Exception('Disk full'), 'local', 'desa-test'));
+        $googleFail = new BackupHasFailedNotification(new BackupHasFailed(new Exception('Auth error'), 'google', 'desa-test'));
+        $summaryFail = new BackupHasFailedNotification(new BackupHasFailed(new Exception('Backup failed on all destinations.')));
+
+        $this->assertFalse(BackupNotificationAggregator::recordAndShouldSendTelegram($localFail));
+        $this->assertTrue(BackupNotificationAggregator::recordAndShouldSendTelegram($googleFail));
+        $this->assertFalse(BackupNotificationAggregator::recordAndShouldSendTelegram($summaryFail));
+
+        $payload = $googleFail->toTelegram(new \stdClass)->toArray();
+        $text = $payload['text'] ?? '';
+
+        $this->assertStringContainsString('BACKUP GAGAL', $text);
+        $this->assertStringContainsString('Disk full', $text);
+        $this->assertStringContainsString('Auth error', $text);
+    }
+
+    public function test_sends_immediately_when_only_single_disk_configured(): void
+    {
+        config()->set('backup.backup.destination.disks', ['local']);
+
+        $localNotif = new BackupWasSuccessfulNotification(new BackupWasSuccessful('local', 'desa-test'));
+
+        $this->assertTrue(BackupNotificationAggregator::recordAndShouldSendTelegram($localNotif));
+    }
+}
