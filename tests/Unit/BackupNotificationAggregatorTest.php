@@ -96,12 +96,12 @@ class BackupNotificationAggregatorTest extends TestCase
         config()->set('backup.backup.destination.disks', ['local', 'google']);
 
         $cases = [
-            'db' => ['BACKUP DATABASE SUKSES', 'Backup Database'],
-            'files' => ['BACKUP BERKAS SUKSES', 'Backup Berkas'],
-            'full' => ['BACKUP LENGKAP SUKSES', 'Backup Lengkap'],
+            'db' => ['BACKUP DATABASE SUKSES', '📌 Backup Database'],
+            'files' => ['BACKUP BERKAS SUKSES', '📌 Backup Berkas'],
+            'full' => ['BACKUP LENGKAP SUKSES', '📌 Backup Lengkap'],
         ];
 
-        foreach ($cases as $scope => [$expectedTitle, $expectedType]) {
+        foreach ($cases as $scope => [$expectedTitle, $redundantLabel]) {
             BackupNotificationAggregator::reset();
             BackupNotificationAggregator::setBackupScope($scope);
 
@@ -113,7 +113,7 @@ class BackupNotificationAggregatorTest extends TestCase
 
             $text = $googleNotif->toTelegram(new \stdClass)->toArray()['text'] ?? '';
             $this->assertStringContainsString($expectedTitle, $text);
-            $this->assertStringContainsString($expectedType, $text);
+            $this->assertStringNotContainsString($redundantLabel, $text);
         }
     }
 

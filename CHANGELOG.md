@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.5] - 2026-12-06
+
+### Perbaikan
+- **Perapian Isi Notifikasi Telegram Backup (`HasTelegramNotification`)**: Menghapus baris label tipe yang berulang di bawah judul notifikasi ketika cakupan backup (`Backup Database`, `Backup Berkas`, atau `Backup Lengkap`) sudah tercantum pada judul pesan.
+
 ## [1.35.4] - 2026-12-06
 
 ### Perbaikan

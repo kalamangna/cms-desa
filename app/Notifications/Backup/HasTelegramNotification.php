@@ -65,11 +65,13 @@ trait HasTelegramNotification
             $title = $isSuccess ? "{$labels['titlePrefix']} SUKSES" : "{$labels['titlePrefix']} GAGAL";
         }
 
-        // ── Header ────────────────────────────────────────────
-        $content = "{$emoji} <b>{$title}</b>\n\n";
-
         // ── Konten ────────────────────────────────────────────
-        $content .= "📌 {$type}\n";
+        $content = "{$emoji} <b>{$title}</b>\n";
+        if ($type !== null) {
+            $content .= "\n📌 {$type}\n";
+        } else {
+            $content .= "\n";
+        }
 
         $diskName = $this->event->diskName ?? null;
         $backupName = $this->event->backupName ?? null;
@@ -144,8 +146,10 @@ trait HasTelegramNotification
             $title = "{$labels['titlePrefix']} SEBAGIAN GAGAL";
         }
 
-        $content = "{$emoji} <b>{$title}</b>\n\n";
-        $content .= "📌 {$labels['typeLabel']}\n";
+        $content = "{$emoji} <b>{$title}</b>\n";
+        if ($labels['typeLabel'] !== null) {
+            $content .= "\n📌 {$labels['typeLabel']}\n";
+        }
 
         foreach ($batch as $item) {
             $diskName = $item['diskName'];
@@ -178,14 +182,14 @@ trait HasTelegramNotification
     /**
      * Memetakan cakupan backup ('db', 'files', 'full') ke label judul dan tipe notifikasi.
      *
-     * @return array{titlePrefix: string, typeLabel: string}
+     * @return array{titlePrefix: string, typeLabel: ?string}
      */
     protected function resolveBackupContextLabels(?string $scope): array
     {
         return match ($scope) {
-            'db' => ['titlePrefix' => 'BACKUP DATABASE', 'typeLabel' => 'Backup Database'],
-            'files' => ['titlePrefix' => 'BACKUP BERKAS', 'typeLabel' => 'Backup Berkas'],
-            'full' => ['titlePrefix' => 'BACKUP LENGKAP', 'typeLabel' => 'Backup Lengkap'],
+            'db' => ['titlePrefix' => 'BACKUP DATABASE', 'typeLabel' => null],
+            'files' => ['titlePrefix' => 'BACKUP BERKAS', 'typeLabel' => null],
+            'full' => ['titlePrefix' => 'BACKUP LENGKAP', 'typeLabel' => null],
             default => ['titlePrefix' => 'BACKUP', 'typeLabel' => 'Backup Data'],
         };
     }
