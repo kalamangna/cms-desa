@@ -6,8 +6,14 @@ use App\Notifications\Backup\BackupHasFailedNotification;
 use App\Notifications\Backup\BackupWasSuccessfulNotification;
 use App\Services\Backup\BackupNotificationAggregator;
 use Exception;
+use Illuminate\Console\Events\CommandFinished;
+use Illuminate\Console\Events\CommandStarting;
 use Spatie\Backup\Events\BackupHasFailed;
 use Spatie\Backup\Events\BackupWasSuccessful;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Input\InputDefinition;
+use Symfony\Component\Console\Input\InputOption;
+use Symfony\Component\Console\Output\NullOutput;
 use Tests\TestCase;
 
 class BackupNotificationAggregatorTest extends TestCase
@@ -83,5 +89,54 @@ class BackupNotificationAggregatorTest extends TestCase
         $localNotif = new BackupWasSuccessfulNotification(new BackupWasSuccessful('local', 'desa-test'));
 
         $this->assertTrue(BackupNotificationAggregator::recordAndShouldSendTelegram($localNotif));
+    }
+
+    public function test_formats_telegram_context_for_db_files_and_full_backup_scopes(): void
+    {
+        config()->set('backup.backup.destination.disks', ['local', 'google']);
+
+        $cases = [
+            'db' => ['BACKUP DATABASE SUKSES', 'Backup Database'],
+            'files' => ['BACKUP BERKAS SUKSES', 'Backup Berkas'],
+            'full' => ['BACKUP LENGKAP SUKSES', 'Backup Lengkap'],
+        ];
+
+        foreach ($cases as $scope => [$expectedTitle, $expectedType]) {
+            BackupNotificationAggregator::reset();
+            BackupNotificationAggregator::setBackupScope($scope);
+
+            $localNotif = new BackupWasSuccessfulNotification(new BackupWasSuccessful('local', 'desa-test'));
+            $googleNotif = new BackupWasSuccessfulNotification(new BackupWasSuccessful('google', 'desa-test'));
+
+            $this->assertFalse(BackupNotificationAggregator::recordAndShouldSendTelegram($localNotif));
+            $this->assertTrue(BackupNotificationAggregator::recordAndShouldSendTelegram($googleNotif));
+
+            $text = $googleNotif->toTelegram(new \stdClass)->toArray()['text'] ?? '';
+            $this->assertStringContainsString($expectedTitle, $text);
+            $this->assertStringContainsString($expectedType, $text);
+        }
+    }
+
+    public function test_sets_and_clears_backup_scope_from_artisan_command_events(): void
+    {
+        $definition = new InputDefinition([
+            new InputOption('only-db'),
+            new InputOption('only-files'),
+        ]);
+
+        $dbInput = new ArrayInput(['--only-db' => true], $definition);
+        event(new CommandStarting('backup:run', $dbInput, new NullOutput));
+        $this->assertSame('db', BackupNotificationAggregator::getBackupScope());
+
+        event(new CommandFinished('backup:run', $dbInput, new NullOutput, 0));
+        $this->assertNull(BackupNotificationAggregator::getBackupScope());
+
+        $filesInput = new ArrayInput(['--only-files' => true], $definition);
+        event(new CommandStarting('backup:run', $filesInput, new NullOutput));
+        $this->assertSame('files', BackupNotificationAggregator::getBackupScope());
+
+        $fullInput = new ArrayInput([], $definition);
+        event(new CommandStarting('backup:run', $fullInput, new NullOutput));
+        $this->assertSame('full', BackupNotificationAggregator::getBackupScope());
     }
 }

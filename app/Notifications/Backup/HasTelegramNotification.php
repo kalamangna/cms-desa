@@ -42,6 +42,9 @@ trait HasTelegramNotification
             if (count($batch) > 1) {
                 return $this->buildCombinedBackupTelegramMessage($batch);
             }
+            $scope = $batch[0]['scope'] ?? BackupNotificationAggregator::getBackupScope();
+        } else {
+            $scope = null;
         }
         $className = class_basename($this);
         $isSuccess = str_contains($className, 'Successful') || str_contains($className, 'Healthy');
@@ -56,9 +59,10 @@ trait HasTelegramNotification
             $emoji = $isSuccess ? '🩺' : '⚠️';
             $title = $isSuccess ? 'BACKUP SEHAT' : 'BACKUP KRITIS';
         } else {
-            $type = 'Backup Data';
+            $labels = $this->resolveBackupContextLabels($scope);
+            $type = $labels['typeLabel'];
             $emoji = $isSuccess ? '✅' : '❌';
-            $title = $isSuccess ? 'BACKUP SUKSES' : 'BACKUP GAGAL';
+            $title = $isSuccess ? "{$labels['titlePrefix']} SUKSES" : "{$labels['titlePrefix']} GAGAL";
         }
 
         // ── Header ────────────────────────────────────────────
@@ -127,20 +131,21 @@ trait HasTelegramNotification
     {
         $successCount = count(array_filter($batch, fn (array $item) => $item['isSuccess']));
         $totalCount = count($batch);
+        $labels = $this->resolveBackupContextLabels($batch[0]['scope'] ?? BackupNotificationAggregator::getBackupScope());
 
         if ($successCount === $totalCount) {
             $emoji = '✅';
-            $title = 'BACKUP SUKSES';
+            $title = "{$labels['titlePrefix']} SUKSES";
         } elseif ($successCount === 0) {
             $emoji = '❌';
-            $title = 'BACKUP GAGAL';
+            $title = "{$labels['titlePrefix']} GAGAL";
         } else {
             $emoji = '⚠️';
-            $title = 'BACKUP SEBAGIAN GAGAL';
+            $title = "{$labels['titlePrefix']} SEBAGIAN GAGAL";
         }
 
         $content = "{$emoji} <b>{$title}</b>\n\n";
-        $content .= "📌 Backup Data\n";
+        $content .= "📌 {$labels['typeLabel']}\n";
 
         foreach ($batch as $item) {
             $diskName = $item['diskName'];
@@ -168,5 +173,20 @@ trait HasTelegramNotification
             ->to(config('services.telegram-bot-api.chat_id'))
             ->options(['parse_mode' => 'HTML'])
             ->content($content);
+    }
+
+    /**
+     * Memetakan cakupan backup ('db', 'files', 'full') ke label judul dan tipe notifikasi.
+     *
+     * @return array{titlePrefix: string, typeLabel: string}
+     */
+    protected function resolveBackupContextLabels(?string $scope): array
+    {
+        return match ($scope) {
+            'db' => ['titlePrefix' => 'BACKUP DATABASE', 'typeLabel' => 'Backup Database'],
+            'files' => ['titlePrefix' => 'BACKUP BERKAS', 'typeLabel' => 'Backup Berkas'],
+            'full' => ['titlePrefix' => 'BACKUP LENGKAP', 'typeLabel' => 'Backup Lengkap'],
+            default => ['titlePrefix' => 'BACKUP', 'typeLabel' => 'Backup Data'],
+        };
     }
 }

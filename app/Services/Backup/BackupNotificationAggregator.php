@@ -29,6 +29,11 @@ class BackupNotificationAggregator
     protected static bool $justFlushedAllFailed = false;
 
     /**
+     * Cakupan backup yang sedang berjalan ('db', 'files', 'full', atau null).
+     */
+    protected static ?string $backupScope = null;
+
+    /**
      * Mengatur ulang seluruh state agregator (terutama untuk pengujian).
      */
     public static function reset(): void
@@ -36,6 +41,23 @@ class BackupNotificationAggregator
         self::$pendingResults = [];
         self::$readyBatch = [];
         self::$justFlushedAllFailed = false;
+        self::$backupScope = null;
+    }
+
+    /**
+     * Menyimpan cakupan backup aktif dari perintah Artisan yang sedang berjalan.
+     */
+    public static function setBackupScope(?string $scope): void
+    {
+        self::$backupScope = $scope;
+    }
+
+    /**
+     * Mengambil cakupan backup aktif saat ini.
+     */
+    public static function getBackupScope(): ?string
+    {
+        return self::$backupScope;
     }
 
     /**
@@ -140,6 +162,7 @@ class BackupNotificationAggregator
         return [
             'diskName' => $diskName,
             'backupName' => $backupName,
+            'scope' => self::$backupScope,
             'isSuccess' => $isSuccess,
             'filename' => $filename,
             'size' => $size,

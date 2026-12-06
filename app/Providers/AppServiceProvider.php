@@ -29,6 +29,7 @@ use App\Models\User;
 use App\Models\VillagePotential;
 use App\Models\VisitorLog;
 use App\Notifications\SystemMonitorNotification;
+use App\Services\Backup\BackupNotificationAggregator;
 use App\Services\Backup\PdoMySqlDumper;
 use App\Services\Backup\PdoSqliteDumper;
 use App\Services\GoogleDriveAdapterWrapper;
@@ -40,6 +41,7 @@ use Google\Service\Drive;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
+use Illuminate\Console\Events\CommandFinished;
 use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Pagination\Paginator;
@@ -458,6 +460,32 @@ class AppServiceProvider extends ServiceProvider
                     }
                 }
             }
+
+            // Catat cakupan backup (--only-db, --only-files, atau penuh) agar notifikasi Telegram memiliki konteks jelas
+            Event::listen(CommandStarting::class, function (CommandStarting $event): void {
+                if ($event->command !== 'backup:run') {
+                    return;
+                }
+
+                $onlyDb = ($event->input->hasOption('only-db') && $event->input->getOption('only-db'))
+                    || $event->input->hasParameterOption('--only-db');
+                $onlyFiles = ($event->input->hasOption('only-files') && $event->input->getOption('only-files'))
+                    || $event->input->hasParameterOption('--only-files');
+
+                $scope = match (true) {
+                    $onlyDb => 'db',
+                    $onlyFiles => 'files',
+                    default => 'full',
+                };
+
+                BackupNotificationAggregator::setBackupScope($scope);
+            });
+
+            Event::listen(CommandFinished::class, function (CommandFinished $event): void {
+                if ($event->command === 'backup:run') {
+                    BackupNotificationAggregator::setBackupScope(null);
+                }
+            });
 
             // Muat statistik pengunjung dan koordinat kantor desa hanya saat layout publik dirender
             // agar request /admin, /livewire, /api, dan artisan CLI tidak terbebani query tambahan.

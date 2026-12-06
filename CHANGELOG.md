@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.4] - 2026-12-06
+
+### Perbaikan
+- **Konteks Notifikasi Telegram Backup (`BackupNotificationAggregator`, `HasTelegramNotification`, `AppServiceProvider`)**: Membedakan judul dan label tipe pada notifikasi Telegram berdasarkan cakupan `backup:run` (`--only-db` menjadi `Backup Database`, `--only-files` menjadi `Backup Berkas`, dan backup penuh menjadi `Backup Lengkap`) agar jadwal backup harian dan mingguan mudah dibedakan.
+
 ## [1.35.3] - 2026-12-06
 
 ### Perbaikan
