@@ -142,6 +142,7 @@ class ManageSettings extends Page implements HasForms
                                     ->helperText('Tahun akhir masa bhakti pemerintahan.')
                                     ->numeric(),
                                 RichEditor::make('village_head_greeting')->label('Isi Sambutan Kades')
+                                    ->placeholder('Selamat datang di portal resmi Desa. Mari bersama mewujudkan pelayanan publik yang cepat, transparan, dan akuntabel.')
                                     ->helperText('Pesan Kepala Desa kepada warga.')
                                     ->columnSpanFull(),
                             ]),

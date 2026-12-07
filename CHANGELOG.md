@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.11] - 2026-12-07
+
+### Perbaikan
+- **Placeholder Sambutan Kades (`ManageSettings`)**: Menambahkan placeholder contoh isian pada kolom `Isi Sambutan Kades`.
+
 ## [1.35.10] - 2026-12-07
 
 ### Perbaikan
