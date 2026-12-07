@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.12] - 2026-12-07
+
+### Perbaikan
+- **Empty State Indikator Statistik (`statistics/index.blade.php`)**: Menampilkan `x-empty-state` (`Indikator Statistik Belum Tersedia`) ketika kategori statistik belum tersedia alih-alih merender dropdown dan sidebar kategori kosong.
+
 ## [1.35.11] - 2026-12-07
 
 ### Perbaikan
