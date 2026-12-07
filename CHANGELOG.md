@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.36.4] - 2026-12-08
+
+### Diperbaiki
+- **Penyeragaman Input Jadwal Publikasi & Pengurutan Berita (`AppServiceProvider`, `PostForm`, `AnnouncementForm`, `DocumentForm`, `ServiceRequestForm`, `PostsTable`, `AnnouncementsTable`, `HomeController`, `PostController`, `AnnouncementController`)**: Menyeragamkan seluruh komponen `DatePicker` dan `DateTimePicker` ke picker bawaan browser (`seconds(false)` pada `DateTimePicker`), menambahkan kolom badge status tayang (`Tayang`, `Terjadwal`, `Draft`) pada tabel berita dan pengumuman, serta mengurutkan penayangan publik berdasarkan `published_at`.
+
 ## [1.36.3] - 2026-12-08
 
 ### Diperbaiki

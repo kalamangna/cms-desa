@@ -55,7 +55,7 @@ class PostForm
                     ->schema([
                         DateTimePicker::make('published_at')->label('Tanggal Publikasi')
                             ->placeholder('Kosongkan untuk terbit sekarang')
-                            ->helperText('Isi untuk menjadwalkan publikasi.')
+                            ->helperText('Isi tanggal dan jam untuk menjadwalkan publikasi.')
                             ->columnSpanFull(),
                     ]),
             ]);
