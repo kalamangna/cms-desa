@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.9] - 2026-12-07
+
+### Perbaikan
+- **Cooldown Notifikasi Error Telegram (`SystemMonitorNotification`, `bootstrap/app.php`)**: Menambahkan pembatasan frekuensi notifikasi `SYSTEM ERROR` berbasis berkas lock di `storage/framework/cache/` (jeda 5 menit per exception identik) agar gangguan koneksi database sementara tidak membanjiri Telegram.
+
 ## [1.35.8] - 2026-12-07
 
 ### Perbaikan

@@ -58,6 +58,10 @@ return Application::configure(basePath: dirname(__DIR__))
                 return;
             }
 
+            if (! SystemMonitorNotification::shouldNotifyForException($e)) {
+                return;
+            }
+
             try {
                 $method = request()->method();
                 $url = request()->fullUrl();
