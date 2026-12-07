@@ -17,7 +17,7 @@
         $homeRegency !== '' ? "Kabupaten {$homeRegency}" : null,
     ]));
     $homeLocation = $locationParts !== [] ? implode(', ', $locationParts) : 'Pemerintah Desa';
-    $homeDescription = "Website resmi {$homeLocation}. Akses layanan mandiri, APBDes, statistik, dan berita desa.";
+    $homeDescription = "Portal Informasi dan Layanan Digital {$homeLocation}.";
 @endphp
 
 @section('title', $homeTitle)

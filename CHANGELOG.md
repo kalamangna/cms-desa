@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.13] - 2026-12-08
+
+### Diubah
+- **Meta Description Beranda (`home.blade.php`, `SEOTest`)**: Mengubah `meta_description` beranda menjadi `Portal Informasi dan Layanan Digital Desa ..., Kecamatan ..., Kabupaten ....` serta memperbarui pengujian `SEOTest`.
+
 ## [1.35.12] - 2026-12-07
 
 ### Perbaikan
