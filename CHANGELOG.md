@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.36.2] - 2026-12-08
+
+### Diperbaiki
+- **Tata Letak Direktori Dusun (`pages/profil.blade.php`)**: Menghapus subjudul ekstra di bawah judul section agar konsisten dengan section lain, serta menambahkan `items-start` dan grid 2 kolom saat jumlah dusun tepat 4 agar kartu tidak meregang tidak rata.
+
 ## [1.36.1] - 2026-12-08
 
 ### Diperbaiki
