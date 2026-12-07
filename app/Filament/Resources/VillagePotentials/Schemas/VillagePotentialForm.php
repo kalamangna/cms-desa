@@ -21,7 +21,7 @@ class VillagePotentialForm
                         Grid::make(2)
                             ->schema([
                                 TextInput::make('title')->label('Judul Potensi')
-                                    ->placeholder('Wisata Alam Air Terjun Karawa')
+                                    ->placeholder('Wisata Alam Air Terjun')
                                     ->helperText('Nama potensi keunggulan desa.')
                                     ->required()
                                     ->maxLength(255),

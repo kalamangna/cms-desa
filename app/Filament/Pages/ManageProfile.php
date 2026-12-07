@@ -53,7 +53,7 @@ class ManageProfile extends Page implements HasForms
                                     ->helperText('Uraian riwayat terbentuknya desa.')
                                     ->columnSpanFull(),
                                 TextInput::make('village_vision')->label('Visi Desa')
-                                    ->placeholder('Terwujudnya Desa Tompobulu yang Mandiri, Sejahtera, dan Berbudaya')
+                                    ->placeholder('Terwujudnya desa yang mandiri, sejahtera, dan berbudaya')
                                     ->helperText('Rumusan cita-cita utama pembangunan desa.')
                                     ->columnSpanFull(),
                                 RichEditor::make('village_mission')->label('Misi Desa')

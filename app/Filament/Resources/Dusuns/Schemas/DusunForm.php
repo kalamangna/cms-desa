@@ -17,7 +17,7 @@ class DusunForm
                     ->schema([
                         TextInput::make('name')
                             ->label('Nama Dusun')
-                            ->placeholder('Karawa')
+                            ->placeholder('Dusun Selatan')
                             ->helperText('Tulis nama tanpa kata "Dusun".')
                             ->required()
                             ->unique(ignoreRecord: true),

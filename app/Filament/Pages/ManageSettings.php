@@ -73,7 +73,7 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_name')
                                     ->label('Nama Desa')
-                                    ->placeholder('Tompobulu')
+                                    ->placeholder('Nama Desa')
                                     ->helperText('Nama resmi desa, tanpa kata "Desa".')
                                     ->columnSpanFull(),
                                 Grid::make(3)
@@ -151,7 +151,7 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_email')
                                     ->label('Email Desa')
-                                    ->placeholder('kontak@tompobulu.desa.id')
+                                    ->placeholder('kontak@desa.id')
                                     ->helperText('Email resmi kantor desa.')
                                     ->email(),
                                 TextInput::make('village_phone')
@@ -160,7 +160,7 @@ class ManageSettings extends Page implements HasForms
                                     ->helperText('Nomor kontak resmi atau WhatsApp kantor desa.'),
                                 TextInput::make('village_address')
                                     ->label('Alamat Kantor')
-                                    ->placeholder('Jl. Poros Desa No. 1, Desa Tompobulu')
+                                    ->placeholder('Jl. Poros Desa No. 1')
                                     ->helperText('Alamat lengkap lokasi Kantor Desa.')
                                     ->columnSpanFull(),
                             ]),
@@ -170,15 +170,15 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('social_facebook')
                                     ->label('Facebook URL')
-                                    ->placeholder('https://facebook.com/pemdes.tompobulu')
+                                    ->placeholder('https://facebook.com/namadesa')
                                     ->helperText('Tautan halaman Facebook resmi desa.'),
                                 TextInput::make('social_instagram')
                                     ->label('Instagram URL')
-                                    ->placeholder('https://instagram.com/pemdes.tompobulu')
+                                    ->placeholder('https://instagram.com/namadesa')
                                     ->helperText('Tautan akun Instagram resmi desa.'),
                                 TextInput::make('social_youtube')
                                     ->label('YouTube URL')
-                                    ->placeholder('https://youtube.com/@pemdes.tompobulu')
+                                    ->placeholder('https://youtube.com/@namadesa')
                                     ->helperText('Tautan channel YouTube resmi desa.'),
                             ]),
                         Tabs\Tab::make('Tema')

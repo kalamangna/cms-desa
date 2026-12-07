@@ -358,7 +358,7 @@ class CitizenForm
                                                     ]),
                                             ]),
                                         Textarea::make('address')->label('Alamat Domisili')
-                                            ->placeholder('Jl. Poros Desa No. 12, Dusun Karawa')
+                                            ->placeholder('Jl. Poros Desa No. 12, Dusun Selatan')
                                             ->helperText('Alamat domisili lengkap warga saat ini.')
                                             ->columnSpanFull(),
                                     ]),

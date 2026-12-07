@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.7] - 2026-12-07
+
+### Perbaikan
+- **Generalisasi Placeholder Formulir (`ManageSettings`, `ManageProfile`, `DusunForm`, `FamilyForm`, `CitizenForm`, `PublicFacilityForm`, `VillagePotentialForm`)**: Mengganti seluruh placeholder yang menyebut nama desa atau dusun tertentu (`Tompobulu`, `pemdes.tompobulu`, `Karawa`) menjadi contoh umum.
+
 ## [1.35.6] - 2026-12-07
 
 ### Perbaikan
