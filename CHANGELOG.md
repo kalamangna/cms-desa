@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.6] - 2026-12-07
+
+### Perbaikan
+- **Penghapusan Notifikasi Perubahan Pengaturan (`AppServiceProvider`, `SettingChangeNotifier`)**: Menghapus pengiriman notifikasi Telegram `PENGATURAN DIUBAH` beserta layanan `SettingChangeNotifier` dan listener `Setting::updated`.
+
 ## [1.35.5] - 2026-12-06
 
 ### Perbaikan
