@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.8] - 2026-12-07
+
+### Perbaikan
+- **Perataan Bagan SOTK (`officials/index.blade.php`)**: Mengubah `.sotk-zoom-wrapper` ke `display: flex`, `.sotk-zoom-content` ke `margin: auto` dengan `transform-origin: top center`, serta memusatkan posisi gulir horizontal saat modal bagan struktur organisasi dibuka.
+
 ## [1.35.7] - 2026-12-07
 
 ### Perbaikan
