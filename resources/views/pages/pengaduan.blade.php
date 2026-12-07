@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Pengaduan Warga | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Portal pengaduan dan aspirasi warga Desa ' . ($site_settings['village_name'] ?? '') . ' secara aman, cepat, dan transparan.')
+@section('meta_description', 'Layanan pelaporan keluhan dan aspirasi masyarakat Desa ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')

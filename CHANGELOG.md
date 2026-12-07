@@ -4,6 +4,14 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.35.14] - 2026-12-08
+
+### Diubah
+- **Penataan Menu, Skrip Deploy, & Teks Publik (`PublicFacilityResource`, `AdminPanelProvider`, `deploy.sh`, `home.blade.php`, `layouts/app.blade.php`, `components/page-header.blade.php`)**: Memindahkan `Fasilitas Umum` ke grup `Master`, menambahkan skip cache rebuild di `deploy.sh` saat tidak ada commit baru, menyamakan deskripsi footer dengan `meta_description`, menyelaraskan styling section `Akses Layanan Cepat`, memperlebar kontainer judul hero (`max-w-5xl`), serta menyamakan `meta_description` subhalaman dengan subjudul hero.
+
+### Diperbaiki
+- **Empty State & Placeholder Sambutan (`ManageSettings`, view publik)**: Mempersingkat teks empty state statistik, menghapus subjudul empty state yang mengulang judul, serta mempersingkat placeholder sambutan kades.
+
 ## [1.35.13] - 2026-12-08
 
 ### Diubah

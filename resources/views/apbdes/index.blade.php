@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'APBDes ' . $selectedYear . ' | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Laporan transparansi APBDes dan realisasi anggaran Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Transparansi anggaran dan realisasi APBDes Desa ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')

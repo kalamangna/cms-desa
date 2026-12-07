@@ -69,7 +69,7 @@ class SEOTest extends TestCase
         $filledResponse = $this->get('/profil');
         $filledResponse->assertStatus(200);
         $filledResponse->assertSee('<title>Profil Desa | Desa Alenangka</title>', false);
-        $filledResponse->assertSee('<meta name="description" content="Profil lengkap sejarah pembentukan, letak geografis, visi dan misi Pemerintah Desa Alenangka.">', false);
+        $filledResponse->assertSee('<meta name="description" content="Visi, misi, sejarah, dan gambaran umum wilayah Desa Alenangka.">', false);
         $filledResponse->assertSee('<meta property="og:title" content="Profil Desa | Desa Alenangka">', false);
     }
 }

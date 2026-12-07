@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Profil Desa | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Profil lengkap sejarah pembentukan, letak geografis, visi dan misi Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Visi, misi, sejarah, dan gambaran umum wilayah Desa ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -27,7 +27,6 @@
                 <x-empty-state 
                     icon="fa-solid fa-clock-rotate-left" 
                     title="Sejarah Belum Tersedia" 
-                    description="Informasi sejarah desa belum diisi oleh pengelola." 
                 />
             @endif
         </div>
@@ -69,7 +68,6 @@
             <x-empty-state 
                 icon="fa-solid fa-eye" 
                 title="Visi Belum Tersedia" 
-                description="Informasi visi desa belum diisi oleh pengelola." 
             />
         </div>
         @endif
@@ -89,7 +87,6 @@
                     <x-empty-state 
                         icon="fa-solid fa-list-check" 
                         title="Misi Belum Tersedia" 
-                        description="Informasi misi desa belum diisi oleh pengelola." 
                     />
                 @endif
             </div>

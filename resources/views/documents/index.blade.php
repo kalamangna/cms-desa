@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Arsip Dokumen | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Arsip dokumen hukum, peraturan desa, dan informasi publik resmi Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Produk hukum, peraturan, keputusan, dan informasi publik Desa ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -196,7 +196,6 @@
             <x-empty-state
                 icon="fa-solid fa-folder-open"
                 :title="$hasActiveFilter ? 'Dokumen Tidak Ditemukan' : 'Arsip Dokumen Masih Kosong'"
-                :description="$hasActiveFilter ? 'Tidak ada dokumen yang sesuai dengan filter atau kata kunci pencarian saat ini.' : 'Belum ada dokumen atau berkas resmi yang diterbitkan untuk saat ini.'"
             />
             @if($hasActiveFilter)
             <div class="mt-6 text-center">

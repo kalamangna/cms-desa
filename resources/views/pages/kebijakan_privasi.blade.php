@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kebijakan Privasi | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Kebijakan privasi dan perlindungan data pribadi warga pada portal resmi Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Standar perlindungan data pribadi warga Desa ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')

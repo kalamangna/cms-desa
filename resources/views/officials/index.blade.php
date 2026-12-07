@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Aparatur Desa | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Susunan perangkat dan aparatur Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Susunan kepala desa dan perangkat Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -194,7 +194,6 @@
     <x-empty-state
         icon="fa-solid fa-users"
         title="Data Aparatur Belum Diisi"
-        description="Belum ada data aparatur yang diinput."
     />
     @else
 
