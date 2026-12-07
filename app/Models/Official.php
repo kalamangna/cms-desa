@@ -18,6 +18,7 @@ class Official extends Model
         'photo',
         'level',
         'order',
+        'source',
     ];
 
     public function parent()

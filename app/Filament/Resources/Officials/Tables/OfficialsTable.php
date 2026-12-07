@@ -38,6 +38,17 @@ class OfficialsTable
                         default => 'Lainnya',
                     })
                     ->sortable(),
+                TextColumn::make('source')->label('Sumber')
+                    ->badge()
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        'dusun' => 'Dusun',
+                        default => 'Manual',
+                    })
+                    ->color(fn (?string $state): string => match ($state) {
+                        'dusun' => 'success',
+                        default => 'gray',
+                    })
+                    ->sortable(),
                 TextColumn::make('order')->label('Urutan')
                     ->sortable(),
                 TextColumn::make('created_at')->label('Dibuat')

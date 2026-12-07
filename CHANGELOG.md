@@ -4,6 +4,18 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.36.0] - 2026-12-08
+
+### Ditambahkan
+- **Sinkronisasi Kepala Dusun & Direktori Dusun, RW, dan RT (`Dusun`, `Official`, `DusunForm`, `DusunsTable`, `PageController`, `profil.blade.php`, migrasi `add_source_to_officials_table` & `add_directory_columns_to_dusuns_table`, `DusunOfficialSyncTest`)**: Menambahkan sinkronisasi otomatis `head_name` dusun ke aparatur tingkat 4 (`source = 'dusun'`) serta kolom `head_phone`, `rt_rw_directory`, `show_public_contacts`, dan tampilan direktori Dusun, RW, dan RT di `/profil`.
+
+### Diubah
+- **Penyederhanaan Tampilan APBDes (`apbdes/index.blade.php`)**: Menghapus tombol accordion `Sembunyikan`, badge `Siskeudes` berulang di kartu ringkasan, sub-header ganda, dan kartu bertumpuk per pos anggaran menjadi daftar ringkas per kategori.
+- **Pengaturan Identitas Desa (`ManageSettings`)**: Menambahkan timeout request wilayah `emsifa.com`, reset kolom wilayah turunan via `afterStateUpdated`, serta menggunakan placeholder contoh umum.
+
+### Diperbaiki
+- **Sambutan Kades, Empty State, & Dropdown Dokumen (`home.blade.php`, `documents/index.blade.php`, `buku_tamu.blade.php`)**: Memperbaiki fallback konten sambutan kades di beranda dengan pemeriksaan HTML kosong, menghapus subjudul empty state statistik yang mengulang judul, memperbaiki tampilan panah dropdown di `/dokumen`, serta menyeragamkan placeholder `Dinas Kominfo` di buku tamu.
+
 ## [1.35.14] - 2026-12-08
 
 ### Diubah

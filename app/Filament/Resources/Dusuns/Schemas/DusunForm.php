@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Dusuns\Schemas;
 
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
@@ -24,7 +26,16 @@ class DusunForm
                         TextInput::make('head_name')
                             ->label('Nama Kepala Dusun')
                             ->placeholder('Andi Amran')
-                            ->helperText('Nama pejabat Kepala Dusun.'),
+                            ->helperText('Nama pejabat Kepala Dusun. Otomatis tampil pada daftar dan bagan Aparatur Desa.'),
+                        TextInput::make('head_phone')
+                            ->label('Kontak Dinas Kepala Dusun')
+                            ->placeholder('081234567890')
+                            ->helperText('Nomor telepon atau WhatsApp dinas Kepala Dusun.')
+                            ->maxLength(30),
+                        Toggle::make('show_public_contacts')
+                            ->label('Tampilkan Kontak di Halaman Publik')
+                            ->helperText('Aktifkan agar kontak Kepala Dusun dan pengurus RW atau RT tampil di halaman profil.')
+                            ->default(true),
                         TextInput::make('total_rt')
                             ->label('Jumlah RT')
                             ->placeholder('4')
@@ -41,6 +52,35 @@ class DusunForm
                             ->required(),
                     ])
                     ->columns(2)
+                    ->columnSpanFull(),
+
+                Section::make('Pengurus RW dan RT')
+                    ->description('Daftar ketua RW dan RT di dusun ini untuk direktori pelayanan warga.')
+                    ->schema([
+                        Repeater::make('rt_rw_directory')
+                            ->label('Daftar Pengurus RW dan RT')
+                            ->schema([
+                                TextInput::make('role')
+                                    ->label('Jabatan Wilayah')
+                                    ->placeholder('Ketua RW 01 atau Ketua RT 001 RW 01')
+                                    ->required()
+                                    ->maxLength(100),
+                                TextInput::make('name')
+                                    ->label('Nama Pengurus')
+                                    ->placeholder('Muh. Yusuf')
+                                    ->required()
+                                    ->maxLength(120),
+                                TextInput::make('phone')
+                                    ->label('Kontak Dinas')
+                                    ->placeholder('081234567890')
+                                    ->maxLength(30),
+                            ])
+                            ->columns(3)
+                            ->addActionLabel('Tambah Pengurus')
+                            ->defaultItems(0)
+                            ->collapsible(),
+                    ])
+                    ->columns(1)
                     ->columnSpanFull(),
 
                 Section::make('Peta Spasial Batas Wilayah')

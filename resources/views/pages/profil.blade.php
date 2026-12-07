@@ -143,6 +143,67 @@
             </div>
         </div>
 
+        {{-- Direktori Dusun, RW, dan RT --}}
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div class="mb-8 text-center">
+                <h3 class="text-2xl md:text-3xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mb-2">Direktori Dusun, RW, dan RT</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Daftar wilayah dusun beserta Kepala Dusun dan pengurus RW serta RT.</p>
+            </div>
+
+            @if(($dusuns ?? collect())->isNotEmpty())
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach($dusuns as $dusun)
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-3 mb-4">
+                                    <div>
+                                        <p class="text-[10px] font-black uppercase tracking-widest text-primary-600 dark:text-primary-400">Dusun</p>
+                                        <h4 class="text-xl font-heading font-black text-slate-900 dark:text-slate-100">{{ $dusun->name }}</h4>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full shrink-0">
+                                        {{ (int) $dusun->total_rw }} RW &bull; {{ (int) $dusun->total_rt }} RT
+                                    </span>
+                                </div>
+
+                                <div class="space-y-1 text-sm">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Kepala Dusun</p>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100">{{ $dusun->head_name ?: 'Belum ditentukan' }}</p>
+                                    @if($dusun->show_public_contacts && filled($dusun->head_phone))
+                                        <p class="text-xs font-semibold text-primary-700 dark:text-primary-400">
+                                            <i class="fa-solid fa-phone mr-1.5"></i>{{ $dusun->head_phone }}
+                                        </p>
+                                    @endif
+                                </div>
+                            </div>
+
+                            @if(is_array($dusun->rt_rw_directory) && count($dusun->rt_rw_directory) > 0)
+                                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Pengurus RW dan RT</p>
+                                    <ul class="space-y-2 text-xs">
+                                        @foreach($dusun->rt_rw_directory as $entry)
+                                            <li class="flex items-center justify-between gap-2 text-slate-600 dark:text-slate-300">
+                                                <div class="min-w-0">
+                                                    <span class="font-bold text-slate-800 dark:text-slate-100">{{ $entry['role'] ?? '-' }}</span>
+                                                    <span class="block truncate">{{ $entry['name'] ?? '-' }}</span>
+                                                </div>
+                                                @if($dusun->show_public_contacts && !empty($entry['phone']))
+                                                    <span class="font-semibold text-primary-700 dark:text-primary-400 shrink-0">{{ $entry['phone'] }}</span>
+                                                @endif
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <x-empty-state
+                    icon="fa-solid fa-map-pin"
+                    title="Belum ada data dusun"
+                />
+            @endif
+        </div>
 
     </div>
 </section>

@@ -25,6 +25,7 @@ use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -73,7 +74,7 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_name')
                                     ->label('Nama Desa')
-                                    ->placeholder('Nama Desa')
+                                    ->placeholder('Sukamaju')
                                     ->helperText('Nama resmi desa, tanpa kata "Desa".')
                                     ->columnSpanFull(),
                                 Grid::make(3)
@@ -92,7 +93,11 @@ class ManageSettings extends Page implements HasForms
                                             })
                                             ->searchable()
                                             ->preload()
-                                            ->live(),
+                                            ->live()
+                                            ->afterStateUpdated(function (Set $set): void {
+                                                $set('regency_name', null);
+                                                $set('district_name', null);
+                                            }),
                                         Select::make('regency_name')
                                             ->label('Kabupaten atau Kota')
                                             ->placeholder('Pilih Kabupaten atau Kota')
@@ -108,7 +113,8 @@ class ManageSettings extends Page implements HasForms
                                             ->disabled(fn (Get $get) => ! $get('province_name'))
                                             ->searchable()
                                             ->preload()
-                                            ->live(),
+                                            ->live()
+                                            ->afterStateUpdated(fn (Set $set) => $set('district_name', null)),
                                         Select::make('district_name')
                                             ->label('Kecamatan')
                                             ->placeholder('Pilih Kecamatan')
@@ -373,7 +379,7 @@ class ManageSettings extends Page implements HasForms
     {
         return Cache::remember('provinces_list', 86400, function () {
             try {
-                $response = Http::get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+                $response = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
                 if ($response->successful()) {
                     $options = [];
                     foreach ($response->json() as $item) {
@@ -399,7 +405,7 @@ class ManageSettings extends Page implements HasForms
 
         return Cache::remember('regencies_list_'.md5($provinceName), 86400, function () use ($provinceName) {
             try {
-                $provResponse = Http::get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+                $provResponse = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
                 $provId = '73'; // Default Sulsel
                 if ($provResponse->successful()) {
                     foreach ($provResponse->json() as $p) {
@@ -410,7 +416,7 @@ class ManageSettings extends Page implements HasForms
                     }
                 }
 
-                $response = Http::get("https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json");
+                $response = Http::timeout(5)->get("https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json");
                 if ($response->successful()) {
                     $options = [];
                     foreach ($response->json() as $item) {
@@ -436,7 +442,7 @@ class ManageSettings extends Page implements HasForms
 
         return Cache::remember('districts_list_'.md5($provinceName.'_'.$regencyName), 86400, function () use ($provinceName, $regencyName) {
             try {
-                $provResponse = Http::get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+                $provResponse = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
                 $provId = '73';
                 if ($provResponse->successful()) {
                     foreach ($provResponse->json() as $p) {
@@ -447,7 +453,7 @@ class ManageSettings extends Page implements HasForms
                     }
                 }
 
-                $regResponse = Http::get("https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json");
+                $regResponse = Http::timeout(5)->get("https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json");
                 $regId = '7307';
                 if ($regResponse->successful()) {
                     foreach ($regResponse->json() as $r) {
@@ -460,7 +466,7 @@ class ManageSettings extends Page implements HasForms
                     }
                 }
 
-                $response = Http::get("https://www.emsifa.com/api-wilayah-indonesia/api/districts/{$regId}.json");
+                $response = Http::timeout(5)->get("https://www.emsifa.com/api-wilayah-indonesia/api/districts/{$regId}.json");
                 if ($response->successful()) {
                     $options = [];
                     foreach ($response->json() as $item) {

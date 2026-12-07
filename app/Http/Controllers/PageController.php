@@ -28,7 +28,11 @@ class PageController extends Controller
             return (int) Dusun::sum('total_rw');
         });
 
-        return view('pages.profil', compact('totalDusun', 'totalPenduduk', 'totalRt', 'totalRw'));
+        $dusuns = Cache::remember('profil_dusuns_directory', 3600, function () {
+            return Dusun::orderBy('name')->get();
+        });
+
+        return view('pages.profil', compact('totalDusun', 'totalPenduduk', 'totalRt', 'totalRw', 'dusuns'));
     }
 
     public function layanan()

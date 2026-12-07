@@ -36,24 +36,31 @@
     :description="'Transparansi anggaran dan realisasi APBDes Desa ' . ($site_settings['village_name'] ?? '') . '.'"
 >
     <x-slot:aside>
-        <div class="flex flex-wrap items-center gap-3 mb-2">
-            @if($availableYears->count() > 1)
-                <form method="GET" action="{{ route('apbdes.index') }}">
-                    <label for="apbdes-year" class="sr-only">Tahun Anggaran</label>
-                    <select id="apbdes-year" name="year" onchange="this.form.submit()" class="min-h-11 rounded-2xl bg-white/10 backdrop-blur border border-white/15 px-4 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer">
-                        @foreach($availableYears as $yearOption)
-                            <option value="{{ $yearOption }}" class="bg-slate-900 text-white" @selected($selectedYear === $yearOption)>Tahun {{ $yearOption }}</option>
-                        @endforeach
-                    </select>
-                </form>
-            @endif
-            <div class="flex items-center gap-3 bg-white/5 backdrop-blur border border-white/10 rounded-2xl px-5 py-3 w-fit">
-                <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-                <span class="text-white text-xs font-black uppercase tracking-widest">Integrasi Siskeudes</span>
+        <div class="flex flex-col items-start md:items-end gap-2.5">
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="inline-flex items-center gap-2.5 min-h-11 bg-white/5 backdrop-blur border border-white/10 rounded-2xl px-4 py-2.5 w-fit">
+                    <i class="fa-solid fa-shield-halved text-emerald-400 text-xs"></i>
+                    <span class="text-white text-xs font-black uppercase tracking-widest">Integrasi Siskeudes</span>
+                </div>
+                @if($availableYears->count() > 1)
+                    <form method="GET" action="{{ route('apbdes.index') }}">
+                        <label for="apbdes-year" class="sr-only">Tahun Anggaran</label>
+                        <div class="relative">
+                            <select id="apbdes-year" name="year" onchange="this.form.submit()" class="min-h-11 appearance-none rounded-2xl bg-white/10 backdrop-blur border border-white/15 pl-4 pr-10 py-2.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer">
+                                @foreach($availableYears as $yearOption)
+                                    <option value="{{ $yearOption }}" class="bg-slate-900 text-white" @selected($selectedYear === $yearOption)>Tahun {{ $yearOption }}</option>
+                                @endforeach
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-300">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </form>
+                @endif
             </div>
             @if(! empty($lastSyncedAt))
-                <span class="text-xs font-semibold text-slate-300">
-                    Pembaruan {{ \Illuminate\Support\Carbon::parse($lastSyncedAt)->translatedFormat('d M Y') }}
+                <span class="text-xs font-medium text-slate-400 md:text-right">
+                    Pembaruan {{ \Illuminate\Support\Carbon::parse($lastSyncedAt)->locale('id')->translatedFormat('d M Y') }}
                 </span>
             @endif
         </div>
@@ -123,19 +130,14 @@
             {{-- Coloured top accent bar --}}
             <div class="h-1.5 w-full bg-gradient-to-r {{ $theme['gradient'] }}"></div>
 
-            <div class="p-5 sm:p-6 xl:p-8">
-                {{-- Icon + badge row --}}
-                <div class="flex justify-between items-center mb-6 sm:mb-8">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl {{ $theme['icon-bg'] }} flex items-center justify-center text-lg sm:text-xl shadow-xs">
+            <div class="p-5 sm:p-6 xl:p-7">
+                {{-- Icon + category title --}}
+                <div class="flex items-center gap-3.5 mb-5 sm:mb-6">
+                    <div class="w-11 h-11 rounded-xl {{ $theme['icon-bg'] }} flex items-center justify-center text-lg flex-shrink-0">
                         <i class="{{ $theme['icon'] }}"></i>
                     </div>
-                    <span class="px-3 py-1.5 rounded-full {{ $theme['light-bg'] }} {{ $theme['text'] }}
-                                 text-[10px] font-black uppercase tracking-widest border border-current opacity-80">
-                        Siskeudes
-                    </span>
+                    <h3 class="text-xl sm:text-2xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ $category->name }}</h3>
                 </div>
-
-                <h3 class="text-xl sm:text-2xl xl:text-3xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mb-5 sm:mb-6">{{ $category->name }}</h3>
 
                 <div class="space-y-4 sm:space-y-5">
                     <div>
@@ -234,58 +236,44 @@
                 $isBudgetOnlyPembiayaan = $category->slug === 'pembiayaan' && $totalRealization <= 0;
             @endphp
 
-            <div class="relative" x-data="{ open: true }">
+            <div class="relative">
                 {{-- Category header --}}
                 <div class="flex flex-col lg:flex-row gap-8 lg:gap-10 xl:gap-16 items-start">
 
                     {{-- LEFT: sticky sidebar --}}
                     <div class="lg:w-72 xl:w-80 w-full lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto flex-shrink-0">
-                        <div class="mb-6">
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="h-px w-8 bg-primary-600"></div>
-                                <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-[0.25em]">Detail Transparansi</span>
-                            </div>
-                            <h3 class="text-3xl md:text-4xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mb-4 leading-tight">
-                                Rincian <br class="hidden lg:block">{{ $category->name }}
-                            </h3>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed font-medium text-sm">
-                                Alokasi dana dan sumber {{ strtolower($category->name) }} yang dikelola secara profesional
-                                untuk kemajuan Desa {{ $site_settings['village_name'] ?? '' }}.
-                            </p>
-                        </div>
+                        <h3 class="text-2xl md:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mb-5 leading-tight">
+                            {{ $category->name }}
+                        </h3>
 
                         {{-- Summary pill --}}
-                        <div class="flex items-center gap-3 mb-6 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                        <div class="flex items-center gap-3 mb-5 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs">
                             @if(! $isBudgetOnlyPembiayaan)
                                 <div class="flex-1">
                                     <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Total Realisasi</p>
-                                    <p class="font-extrabold text-slate-900 dark:text-slate-100 text-lg">Rp {{ number_format($totalRealization, 0, ',', '.') }}</p>
+                                    <p class="font-extrabold text-slate-900 dark:text-slate-100 text-lg tabular-nums">Rp {{ number_format($totalRealization, 0, ',', '.') }}</p>
                                 </div>
-                                <span class="text-2xl font-black {{ $theme['text'] }}">{{ number_format($pct, 0) }}%</span>
+                                <span class="text-2xl font-black {{ $theme['text'] }} tabular-nums">{{ number_format($pct, 0) }}%</span>
                             @else
                                 <div class="flex-1">
                                     <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Total Anggaran</p>
-                                    <p class="font-extrabold text-slate-900 dark:text-slate-100 text-lg">Rp {{ number_format($totalBudget, 0, ',', '.') }}</p>
+                                    <p class="font-extrabold text-slate-900 dark:text-slate-100 text-lg tabular-nums">Rp {{ number_format($totalBudget, 0, ',', '.') }}</p>
                                 </div>
                                 <span class="text-xs font-black uppercase tracking-widest {{ $theme['text'] }}">Pagu</span>
                             @endif
                         </div>
 
                         {{-- Doughnut Chart card --}}
-                        <div class="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden group">
-                            <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 dark:bg-slate-800/60 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl group-hover:scale-150 transition duration-1000"></div>
-                            <h4 class="text-center font-heading font-bold text-slate-900 dark:text-slate-100 mb-6 relative z-10 text-sm">
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                            <h4 class="text-center font-heading font-bold text-slate-900 dark:text-slate-100 mb-5 text-sm">
                                 Distribusi Dana
                             </h4>
                             @if($totalRealization > 0 || ($isBudgetOnlyPembiayaan && $totalBudget > 0))
-                            <div class="h-56 relative z-10">
+                            <div class="h-56">
                                 <div id="chart-{{ $category->id }}"></div>
                             </div>
                             @else
-                            <div class="h-56 relative z-10 flex flex-col items-center justify-center text-center p-4">
-                                <div class="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-300 dark:text-slate-600 mb-3">
-                                    <i class="fa-solid fa-chart-pie text-xl"></i>
-                                </div>
+                            <div class="h-56 flex flex-col items-center justify-center text-center p-4">
                                 <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Grafik Tidak Tersedia</p>
                                 <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-1">Belum ada realisasi dana tercatat</p>
                             </div>
@@ -293,28 +281,19 @@
                         </div>
                     </div>
 
-                    {{-- RIGHT: realization cards --}}
-                    <div class="flex-1 w-full">
+                    {{-- RIGHT: realization list --}}
+                    <div class="flex-1 w-full min-w-0">
 
-                        {{-- Section subheader with toggle --}}
+                        {{-- Section subheader --}}
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                                <i class="fa-solid fa-list-ul text-primary-600"></i>
+                            <span class="text-sm font-bold text-slate-600 dark:text-slate-300">
                                 {{ $category->realizations->count() }} Pos Anggaran
                             </span>
-                            @if($category->realizations->count() > 0)
-                            <button @click="open = !open"
-                                    :aria-expanded="open"
-                                    class="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-primary-700 dark:hover:text-primary-400 transition flex items-center gap-1.5 px-3.5 py-2 min-h-10 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500">
-                                <span x-text="open ? 'Sembunyikan' : 'Tampilkan'"></span>
-                                <i class="fa-solid fa-chevron-up transition-transform duration-300 text-[10px]"
-                                   :class="open ? '' : 'rotate-180'"></i>
-                            </button>
-                            @endif
                         </div>
 
-                        <div class="space-y-4" x-show="open" x-transition>
-                            @forelse($category->realizations as $realization)
+                        @if($category->realizations->isNotEmpty())
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">
+                            @foreach($category->realizations as $realization)
                             @php
                                 $isItemBudgetOnlyPembiayaan = $category->slug === 'pembiayaan' && $realization->realization_amount <= 0;
                                 if ($realization->budget_amount <= 0 && $realization->realization_amount > 0) {
@@ -334,95 +313,62 @@
                                             : ['label' => 'Rendah', 'cls' => 'bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-900']);
                                 }
                             @endphp
-                            <div class="group bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
-                                @if(! $isItemBudgetOnlyPembiayaan)
-                                {{-- Progress accent top --}}
-                                <div class="h-1 w-full bg-slate-100 dark:bg-slate-800">
-                                    <div class="{{ $theme['bar'] }} h-full transition-all duration-700 rounded-full"
-                                         style="width: {{ min($rPct, 100) }}%"></div>
-                                </div>
-                                @endif
-
-                                <div class="p-4 sm:p-6 md:p-7">
-                                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
-                                        {{-- Left: title + amounts --}}
-                                        <div class="flex-grow min-w-0">
-                                            <div class="flex items-start gap-3 sm:gap-4 mb-4">
-                                                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 group-hover:bg-primary-50 dark:group-hover:bg-primary-950/40 flex items-center justify-center flex-shrink-0 transition">
-                                                    <i class="fa-solid fa-file-invoice-dollar text-slate-400 dark:text-slate-500 group-hover:text-primary-600 dark:group-hover:text-primary-400 text-sm transition"></i>
-                                                </div>
-                                                <div class="min-w-0">
-                                                    <h4 class="text-base md:text-lg font-heading font-bold text-slate-900 dark:text-slate-100 group-hover:text-primary-700 dark:group-hover:text-primary-400 transition leading-snug break-words">
-                                                        {{ $realization->title }}
-                                                    </h4>
-                                                    <div class="mt-1 flex flex-wrap items-center gap-2">
-                                                        <span class="inline-block text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border {{ $status['cls'] }}">
-                                                            {{ $status['label'] }}
-                                                        </span>
-                                                        @if(! empty($realization->external_code))
-                                                            <span class="inline-block text-[10px] font-bold tracking-wide px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                                                                Kode {{ $realization->external_code }}
-                                                            </span>
-                                                        @endif
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            {{-- Budget vs realization row --}}
-                                            <div class="grid grid-cols-1 {{ $isItemBudgetOnlyPembiayaan ? '' : 'sm:grid-cols-2' }} gap-3 sm:gap-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-100 dark:border-slate-700">
-                                                <div>
-                                                    <p class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Anggaran</p>
-                                                    <p class="font-bold text-slate-800 dark:text-slate-100 text-sm md:text-base">
-                                                        Rp {{ number_format($realization->budget_amount, 0, ',', '.') }}
-                                                    </p>
-                                                </div>
-                                                @if(! $isItemBudgetOnlyPembiayaan)
-                                                <div>
-                                                    <p class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Realisasi</p>
-                                                    <p class="font-extrabold {{ $theme['text'] }} text-sm md:text-base">
-                                                        Rp {{ number_format($realization->realization_amount, 0, ',', '.') }}
-                                                    </p>
-                                                </div>
-                                                @endif
-                                            </div>
-                                        </div>
-
-                                        @if(! $isItemBudgetOnlyPembiayaan)
-                                        {{-- Right: percentage ring --}}
-                                        <div class="flex-shrink-0 flex flex-col items-center gap-1.5 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-800 pt-5 md:pt-0 md:pl-7">
-                                            <div class="relative w-18 h-18 md:w-20 md:h-20">
-                                                <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80">
-                                                    <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-width="8"/>
-                                                    <circle cx="40" cy="40" r="34" fill="none"
-                                                            stroke="{{ $theme['chart'] }}"
-                                                            stroke-width="8"
-                                                            stroke-linecap="round"
-                                                            stroke-dasharray="{{ min($rPct, 100) * 2.136 }}, 213.6"
-                                                            style="transition: stroke-dasharray 1s ease;"/>
-                                                </svg>
-                                                <div class="absolute inset-0 flex items-center justify-center">
-                                                    <span class="text-sm md:text-base font-black text-slate-900 dark:text-slate-100">{{ round($rPct) }}%</span>
-                                                </div>
-                                            </div>
-                                            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Capaian</span>
-                                        </div>
+                            <div class="p-4 sm:p-5 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                                <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                                    <div class="min-w-0 flex-1">
+                                        <h4 class="text-sm sm:text-base font-heading font-bold text-slate-900 dark:text-slate-100 leading-snug break-words">
+                                            {{ $realization->title }}
+                                        </h4>
+                                        @if(! empty($realization->external_code))
+                                            <span class="text-xs font-medium text-slate-400 dark:text-slate-500">
+                                                Kode {{ $realization->external_code }}
+                                            </span>
                                         @endif
                                     </div>
+                                    <span class="inline-block text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border flex-shrink-0 {{ $status['cls'] }}">
+                                        {{ $status['label'] }}
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-1 {{ $isItemBudgetOnlyPembiayaan ? '' : 'sm:grid-cols-3' }} gap-3 items-center">
+                                    <div>
+                                        <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Anggaran</p>
+                                        <p class="font-bold text-slate-800 dark:text-slate-100 text-sm tabular-nums">
+                                            Rp {{ number_format($realization->budget_amount, 0, ',', '.') }}
+                                        </p>
+                                    </div>
+                                    @if(! $isItemBudgetOnlyPembiayaan)
+                                    <div>
+                                        <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Realisasi</p>
+                                        <p class="font-bold {{ $theme['text'] }} text-sm tabular-nums">
+                                            Rp {{ number_format($realization->realization_amount, 0, ',', '.') }}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center justify-between text-xs mb-1">
+                                            <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Capaian</span>
+                                            <span class="font-black text-slate-800 dark:text-slate-100 tabular-nums">{{ round($rPct) }}%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                            <div class="{{ $theme['bar'] }} h-full rounded-full" style="width: {{ min($rPct, 100) }}%"></div>
+                                        </div>
+                                    </div>
+                                    @endif
                                 </div>
                             </div>
-                            @empty
-                            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4">
-                                <x-empty-state 
-                                    icon="fa-solid fa-coins" 
-                                    title="Belum Ada Rincian Pos Anggaran" 
-                                    description="Belum ada pos rincian anggaran untuk {{ strtolower($category->name) }} pada tahun {{ $selectedYear }}." 
-                                    compact="true"
-                                />
-                            </div>
-                            @endforelse
+                            @endforeach
                         </div>
+                        @else
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4">
+                            <x-empty-state
+                                icon="fa-solid fa-coins"
+                                title="Belum ada rincian pos {{ strtolower($category->name) }} tahun {{ $selectedYear }}"
+                                compact="true"
+                            />
+                        </div>
+                        @endif
 
-                    </div>{{-- /realization cards --}}
+                    </div>{{-- /realization list --}}
                 </div>
             </div>{{-- /category block --}}
             @endforeach

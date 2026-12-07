@@ -330,6 +330,7 @@ class AppServiceProvider extends ServiceProvider
             Cache::forget('profil_total_dusun');
             Cache::forget('profil_total_rt');
             Cache::forget('profil_total_rw');
+            Cache::forget('profil_dusuns_directory');
             Cache::forget('map_dusuns');
             StatisticService::clearCache();
         };
