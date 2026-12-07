@@ -49,7 +49,7 @@
                            name="search"
                            value="{{ $search }}"
                            placeholder="Peraturan Desa APBDes 2026"
-                           class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm transition">
+                           class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-sm transition">
                 </div>
 
                 <div class="lg:col-span-3">
@@ -185,9 +185,9 @@
                 <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium">
                     <i class="fa-regular fa-calendar text-slate-400 dark:text-slate-500 text-[11px]"></i>
                     @if($doc->published_date)
-                        <span>Ditetapkan {{ $doc->published_date->translatedFormat('d F Y') }}</span>
+                        <span>Ditetapkan {{ $doc->published_date->locale('id')->translatedFormat('d F Y') }}</span>
                     @else
-                        <span>Diunggah {{ $doc->created_at->translatedFormat('d F Y') }}</span>
+                        <span>Diunggah {{ $doc->created_at->locale('id')->translatedFormat('d F Y') }}</span>
                     @endif
                 </div>
             </div>
