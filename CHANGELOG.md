@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.36.3] - 2026-12-08
+
+### Diperbaiki
+- **Tampilan Badge Jabatan Panjang (`officials/index.blade.php`)**: Mengubah badge jabatan menjadi `rounded-xl` dengan `leading-snug`, `max-w-full`, dan `break-words` agar jabatan panjang tetap rapi pada kartu grid mobile maupun desktop.
+
 ## [1.36.2] - 2026-12-08
 
 ### Diperbaiki
