@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.38.1] - 2026-12-09
+
+### Diperbaiki
+- **Penanganan Pesan Error Request Panel Admin (`AdminPanelProvider`)**: Menambahkan notifikasi error khusus per kode status HTTP (`403`, `404`, `413`, `419`, `500`, `503`, serta fallback default) agar pesan kendala saat menyimpan atau memuat data Livewire lebih informatif dan solutif.
+
 ## [1.38.0] - 2026-12-08
 
 ### Diubah
