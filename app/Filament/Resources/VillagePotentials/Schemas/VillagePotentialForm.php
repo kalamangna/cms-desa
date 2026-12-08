@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\VillagePotentials\Schemas;
 
+use App\Models\VillagePotential;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
@@ -28,14 +29,7 @@ class VillagePotentialForm
                                 Select::make('category')->label('Kategori')
                                     ->placeholder('Pilih Kategori')
                                     ->helperText('Kelompok sektor potensi desa.')
-                                    ->options([
-                                        'Pariwisata' => 'Pariwisata',
-                                        'Pertanian & Perkebunan' => 'Pertanian & Perkebunan',
-                                        'Peternakan' => 'Peternakan',
-                                        'Industri Kreatif' => 'Industri Kreatif',
-                                        'UMKM' => 'UMKM',
-                                        'Seni & Budaya' => 'Seni & Budaya',
-                                    ])
+                                    ->options(VillagePotential::CATEGORIES)
                                     ->required(),
                             ])
                             ->columnSpanFull(),

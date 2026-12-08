@@ -4,6 +4,15 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.38.0] - 2026-12-08
+
+### Diubah
+- **Standarisasi Kategori Potensi Desa (`VillagePotential`, `VillagePotentialForm`, `potensi.blade.php`, migrasi `merge_umkm_potential_categories_in_village_potentials_table`)**: Menggabungkan kategori `UMKM` dan `Industri Kreatif` menjadi `UMKM & Ekonomi Kreatif`, menambahkan kategori `Perikanan & Kelautan`, serta menampilkan tab kategori secara dinamis berdasarkan data yang tersedia.
+- **Penghapusan Urutan Form Layanan (`ServiceForm`)**: Menghapus kolom `sort_order` yang tidak diperlukan pada form layanan.
+
+### Diperbaiki
+- **Placeholder Formulir Admin (`Login`, `PublicFacilityForm`, `EditServiceRequest`)**: Menambahkan contoh placeholder riil pada kolom kata sandi login, alamat fasilitas umum, dan alasan penolakan permohonan layanan.
+
 ## [1.37.1] - 2026-12-08
 
 ### Diperbaiki

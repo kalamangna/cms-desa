@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Service;
+use App\Models\VillagePotential;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -70,5 +71,27 @@ class GlobalSearchAndComplianceTest extends TestCase
             ->assertSee('Waktu Penyelesaian Layanan')
             ->assertSee('30 menit')
             ->assertSee('Gratis');
+    }
+
+    public function test_potensi_page_renders_standardized_categories(): void
+    {
+        VillagePotential::create([
+            'title' => 'Tambak Udang Vaname',
+            'category' => 'Perikanan & Kelautan',
+            'description' => 'Budidaya udang vaname pesisir.',
+            'is_active' => true,
+        ]);
+
+        VillagePotential::create([
+            'title' => 'Produksi Gula Aren',
+            'category' => 'UMKM & Ekonomi Kreatif',
+            'description' => 'Olahan gula aren khas desa.',
+            'is_active' => true,
+        ]);
+
+        $this->get('/potensi')
+            ->assertOk()
+            ->assertSee('Perikanan & Kelautan')
+            ->assertSee('UMKM & Ekonomi Kreatif');
     }
 }
