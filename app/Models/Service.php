@@ -25,6 +25,7 @@ class Service extends Model
         'slug',
         'category',
         'sort_order',
+        'estimated_time',
         'description',
         'requirements',
         'letter_code',

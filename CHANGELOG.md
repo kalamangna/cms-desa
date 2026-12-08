@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.37.0] - 2026-12-08
+
+### Ditambahkan
+- **Pencarian Global, Sinergi Program, & Estimasi Waktu Layanan (`SearchController`, `cari.blade.php`, `home.blade.php`, `layanan.blade.php`, `Service`, `ServiceForm`, `ServicesTable`, migrasi `add_estimated_time_to_services_table`, `GlobalSearchAndComplianceTest`)**: Menambahkan halaman pencarian global `/cari` beserta tautan di navigasi, section `Sinergi Program` di beranda, kolom `estimated_time` pada layanan, penegasan layanan gratis, serta tabel **Waktu Penyelesaian Layanan** di `/layanan`.
+
 ## [1.36.4] - 2026-12-08
 
 ### Diperbaiki
