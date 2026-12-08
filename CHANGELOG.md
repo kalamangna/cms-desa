@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.37.1] - 2026-12-08
+
+### Diperbaiki
+- **Skala Tipografi Heading & Subjudul Pencarian (`home.blade.php`, `page-header.blade.php`, `apbdes/index.blade.php`, `cari.blade.php`)**: Menyeragamkan ukuran heading section beranda ke `text-3xl sm:text-4xl md:text-5xl`, menurunkan header `h1` halaman dalam ke `text-3xl sm:text-4xl lg:text-5xl`, `h2` APBDes ke `text-2xl sm:text-3xl md:text-4xl`, serta meringkas subjudul hero halaman `/cari`.
+
 ## [1.37.0] - 2026-12-08
 
 ### Ditambahkan

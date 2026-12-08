@@ -200,7 +200,7 @@
                 <div class="h-px w-8 bg-primary-600"></div>
                 <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-[0.25em]">Rincian Anggaran</span>
             </div>
-            <h2 class="text-2xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Detail Transparansi Dana</h2>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Detail Transparansi Dana</h2>
         </div>
 
         <div class="space-y-12 md:space-y-16">
