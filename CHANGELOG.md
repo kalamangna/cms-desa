@@ -4,6 +4,16 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.40.2] - 2026-12-11
+
+### Diperbaiki
+- **Label Tingkat Jabatan Aparatur (`OfficialForm`)**: Mengubah label tingkat 3 menjadi `Tingkat 3 - Kasi atau Kaur` agar sesuai struktur pemerintahan desa tanpa istilah `Kabag`.
+- **Modal Struktur Organisasi (`officials/index.blade.php`)**: Mengaktifkan tombol bagan di layar mobile, memasang handler *drag-to-pan*, melengkapi `aria-labelledby`, menambahkan state `isExporting` pencegah klik ganda ekspor PDF, serta merapikan tata letak header modal mobile dan pemisah judul `Periode`.
+- **Responsivitas Halaman Publik (`idm.blade.php`, `faq.blade.php`, `404.blade.php`)**: Menambahkan penjelasan singkat IDM dan SDGs Desa serta perapian tabel riwayat mobile pada `/idm`, mengubah filter kategori `/faq` menjadi 1 baris geser horizontal di mobile, serta menyederhanakan tampilan halaman 404 dengan ikon Font Awesome Free (`fa-compass`).
+
+### Dokumentasi
+- **Pembaruan Daftar Fitur (`README.md`)**: Menambahkan Indeks Desa, PPID Pelaksana, Tanya Jawab, Kebijakan Privasi, Peta Situs, dan Pencarian Global.
+
 ## [1.40.1] - 2026-12-11
 
 ### Diubah

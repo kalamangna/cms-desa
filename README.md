@@ -4,10 +4,10 @@ Sistem informasi portal resmi, transparansi anggaran, layanan surat mandiri, dan
 
 ## Fitur Utama
 
-- **Profil dan Kelembagaan**: Sejarah, visi misi, karakteristik wilayah, direktori dusun beserta pengurus RW dan RT, aparatur desa dengan bagan organisasi, lembaga desa, dan potensi desa.
-- **Informasi Publik**: Berita, pengumuman, galeri foto dan video, serta arsip dokumen dengan filter jenis, klasifikasi informasi, dan tahun.
+- **Profil dan Kelembagaan**: Sejarah, visi misi, karakteristik wilayah, direktori dusun beserta pengurus RW dan RT, aparatur desa dengan bagan organisasi, lembaga desa, potensi desa, dan capaian Indeks Desa multi-tahun.
+- **Informasi Publik**: Berita, pengumuman, galeri foto dan video, halaman PPID Pelaksana, serta arsip dokumen dengan filter jenis, klasifikasi informasi, dan tahun.
 - **Transparansi dan Statistik**: Realisasi APBDes terintegrasi Siskeudes, statistik indikator dan kependudukan per dusun dan tahun, Open Data, serta publikasi data.
-- **Layanan Masyarakat**: Pengajuan surat mandiri dengan pelacakan tiket, verifikasi tanda tangan elektronik, pengaduan warga, buku tamu, dan halaman kontak.
+- **Layanan dan Informasi Portal**: Pengajuan surat mandiri dengan pelacakan tiket, verifikasi tanda tangan elektronik, pengaduan warga, buku tamu, halaman kontak, tanya jawab, kebijakan privasi, peta situs, dan pencarian global.
 - **Peta Spasial**: Peta interaktif batas dusun berbasis GeoJSON dan sebaran fasilitas umum.
 - **Panel Admin**: Pengelolaan konten, data keluarga dan penduduk, sinkronisasi otomatis Kepala Dusun ke aparatur, log audit, serta pencadangan basis data.
 

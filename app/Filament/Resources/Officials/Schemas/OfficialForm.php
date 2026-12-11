@@ -48,7 +48,7 @@ class OfficialForm
                                     ->options([
                                         1 => 'Tingkat 1 - Kepala Desa',
                                         2 => 'Tingkat 2 - Sekretaris Desa',
-                                        3 => 'Tingkat 3 - Kasi, Kaur, atau Kabag',
+                                        3 => 'Tingkat 3 - Kasi atau Kaur',
                                         4 => 'Tingkat 4 - Kepala Dusun',
                                         5 => 'Tingkat 5 - Staf Seksi, Staf Urusan, atau Pendukung',
                                     ])

@@ -44,14 +44,14 @@
 
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
                     <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Skor IDM</p>
-                    <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+                    <p class="text-3xl sm:text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
                         {{ filled($latestIndex->idm_score) ? number_format((float) $latestIndex->idm_score, 4, ',', '.') : '—' }}
                     </p>
                 </div>
 
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
                     <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Skor SDGs Desa</p>
-                    <p class="text-4xl font-heading font-black tracking-tight text-primary-700 dark:text-primary-400 tabular-nums">
+                    <p class="text-3xl sm:text-4xl font-heading font-black tracking-tight text-primary-700 dark:text-primary-400 tabular-nums">
                         {{ filled($latestIndex->sdgs_score) ? number_format((float) $latestIndex->sdgs_score, 2, ',', '.') : '—' }}
                     </p>
                 </div>
@@ -74,7 +74,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-2">
                                     <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">{{ $component['label'] }}</span>
-                                    <span class="text-sm font-heading font-black text-slate-900 dark:text-slate-100 tabular-nums">
+                                    <span class="text-sm font-heading font-black text-slate-900 dark:text-slate-100 tabular-nums whitespace-nowrap">
                                         {{ filled($component['value']) ? number_format((float) $component['value'], 4, ',', '.') : '—' }}
                                     </span>
                                 </div>
@@ -87,34 +87,50 @@
                 </section>
             @endif
 
+            <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50">
+                <h3 class="text-base sm:text-lg font-heading font-black text-slate-900 dark:text-slate-100 mb-4">
+                    Mengenal Indikator Indeks Desa
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <div>
+                        <p class="font-bold text-slate-900 dark:text-slate-100 mb-1">Indeks Desa Membangun</p>
+                        <p>Mengukur kemandirian desa melalui tiga dimensi utama, yaitu Indeks Ketahanan Sosial, Indeks Ketahanan Ekonomi, dan Indeks Ketahanan Lingkungan.</p>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-900 dark:text-slate-100 mb-1">SDGs Desa</p>
+                        <p>Mengukur capaian pembangunan berkelanjutan tingkat desa pada skala 0 hingga 100 mencakup aspek kesejahteraan, layanan dasar, dan tata kelola.</p>
+                    </div>
+                </div>
+            </section>
+
             @if($villageIndices->count() > 1)
                 <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 overflow-hidden">
                     <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">
                         <h3 class="text-base sm:text-lg font-heading font-black text-slate-900 dark:text-slate-100">Riwayat Capaian Tahunan</h3>
                     </div>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
                             <thead class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60">
                                 <tr>
-                                    <th class="px-6 py-3">Tahun</th>
-                                    <th class="px-6 py-3">Status IDM</th>
-                                    <th class="px-6 py-3">Skor IDM</th>
-                                    <th class="px-6 py-3">IKS</th>
-                                    <th class="px-6 py-3">IKE</th>
-                                    <th class="px-6 py-3">IKL</th>
-                                    <th class="px-6 py-3">Skor SDGs</th>
+                                    <th class="px-4 sm:px-6 py-3">Tahun</th>
+                                    <th class="px-4 sm:px-6 py-3">Status IDM</th>
+                                    <th class="px-4 sm:px-6 py-3">Skor IDM</th>
+                                    <th class="px-4 sm:px-6 py-3">IKS</th>
+                                    <th class="px-4 sm:px-6 py-3">IKE</th>
+                                    <th class="px-4 sm:px-6 py-3">IKL</th>
+                                    <th class="px-4 sm:px-6 py-3">Skor SDGs</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-200 tabular-nums">
                                 @foreach($villageIndices as $indexRow)
                                     <tr>
-                                        <td class="px-6 py-3.5 font-bold text-slate-900 dark:text-slate-100">{{ $indexRow->year }}</td>
-                                        <td class="px-6 py-3.5 font-semibold">{{ $indexRow->idm_status ?: '—' }}</td>
-                                        <td class="px-6 py-3.5">{{ filled($indexRow->idm_score) ? number_format((float) $indexRow->idm_score, 4, ',', '.') : '—' }}</td>
-                                        <td class="px-6 py-3.5">{{ filled($indexRow->idm_iks) ? number_format((float) $indexRow->idm_iks, 4, ',', '.') : '—' }}</td>
-                                        <td class="px-6 py-3.5">{{ filled($indexRow->idm_ike) ? number_format((float) $indexRow->idm_ike, 4, ',', '.') : '—' }}</td>
-                                        <td class="px-6 py-3.5">{{ filled($indexRow->idm_ikl) ? number_format((float) $indexRow->idm_ikl, 4, ',', '.') : '—' }}</td>
-                                        <td class="px-6 py-3.5 font-bold text-primary-700 dark:text-primary-400">{{ filled($indexRow->sdgs_score) ? number_format((float) $indexRow->sdgs_score, 2, ',', '.') : '—' }}</td>
+                                        <td class="px-4 sm:px-6 py-3.5 font-bold text-slate-900 dark:text-slate-100">{{ $indexRow->year }}</td>
+                                        <td class="px-4 sm:px-6 py-3.5 font-semibold">{{ $indexRow->idm_status ?: '—' }}</td>
+                                        <td class="px-4 sm:px-6 py-3.5">{{ filled($indexRow->idm_score) ? number_format((float) $indexRow->idm_score, 4, ',', '.') : '—' }}</td>
+                                        <td class="px-4 sm:px-6 py-3.5">{{ filled($indexRow->idm_iks) ? number_format((float) $indexRow->idm_iks, 4, ',', '.') : '—' }}</td>
+                                        <td class="px-4 sm:px-6 py-3.5">{{ filled($indexRow->idm_ike) ? number_format((float) $indexRow->idm_ike, 4, ',', '.') : '—' }}</td>
+                                        <td class="px-4 sm:px-6 py-3.5">{{ filled($indexRow->idm_ikl) ? number_format((float) $indexRow->idm_ikl, 4, ',', '.') : '—' }}</td>
+                                        <td class="px-4 sm:px-6 py-3.5 font-bold text-primary-700 dark:text-primary-400">{{ filled($indexRow->sdgs_score) ? number_format((float) $indexRow->sdgs_score, 2, ',', '.') : '—' }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
