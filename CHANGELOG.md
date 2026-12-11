@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.39.1] - 2026-12-11
+
+### Diperbaiki
+- **Responsivitas Footer, Input Pencarian Mobile, dan Perapian Copywriting (`layouts/app.blade.php`, `faq.blade.php`, `cari.blade.php`, `kebijakan_privasi.blade.php`, `ppid.blade.php`, `FaqData`)**: Merapikan tata letak bottom bar footer pada layar mobile dan tablet (`lg:flex-row`), mencegah zoom otomatis pada input pencarian mobile (`text-base sm:text-sm`), mereset item accordion saat mengetik kata kunci, serta menyeragamkan copywriting halaman Kebijakan Privasi, Tanya Jawab, dan PPID agar lebih ringkas dan langsung ke inti.
+
 ## [1.39.0] - 2026-12-11
 
 ### Ditambahkan
