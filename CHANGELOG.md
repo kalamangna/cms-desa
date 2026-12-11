@@ -4,6 +4,14 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.40.0] - 2026-12-11
+
+### Ditambahkan
+- **Modul Multi-Year Indeks Desa (`VillageIndex`, `VillageIndexPolicy`, `VillageIndexResource`, `idm.blade.php`, `PageController`, `AppServiceProvider`, migrasi `create_village_indices_table`, `GlobalSearchAndComplianceTest`)**: Menambahkan pengelolaan capaian Indeks Desa Membangun dan SDGs Desa multi-tahun di grup menu `Profil` (beserta normalisasi input desimal berkoma/bertitik dan redirect ke daftar tabel) serta halaman publik `/idm` yang terintegrasi ke menu `Profil`, `/peta-situs`, dan `/sitemap.xml`.
+
+### Diperbaiki
+- **Pemetaan Perangkat Notifikasi Login Telegram (`AuditLogResource`, `AppServiceProvider`, `AuditLogTest`)**: Menggunakan `AuditLogResource::parseUserAgent()` pada notifikasi Telegram login berhasil dan gagal agar menampilkan nama browser dan platform secara ringkas (`Browser di Platform`), termasuk deteksi `Opera`, `CriOS`, dan `FxiOS`.
+
 ## [1.39.1] - 2026-12-11
 
 ### Diperbaiki

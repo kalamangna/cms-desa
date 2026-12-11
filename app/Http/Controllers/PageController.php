@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Citizen;
 use App\Models\Dusun;
 use App\Models\Service;
+use App\Models\VillageIndex;
 use App\Models\VillagePotential;
 use App\Support\FaqData;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 
 class PageController extends Controller
@@ -35,6 +37,19 @@ class PageController extends Controller
         });
 
         return view('pages.profil', compact('totalDusun', 'totalPenduduk', 'totalRt', 'totalRw', 'dusuns'));
+    }
+
+    public function idm()
+    {
+        $villageIndices = Cache::remember('profil_village_indices', 3600, function () {
+            if (! Schema::hasTable('village_indices')) {
+                return collect();
+            }
+
+            return VillageIndex::orderByDesc('year')->get();
+        });
+
+        return view('pages.idm', compact('villageIndices'));
     }
 
     public function layanan()

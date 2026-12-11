@@ -66,6 +66,7 @@ Route::get('/kontak', [PageController::class, 'kontak'])->name('kontak');
 Route::get('/faq', [PageController::class, 'faq'])->name('faq.index');
 Route::get('/peta-situs', [PageController::class, 'sitemap'])->name('sitemap.page');
 Route::get('/ppid', [PageController::class, 'ppid'])->name('ppid.index');
+Route::get('/idm', [PageController::class, 'idm'])->name('idm.index');
 Route::get('/cari', [SearchController::class, 'index'])->name('search.index');
 Route::get('/kebijakan-privasi', [PageController::class, 'privacyPolicy'])->name('privacy-policy');
 Route::get('/potensi', [PageController::class, 'potensi'])->name('potensi');

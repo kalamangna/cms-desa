@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Filament\Components\CustomBackupDestinationListRecords;
+use App\Filament\Resources\AuditLogs\AuditLogResource;
 use App\Models\Announcement;
 use App\Models\AuditLog;
 use App\Models\BudgetCategory;
@@ -26,6 +27,7 @@ use App\Models\StatisticCategory;
 use App\Models\StatisticData;
 use App\Models\StatisticIndicator;
 use App\Models\User;
+use App\Models\VillageIndex;
 use App\Models\VillagePotential;
 use App\Models\VisitorLog;
 use App\Notifications\SystemMonitorNotification;
@@ -174,7 +176,7 @@ class AppServiceProvider extends ServiceProvider
 
                 $ip = request()->ip();
                 $ua = request()->userAgent() ?? '-';
-                $browser = strlen($ua) > 60 ? substr($ua, 0, 60).'…' : $ua;
+                $browser = AuditLogResource::parseUserAgent($ua);
                 $roles = $event->user->getRoleNames()->implode(', ') ?: 'Tanpa role';
                 $msg = "👤 {$event->user->name}\n"
                          ."🔑 {$event->user->username}\n"
@@ -194,7 +196,7 @@ class AppServiceProvider extends ServiceProvider
 
                 $ip = request()->ip();
                 $ua = request()->userAgent() ?? '-';
-                $browser = strlen($ua) > 60 ? substr($ua, 0, 60).'…' : $ua;
+                $browser = AuditLogResource::parseUserAgent($ua);
                 $username = $event->credentials['username'] ?? 'tidak diketahui';
                 $msg = "🔑 {$username}\n"
                          ."🌐 {$ip}\n"
@@ -280,6 +282,12 @@ class AppServiceProvider extends ServiceProvider
         };
         Institution::saved($clearInstitutionCache);
         Institution::deleted($clearInstitutionCache);
+
+        $clearVillageIndexCache = function (): void {
+            Cache::forget('profil_village_indices');
+        };
+        VillageIndex::saved($clearVillageIndexCache);
+        VillageIndex::deleted($clearVillageIndexCache);
 
         $clearBudgetCache = function ($model = null) use ($clearHomeData): void {
             $clearHomeData();

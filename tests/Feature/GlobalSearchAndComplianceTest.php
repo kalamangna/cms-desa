@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Service;
+use App\Models\VillageIndex;
 use App\Models\VillagePotential;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -140,5 +141,41 @@ class GlobalSearchAndComplianceTest extends TestCase
             ->assertSee('Informasi Serta-Merta')
             ->assertSee('Informasi Setiap Saat')
             ->assertSee('Informasi yang Dikecualikan');
+    }
+
+    public function test_idm_and_sdgs_page_renders_multiyear_data(): void
+    {
+        $this->get('/idm')
+            ->assertOk()
+            ->assertSee('Belum ada data Indeks Desa');
+
+        VillageIndex::create([
+            'year' => 2025,
+            'idm_status' => 'Maju',
+            'idm_score' => 0.7850,
+            'idm_iks' => 0.8100,
+            'idm_ike' => 0.7500,
+            'idm_ikl' => 0.7950,
+            'sdgs_score' => 70.15,
+        ]);
+
+        VillageIndex::create([
+            'year' => 2026,
+            'idm_status' => 'Mandiri',
+            'idm_score' => 0.8250,
+            'idm_iks' => 0.8500,
+            'idm_ike' => 0.7900,
+            'idm_ikl' => 0.8350,
+            'sdgs_score' => 74.20,
+        ]);
+
+        $this->get('/idm')
+            ->assertOk()
+            ->assertSee('Capaian Tahun 2026')
+            ->assertSee('Mandiri')
+            ->assertSee('0,8250')
+            ->assertSee('74,20')
+            ->assertSee('Riwayat Capaian Tahunan')
+            ->assertSee('0,7850');
     }
 }

@@ -29,6 +29,7 @@
                 ['label' => 'Aparatur Desa', 'url' => url('/aparatur')],
                 ['label' => 'Lembaga Desa', 'url' => url('/lembaga')],
                 ['label' => 'Potensi Desa', 'url' => url('/potensi')],
+                ['label' => 'Indeks Desa', 'url' => route('idm.index')],
             ],
         ],
         [
