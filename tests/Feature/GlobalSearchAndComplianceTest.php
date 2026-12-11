@@ -94,4 +94,51 @@ class GlobalSearchAndComplianceTest extends TestCase
             ->assertSee('Perikanan & Kelautan')
             ->assertSee('UMKM & Ekonomi Kreatif');
     }
+
+    public function test_faq_page_renders_with_schema_and_is_searchable(): void
+    {
+        $this->get('/faq')
+            ->assertOk()
+            ->assertSee('Tanya')
+            ->assertSee('FAQPage')
+            ->assertSee('Layanan Administrasi');
+
+        $this->get('/cari?q=tiket')
+            ->assertOk()
+            ->assertSee('Tanya Jawab')
+            ->assertSee('Bagaimana cara melacak status permohonan layanan yang sudah dikirim?');
+    }
+
+    public function test_peta_situs_and_rss_feed_render_properly(): void
+    {
+        $category = Category::create(['name' => 'Berita Desa', 'slug' => 'berita-desa']);
+
+        Post::create([
+            'category_id' => $category->id,
+            'title' => 'Musyawarah Perencanaan Pembangunan Desa',
+            'slug' => 'musyawarah-perencanaan-pembangunan-desa',
+            'content' => 'Kegiatan musyawarah perencanaan pembangunan desa.',
+            'published_at' => now()->subHour(),
+        ]);
+
+        $this->get('/peta-situs')
+            ->assertOk()
+            ->assertSee('Peta')
+            ->assertSee('Layanan Mandiri')
+            ->assertSee('Tanya Jawab');
+
+        $this->get('/feed')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/rss+xml; charset=UTF-8')
+            ->assertSee('<rss version="2.0"', false)
+            ->assertSee('Musyawarah Perencanaan Pembangunan Desa');
+
+        $this->get('/ppid')
+            ->assertOk()
+            ->assertSee('PPID')
+            ->assertSee('Informasi Berkala')
+            ->assertSee('Informasi Serta-Merta')
+            ->assertSee('Informasi Setiap Saat')
+            ->assertSee('Informasi yang Dikecualikan');
+    }
 }
