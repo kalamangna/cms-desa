@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.40.3] - 2026-12-12
+
+### Diperbaiki
+- **Outline Polygon Peta (`peta.blade.php`)**: Menyembunyikan kotak outline fokus bawaan Chrome pada polygon batas dusun saat diklik di halaman `/peta`.
+
 ## [1.40.2] - 2026-12-11
 
 ### Diperbaiki
