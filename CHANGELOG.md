@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.40.6] - 2026-12-12
+
+### Diperbaiki
+- **Kontras Peta Mode Gelap (`peta.blade.php`)**: Menyesuaikan warna garis batas luar desa secara dinamis (`#f8fafc` di mode gelap, `#0f172a` di mode terang) lewat `MutationObserver`, serta menambahkan tema gelap untuk kontrol zoom/layer, attribution, dan tooltip Leaflet.
+
 ## [1.40.5] - 2026-12-12
 
 ### Diperbaiki
