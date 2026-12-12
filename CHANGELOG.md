@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.40.4] - 2026-12-12
+
+### Diperbaiki
+- **Penyeragaman Peta Spasial dan Perapian Popup (`peta.blade.php`)**: Menghapus kartu `Detail Wilayah` yang menduplikasi isi popup, menyatukan alur klik polygon dan klik daftar wilayah via `selectDusun()`, menambahkan tooltip *hover*, efek sorot, `scrollWheelZoom` pintar, auto-scroll daftar serta peta mobile, dan memperkecil ukuran popup (`maxWidth: 230`).
+
 ## [1.40.3] - 2026-12-12
 
 ### Diperbaiki
