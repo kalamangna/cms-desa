@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.40.7] - 2026-12-12
+
+### Diperbaiki
+- **Prioritas Zoom Awal Peta (`peta.blade.php`)**: Memprioritaskan `villageBoundaryLayer` sebelum marker fasilitas pada `fitBounds` awal (serta membatasi `maxZoom: 16` pada fallback marker) agar garis batas luar desa tetap terlihat saat poligon dusun belum tersedia.
+
 ## [1.40.6] - 2026-12-12
 
 ### Diperbaiki
