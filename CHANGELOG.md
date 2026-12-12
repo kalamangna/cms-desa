@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.40.8] - 2026-12-12
+
+### Ditambahkan
+- **Tombol Reset Zoom Peta (`peta.blade.php`)**: Menambahkan tombol kontrol `Reset Zoom` (`fa-expand`) di pojok kiri atas peta dan helper `fitDefaultBounds()` agar pengguna dapat kembali ke zoom batas wilayah default.
+
 ## [1.40.7] - 2026-12-12
 
 ### Diperbaiki
