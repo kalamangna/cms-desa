@@ -4,6 +4,15 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.41.0] - 2026-12-14
+
+### Ditambahkan
+- **Survei Kepuasan Masyarakat (`/survei`)**: Menambahkan modul SKM standar 9 unsur PermenPAN-RB Nomor 14 Tahun 2017 lengkap dengan perhitungan Nilai IKM, Mutu Pelayanan (`A` sampai `D`), profil responden (`Usia`, `Pendidikan Terakhir`, `Pekerjaan`, `Jenis Kelamin`), serta resource admin Filament `ServiceSurveyResource` di grup Layanan.
+- **Widget Informasi Harian Beranda**: Menambahkan widget Cuaca BMKG (pemetaan statis kode wilayah `adm4` 80 desa dan kelurahan di Kabupaten Sinjai), Gempa Terkini BMKG (`WITA`), dan Jadwal Shalat Kabupaten Sinjai melalui endpoint asinkron `/api/widgets/public-info` dengan cache server.
+
+### Diperbaiki
+- **Navigasi Publik & Peta Situs (`app.blade.php`, `peta_situs.blade.php`)**: Menambahkan `aria-current="page"` pada tautan aktif desktop, menyelaraskan tinggi tombol dropdown (`py-2`), memperbaiki label tombol tema desktop (`Mode Gelap atau Terang`), serta menautkan `/survei` di menu Layanan dan Peta Situs.
+
 ## [1.40.8] - 2026-12-12
 
 ### Ditambahkan
