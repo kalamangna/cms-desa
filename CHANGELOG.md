@@ -4,6 +4,15 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.42.0] - 2026-12-14
+
+### Ditambahkan
+- **Formulir Permohonan Informasi PPID (`/ppid`)**: Menambahkan modul pengajuan permohonan informasi publik daring (`InformationRequest`, `InformationRequestController`, tabel `information_requests`), pelacakan status tiket `PPID-YYYYMMDD-XXXXXX` tanpa mengekspos data pribadi pemohon, pengunduhan berkas jawaban digital, serta resource admin Filament `InformationRequestResource` di grup Layanan (`InformationRequestTest`).
+
+### Diperbaiki
+- **Halaman PPID & Arsip Dokumen (`ppid.blade.php`, `documents/index.blade.php`)**: Menempatkan formulir permohonan dan pelacakan di atas klasifikasi informasi, menambahkan pengingat pemeriksaan `Arsip Dokumen` sebelum mengisi formulir, menambahkan baris ajakan `Ajukan Informasi` menuju `/ppid` di bawah daftar dokumen, menghapus ukuran teks arbitrer, serta menyempurnakan tampilan mode gelap.
+- **Konsistensi Tombol Publik**: Menyeragamkan tombol aksi utama pada halaman `ppid`, `buku_tamu`, `pengaduan`, `layanan`, `cari`, `faq`, dan `dokumen` (`min-h-11`, `rounded-xl`, `text-sm font-bold`, `disabled:cursor-not-allowed`, dan `focus-visible:ring-offset-2`).
+
 ## [1.41.1] - 2026-12-14
 
 ### Ditambahkan
