@@ -4,6 +4,16 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.41.1] - 2026-12-14
+
+### Ditambahkan
+- **Daftar & Filter Status Pengaduan Publik (`/pengaduan`)**: Menambahkan tab `Daftar Pengaduan` lengkap dengan ringkasan jumlah dan filter status (`Semua`, `Menunggu`, `Diproses`, `Selesai`), pagination, serta penyembunyian identitas dan nomor tiket pelapor demi privasi (`ComplaintController`, `pengaduan.blade.php`, `ComplaintFilterTest`).
+
+### Diperbaiki
+- **Halaman Lihat Survei Kepuasan (`ServiceSurveyInfolist`)**: Memperbaiki tata letak section agar tampil lebar penuh di Filament v4 (`columns(1)` + `columnSpanFull()`), menambahkan badge `Nilai IKM`, serta pewarnaan skor 9 unsur pelayanan.
+- **Form Publik & Validasi Survei (`layanan.blade.php`, `survei.blade.php`, `buku_tamu.blade.php`, `ServiceSurveyController`)**: Merapikan responsivitas tab, menyeragamkan catatan privasi, menghapus ukuran teks arbitrer, menyederhanakan copy modal pengajuan, serta mewajibkan pilihan layanan pada form survei (hanya `Saran dan Masukan` yang opsional).
+- **Filter Notifikasi Error CLI (`bootstrap/app.php`)**: Mengecualikan error dari sesi CLI interaktif (`tinker` dan `php -r`) agar tidak mengirim alert `SYSTEM ERROR` palsu ke Telegram.
+
 ## [1.41.0] - 2026-12-14
 
 ### Ditambahkan
