@@ -2,6 +2,13 @@
 
 Sistem informasi portal resmi, transparansi anggaran, layanan surat mandiri, dan data mikro kependudukan desa berbasis Laravel 12 dan Filament v4.
 
+## Fitur Utama
+
+- Publikasi profil desa, aparatur, lembaga, berita, pengumuman, galeri, dan arsip dokumen PPID
+- Transparansi realisasi APBDes terintegrasi Siskeudes dan statistik kependudukan per dusun
+- Layanan pengajuan surat mandiri warga, pelacakan tiket, dan verifikasi tanda tangan elektronik BSrE
+- Peta spasial batas dusun berbasis GeoJSON serta panel admin Filament dengan pencadangan basis data
+
 ## Prasyarat Sistem
 
 - PHP 8.2 atau lebih baru
@@ -31,16 +38,3 @@ npm run build
 # Sinkronkan data realisasi APBDes dari Siskeudes
 php artisan siskeudes:sync
 ```
-
-## Konfigurasi Lingkungan Penting
-
-| Variabel | Fungsi | Nilai Default |
-| :--- | :--- | :--- |
-| `SEED_ADMIN_USERNAME` | Username akun admin bawaan saat seeding | `—` |
-| `SEED_ADMIN_PASSWORD` | Kata sandi akun admin bawaan saat seeding | `—` |
-| `ADMIN_IDLE_TIMEOUT` | Batas waktu tidak aktif panel admin dalam menit | `30` |
-| `SISKEUDES_API_URL` | Alamat endpoint API integrasi Siskeudes | `https://aplikasi.sinjaikab.go.id/siskeudes-api` |
-| `SISKEUDES_API_KEY` | Kunci autentikasi API Siskeudes | `—` |
-| `BSRE_BASE_URL` | Alamat layanan tanda tangan elektronik BSrE | `https://tte.sinjaikab.go.id/bridge` |
-| `BSRE_MOCK` | Mode simulasi BSrE untuk pengujian lokal | `false` |
-| `MONITORING_API_KEY` | Kunci autentikasi endpoint telemetri WebMon | `—` |
