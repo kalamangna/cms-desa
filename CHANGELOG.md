@@ -4,6 +4,11 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.42.2] - 2026-12-16
+
+### Ditambahkan
+- **Auto Logout Idle Panel Admin (`AdminIdleTimeout`, `AdminPanelProvider`, `config/session.php`, `AdminIdleTimeoutTest`)**: Menambahkan middleware batas waktu idle sesi admin (`ADMIN_IDLE_TIMEOUT=30` menit), pemantau aktivitas lintas tab berbasis `localStorage` di sisi klien, serta notifikasi `Sesi admin berakhir` saat otomatis keluar ke halaman login.
+
 ## [1.42.1] - 2026-12-16
 
 ### Ditambahkan
