@@ -4,6 +4,14 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.43.0] - 2026-12-17
+
+### Ditambahkan
+- **Modul Agenda & Kalender Kegiatan (`Agenda`, `AgendaResource`, `AgendaController`, `/agenda`)**: Menambahkan manajemen agenda dan kalender kegiatan desa pada panel admin Filament serta halaman publik `/agenda` dengan tampilan kalender bulanan interaktif, daftar agenda, filter agenda tahunan, pencarian, status waktu (`Berlangsung`, `Akan Datang`, `Selesai`), ekspor iCalendar (`.ics`), tautan Google Calendar, bagikan WhatsApp, dan blok **Agenda Terdekat** di beranda.
+
+### Diubah
+- **Perapian Kartu Dokumen (`Document`, `documents/index.blade.php`)**: Memindahkan mapping gaya file, ukuran berkas, dan badge klasifikasi PPID ke model `Document`, merapikan badge kartu agar maksimal 2 pill, serta menambahkan tombol pratinjau **Lihat** untuk berkas PDF.
+
 ## [1.42.3] - 2026-12-16
 
 ### Diubah
