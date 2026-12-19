@@ -4,6 +4,14 @@ Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
 
 ## [Unreleased]
 
+## [1.43.1] - 2026-12-19
+
+### Ditambahkan
+- **Jadwal Pemantauan Kesehatan Backup (`routes/console.php`)**: Menambahkan jadwal harian `backup:monitor` pukul 06:00 WITA (`withoutOverlapping`) menggunakan `Schedule::call` setelah backup database (02:00) dan file mingguan (Minggu 03:00) agar kegagalan atau keterlambatan arsip terdeteksi otomatis.
+
+### Diperbaiki
+- **Detail Masalah Notifikasi Backup Kritis (`HasTelegramNotification`)**: Menampilkan daftar kegagalan pemeriksaan dari `$this->event->failureMessages` pada notifikasi `UnhealthyBackupWasFoundNotification` ke Telegram serta menambahkan `htmlspecialchars` pada teks masalah dan pesan pengecualian untuk mencegah error format HTML.
+
 ## [1.43.0] - 2026-12-17
 
 ### Ditambahkan

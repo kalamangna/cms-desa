@@ -111,8 +111,19 @@ trait HasTelegramNotification
             }
         }
 
-        if (! $isSuccess && isset($this->event->exception)) {
-            $content .= "\n⚠️ <code>".substr($this->event->exception->getMessage(), 0, 200).'</code>';
+        if (! $isSuccess && isset($this->event->failureMessages) && $this->event->failureMessages->isNotEmpty()) {
+            $failureLines = $this->event->failureMessages
+                ->map(function (array $failure): string {
+                    $check = htmlspecialchars((string) ($failure['check'] ?? ''), ENT_QUOTES, 'UTF-8');
+                    $message = htmlspecialchars((string) ($failure['message'] ?? ''), ENT_QUOTES, 'UTF-8');
+
+                    return "• <b>{$check}:</b> {$message}";
+                })
+                ->implode("\n");
+
+            $content .= "\n⚠️ <b>Masalah:</b>\n{$failureLines}";
+        } elseif (! $isSuccess && isset($this->event->exception)) {
+            $content .= "\n⚠️ <code>".htmlspecialchars(substr($this->event->exception->getMessage(), 0, 200), ENT_QUOTES, 'UTF-8').'</code>';
         }
 
         // ── Footer ────────────────────────────────────────────

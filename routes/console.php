@@ -31,6 +31,12 @@ Schedule::call(fn () => Artisan::call('backup:run', ['--only-files' => true]))
     ->sundays()
     ->at('03:00');
 
+Schedule::call(fn () => Artisan::call('backup:monitor'))
+    ->name('backup-monitor')
+    ->daily()
+    ->at('06:00')
+    ->withoutOverlapping();
+
 Schedule::call(fn () => Artisan::call('model:prune'))
     ->name('model-prune')
     ->daily()
