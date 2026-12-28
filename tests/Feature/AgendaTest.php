@@ -3,7 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Agenda;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class AgendaTest extends TestCase
@@ -96,5 +99,47 @@ class AgendaTest extends TestCase
         $this->assertStringStartsWith('https://calendar.google.com/calendar/render?', $agenda->google_calendar_url);
         $this->assertStringContainsString('Musrenbangdes', $agenda->google_calendar_url);
         $this->assertStringStartsWith('https://api.whatsapp.com/send?text=', $agenda->whatsapp_share_url);
+    }
+
+    public function test_unauthorized_users_cannot_access_admin_agenda_resource(): void
+    {
+        $this->get('/admin/agendas')->assertRedirect('/admin/login');
+
+        $userWithoutPermission = User::factory()->create();
+        $this->actingAs($userWithoutPermission)
+            ->get('/admin/agendas')
+            ->assertForbidden();
+    }
+
+    public function test_authorized_user_can_access_admin_agenda_resource_and_policy_enforces_permissions(): void
+    {
+        $agenda = Agenda::create([
+            'title' => 'Rapat Koordinasi Desa',
+            'start_date' => '2026-12-28',
+            'is_published' => true,
+        ]);
+
+        $viewAny = Permission::findOrCreate('ViewAny:Agenda');
+        $create = Permission::findOrCreate('Create:Agenda');
+        $role = Role::findOrCreate('admin_desa');
+        $role->givePermissionTo([$viewAny, $create]);
+
+        $authorizedUser = User::factory()->create();
+        $authorizedUser->assignRole($role);
+
+        $unauthorizedUser = User::factory()->create();
+
+        $this->actingAs($authorizedUser)
+            ->get('/admin/agendas')
+            ->assertOk();
+
+        $this->assertTrue($authorizedUser->can('viewAny', Agenda::class));
+        $this->assertTrue($authorizedUser->can('create', Agenda::class));
+        $this->assertFalse($authorizedUser->can('delete', $agenda));
+
+        $this->assertFalse($unauthorizedUser->can('viewAny', Agenda::class));
+        $this->assertFalse($unauthorizedUser->can('create', Agenda::class));
+        $this->assertFalse($unauthorizedUser->can('update', $agenda));
+        $this->assertFalse($unauthorizedUser->can('delete', $agenda));
     }
 }

@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Official;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\View\View;
 
 class OfficialController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $data = Cache::remember('officials_tree_and_list', 3600, function () {
             $officials = Official::with('subordinates')

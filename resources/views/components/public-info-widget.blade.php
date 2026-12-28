@@ -90,25 +90,25 @@
                         </div>
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0" x-text="prayer.date"></span>
                     </div>
-                    <div class="grid grid-cols-5 gap-1 sm:gap-2 text-center pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-y-3 gap-x-2 text-center pt-3 border-t border-slate-200/70 dark:border-slate-800">
                         <div>
-                            <p class="text-[10px] font-bold text-slate-400">Subuh</p>
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Subuh</p>
                             <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100 mt-0.5" x-text="prayer.subuh"></p>
                         </div>
                         <div>
-                            <p class="text-[10px] font-bold text-slate-400">Dzuhur</p>
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Dzuhur</p>
                             <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100 mt-0.5" x-text="prayer.dzuhur"></p>
                         </div>
                         <div>
-                            <p class="text-[10px] font-bold text-slate-400">Ashar</p>
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Ashar</p>
                             <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100 mt-0.5" x-text="prayer.ashar"></p>
                         </div>
                         <div>
-                            <p class="text-[10px] font-bold text-slate-400">Maghrib</p>
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Maghrib</p>
                             <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100 mt-0.5" x-text="prayer.maghrib"></p>
                         </div>
                         <div>
-                            <p class="text-[10px] font-bold text-slate-400">Isya</p>
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Isya</p>
                             <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100 mt-0.5" x-text="prayer.isya"></p>
                         </div>
                     </div>

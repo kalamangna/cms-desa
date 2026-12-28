@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Document;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class DocumentController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $categories = Document::CATEGORY_OPTIONS;
         $classifications = Document::INFORMATION_CLASSIFICATION_OPTIONS;

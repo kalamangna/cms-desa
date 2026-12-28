@@ -27,7 +27,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">Status IDM</p>
+                    <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">Status IDM</p>
                     @php
                         $idmStatus = trim((string) ($latestIndex->idm_status ?? ''));
                         $statusBadge = match (strtolower($idmStatus)) {
@@ -43,14 +43,14 @@
                 </div>
 
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Skor IDM</p>
+                    <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Skor IDM</p>
                     <p class="text-3xl sm:text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
                         {{ filled($latestIndex->idm_score) ? number_format((float) $latestIndex->idm_score, 4, ',', '.') : '—' }}
                     </p>
                 </div>
 
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Skor SDGs Desa</p>
+                    <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Skor SDGs Desa</p>
                     <p class="text-3xl sm:text-4xl font-heading font-black tracking-tight text-primary-700 dark:text-primary-400 tabular-nums">
                         {{ filled($latestIndex->sdgs_score) ? number_format((float) $latestIndex->sdgs_score, 2, ',', '.') : '—' }}
                     </p>

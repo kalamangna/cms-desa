@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Cache;
 
 class Publication extends Model
 {
-    use HasSlug, SoftDeletes;
+    use HasSlug;
+    use SoftDeletes;
 
     protected $fillable = [
         'title',

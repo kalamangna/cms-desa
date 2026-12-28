@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Publication;
+use Illuminate\View\View;
 
 class PublicationController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $publications = Publication::latest()->paginate(12);
 

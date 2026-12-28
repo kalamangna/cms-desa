@@ -9,7 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class BudgetCategory extends Model
 {
-    use Auditable, HasSlug, SoftDeletes;
+    use Auditable;
+    use HasSlug;
+    use SoftDeletes;
 
     protected $fillable = ['name', 'slug'];
 

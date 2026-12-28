@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\View;
 
 class SitemapController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
         $content = Cache::remember('sitemap_xml_content', 86400, function () {
             $posts = Post::latest()

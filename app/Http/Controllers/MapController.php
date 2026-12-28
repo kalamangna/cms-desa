@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Dusun;
 use App\Models\PublicFacility;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\View\View;
 
 class MapController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         // Get all dusuns with geojson mapped (cached)
         $dusuns = Cache::remember('map_dusuns', 3600, function () {

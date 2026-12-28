@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Gallery;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class GalleryController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $activeType = in_array($request->query('type'), ['foto', 'video'], true)
             ? $request->query('type')

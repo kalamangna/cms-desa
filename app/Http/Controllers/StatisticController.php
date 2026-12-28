@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Dusun;
 use App\Services\StatisticService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class StatisticController extends Controller
 {
@@ -12,7 +14,7 @@ class StatisticController extends Controller
         private StatisticService $statisticService,
     ) {}
 
-    public function index(Request $request)
+    public function index(Request $request): View|JsonResponse
     {
         $selectedDusunId = $this->validateDusunId($request->query('dusun_id'));
         $selectedYear = $this->validateYear($request->query('year'));

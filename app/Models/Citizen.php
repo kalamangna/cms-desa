@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Cache;
 
 class Citizen extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
+    use SoftDeletes;
 
     protected $fillable = [
         'nik',

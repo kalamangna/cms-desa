@@ -100,4 +100,30 @@ class PublicWidgetTest extends TestCase
                 'prayer' => null,
             ]);
     }
+
+    public function test_prayer_times_falls_back_to_last_known_schedule_when_api_fails(): void
+    {
+        Cache::flush();
+        $fallback = [
+            'location' => 'Kabupaten Sinjai',
+            'date' => 'Senin, 28 Desember 2026',
+            'subuh' => '04:25',
+            'dzuhur' => '12:04',
+            'ashar' => '15:30',
+            'maghrib' => '18:16',
+            'isya' => '19:31',
+        ];
+        Cache::put('widget_prayer_times_fallback_2616', $fallback, now()->addDays(7));
+
+        Http::fake([
+            '*' => Http::response(null, 503),
+        ]);
+
+        $response = $this->getJson('/api/widgets/public-info');
+
+        $response->assertOk()
+            ->assertJsonPath('prayer.location', 'Kabupaten Sinjai')
+            ->assertJsonPath('prayer.subuh', '04:25')
+            ->assertJsonPath('prayer.isya', '19:31');
+    }
 }

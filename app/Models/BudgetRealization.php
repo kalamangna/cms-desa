@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class BudgetRealization extends Model
 {
-    use Auditable, SoftDeletes;
+    use Auditable;
+    use SoftDeletes;
 
     public const SOURCE_MANUAL = 'manual';
 

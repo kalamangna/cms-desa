@@ -1,8 +1,21 @@
 # Changelog - Website Desa
 
-Semua perubahan signifikan pada proyek ini akan didokumentasikan di file ini.
+Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
+
+## [1.43.2] - 2026-12-28
+
+### Diubah
+- **Standarisasi Kode Model & Controller (`app/Models/*`, `app/Http/Controllers/*`)**: Memisahkan deklarasi multi-trait menjadi satu baris per trait pada 13 model, mengekstrak `Agenda::utcTimeRange()` untuk menghapus duplikasi rentang waktu kalender pada URL Google Calendar dan ekspor `.ics`, serta menambahkan tipe kembalian eksplisit dan tipe parameter `string $slug` pada 16 controller.
+- **Sistem Desain & Dokumentasi (`DESIGN.md`, `.impeccable/design.json`)**: Menulis ulang `DESIGN.md` dengan frontmatter YAML token aktual (`Poppins`, `Inter`, aksen dinamis `emerald`, netral `slate`), delapan bagian kanonik, dan sidecar `.impeccable/design.json` berisi snippet komponen terisolasi.
+
+### Diperbaiki
+- **Aksesibilitas, Kontras, & Performa UI (`resources/css/app.css`, `resources/views/*`)**: Menambahkan tautan *skip-to-content* (`#main-content`), `alt="Logo Kabupaten Sinjai"`, aturan `@media (prefers-reduced-motion: reduce)`, pin versi `@alpinejs/intersect@3.14.1`, `loading="lazy"` pada gambar konten dan modal, `alt="" aria-hidden="true" fetchpriority="high"` pada latar hero berita, serta cincin fokus keyboard dan `:aria-pressed` pada tombol tipe grafik di `/statistik`.
+- **Kontras & Skala Tipografi (`resources/views/*`, `resources/css/app.css`)**: Menaikkan 86 pasangan teks kontras rendah (`text-slate-400 dark:text-slate-500` menjadi `text-slate-500 dark:text-slate-400`), menaikkan 113 teks mikro (`text-[8px]` hingga `text-[10px]`) menjadi `text-[11px]`, dan memindahkan warna hex `.prose` ke token `var(--color-slate-*)`.
+- **Responsivitas Layar Sentuh & Bahasa UI (`public-info-widget`, `galleries`, `home`, `layouts/app`, `agendas`, `apbdes`, `pengaduan`)**: Mengubah grid jadwal shalat ponsel menjadi `grid-cols-3 sm:grid-cols-5`, mencegah zoom otomatis Safari iOS pada input dengan `text-base sm:text-sm`, menampilkan caption galeri di layar sentuh tanpa perlu hover, memperbesar target sentuh tautan footer mobile, menyeragamkan label `Dasbor`, `Keluar`, `Masuk`, dan `Statistik Desa`, menghapus jargon `Siskeudes` di empty state APBDes, memadatkan pesan status pengaduan, serta menambahkan tombol reset pencarian pada empty state agenda.
+- **Ketahanan Widget Jadwal Shalat (`PublicWidgetService`, `PublicWidgetTest`)**: Menaikkan batas waktu permintaan API MyQuran dari 2 detik ke 5 detik dan menyimpan cadangan jadwal terakhir selama 7 hari agar kartu Jadwal Shalat tetap tampil saat API sempat timeout.
+- **Tes Otorisasi Agenda (`AgendaTest`)**: Menambahkan verifikasi akses `/admin/agendas` dan penegakan izin `AgendaPolicy` untuk pengguna terotorisasi maupun tanpa izin.
 
 ## [1.43.1] - 2026-12-19
 

@@ -10,7 +10,9 @@ use Illuminate\Support\Facades\Cache;
 
 class Announcement extends Model
 {
-    use Auditable, HasSlug, SoftDeletes;
+    use Auditable;
+    use HasSlug;
+    use SoftDeletes;
 
     protected $fillable = ['title', 'slug', 'photo', 'content', 'published_at'];
 

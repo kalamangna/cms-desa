@@ -46,7 +46,7 @@
                     <form method="GET" action="{{ route('apbdes.index') }}">
                         <label for="apbdes-year" class="sr-only">Tahun Anggaran</label>
                         <div class="relative">
-                            <select id="apbdes-year" name="year" onchange="this.form.submit()" class="min-h-11 appearance-none rounded-2xl bg-white/10 backdrop-blur border border-white/15 pl-4 pr-10 py-2.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer">
+                            <select id="apbdes-year" name="year" onchange="this.form.submit()" class="min-h-11 appearance-none rounded-2xl bg-white/10 backdrop-blur border border-white/15 pl-4 pr-10 py-2.5 text-base sm:text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer">
                                 @foreach($availableYears as $yearOption)
                                     <option value="{{ $yearOption }}" class="bg-slate-900 text-white" @selected($selectedYear === $yearOption)>Tahun {{ $yearOption }}</option>
                                 @endforeach
@@ -76,7 +76,7 @@
             <x-empty-state
                 icon="fa-solid fa-scale-balanced"
                 title="Data APBDes Belum Tersedia"
-                description="Belum ada data APBDes yang tersinkronisasi dari Siskeudes."
+                description="Belum ada data APBDes untuk tahun ini. Periksa kembali secara berkala."
             />
         </div>
     @else
@@ -141,14 +141,14 @@
 
                 <div class="space-y-4 sm:space-y-5">
                     <div>
-                        <p class="text-slate-400 dark:text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">Anggaran</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-[11px] font-black uppercase tracking-widest mb-1">Anggaran</p>
                         <p class="text-lg sm:text-xl font-heading font-black tracking-tight tabular-nums text-slate-900 dark:text-slate-100 break-words">
                             Rp {{ number_format($totalBudget, 0, ',', '.') }}
                         </p>
                     </div>
                     @if(! $isBudgetOnlyPembiayaan)
                     <div>
-                        <p class="text-slate-400 dark:text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">Realisasi</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-[11px] font-black uppercase tracking-widest mb-1">Realisasi</p>
                         <p class="text-xl sm:text-2xl font-heading font-black tracking-tight tabular-nums {{ $theme['text'] }} break-words">
                             Rp {{ number_format($totalRealization, 0, ',', '.') }}
                         </p>
@@ -250,13 +250,13 @@
                         <div class="flex items-center gap-3 mb-5 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs">
                             @if(! $isBudgetOnlyPembiayaan)
                                 <div class="flex-1">
-                                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Total Realisasi</p>
+                                    <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1">Total Realisasi</p>
                                     <p class="font-extrabold text-slate-900 dark:text-slate-100 text-lg tabular-nums">Rp {{ number_format($totalRealization, 0, ',', '.') }}</p>
                                 </div>
                                 <span class="text-2xl font-black {{ $theme['text'] }} tabular-nums">{{ number_format($pct, 0) }}%</span>
                             @else
                                 <div class="flex-1">
-                                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">Total Anggaran</p>
+                                    <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-1">Total Anggaran</p>
                                     <p class="font-extrabold text-slate-900 dark:text-slate-100 text-lg tabular-nums">Rp {{ number_format($totalBudget, 0, ',', '.') }}</p>
                                 </div>
                                 <span class="text-xs font-black uppercase tracking-widest {{ $theme['text'] }}">Pagu</span>
@@ -275,7 +275,7 @@
                             @else
                             <div class="h-56 flex flex-col items-center justify-center text-center p-4">
                                 <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Grafik Tidak Tersedia</p>
-                                <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-1">Belum ada realisasi dana tercatat</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Belum ada realisasi dana tercatat</p>
                             </div>
                             @endif
                         </div>
@@ -320,33 +320,33 @@
                                             {{ $realization->title }}
                                         </h4>
                                         @if(! empty($realization->external_code))
-                                            <span class="text-xs font-medium text-slate-400 dark:text-slate-500">
+                                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
                                                 Kode {{ $realization->external_code }}
                                             </span>
                                         @endif
                                     </div>
-                                    <span class="inline-block text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border flex-shrink-0 {{ $status['cls'] }}">
+                                    <span class="inline-block text-[11px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border flex-shrink-0 {{ $status['cls'] }}">
                                         {{ $status['label'] }}
                                     </span>
                                 </div>
 
                                 <div class="grid grid-cols-1 {{ $isItemBudgetOnlyPembiayaan ? '' : 'sm:grid-cols-3' }} gap-3 items-center">
                                     <div>
-                                        <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Anggaran</p>
+                                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Anggaran</p>
                                         <p class="font-bold text-slate-800 dark:text-slate-100 text-sm tabular-nums">
                                             Rp {{ number_format($realization->budget_amount, 0, ',', '.') }}
                                         </p>
                                     </div>
                                     @if(! $isItemBudgetOnlyPembiayaan)
                                     <div>
-                                        <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Realisasi</p>
+                                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Realisasi</p>
                                         <p class="font-bold {{ $theme['text'] }} text-sm tabular-nums">
                                             Rp {{ number_format($realization->realization_amount, 0, ',', '.') }}
                                         </p>
                                     </div>
                                     <div>
                                         <div class="flex items-center justify-between text-xs mb-1">
-                                            <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Capaian</span>
+                                            <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Capaian</span>
                                             <span class="font-black text-slate-800 dark:text-slate-100 tabular-nums">{{ round($rPct) }}%</span>
                                         </div>
                                         <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">

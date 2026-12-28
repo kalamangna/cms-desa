@@ -3,16 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\GuestBook;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class GuestBookController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         return view('pages.buku_tamu');
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],

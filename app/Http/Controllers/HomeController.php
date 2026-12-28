@@ -14,10 +14,11 @@ use App\Models\PopupInfographic;
 use App\Models\Post;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         // Konsolidasi seluruh data beranda ke satu payload cache agar warm request hanya 1 query cache
         $ttl = 3600;

@@ -11,7 +11,9 @@ use Illuminate\Support\Carbon;
 
 class Agenda extends Model
 {
-    use Auditable, HasSlug, SoftDeletes;
+    use Auditable;
+    use HasSlug;
+    use SoftDeletes;
 
     protected $fillable = [
         'title',
@@ -74,25 +76,39 @@ class Agenda extends Model
     }
 
     /**
+     * Mengembalikan rentang waktu UTC jika jam mulai tersedia, atau null untuk acara seharian.
+     *
+     * @return array{start: Carbon, end: Carbon}|null
+     */
+    public function utcTimeRange(): ?array
+    {
+        if (! $this->start_time) {
+            return null;
+        }
+
+        $tz = config('app.timezone', 'Asia/Makassar');
+        $startDt = Carbon::parse("{$this->start_date->format('Y-m-d')} {$this->start_time}", $tz);
+        $endDateStr = $this->effective_end_date->format('Y-m-d');
+        $endTimeStr = $this->end_time ?: $startDt->copy()->addHour()->format('H:i:s');
+        $endDt = Carbon::parse("{$endDateStr} {$endTimeStr}", $tz);
+
+        return [
+            'start' => $startDt->utc(),
+            'end' => $endDt->utc(),
+        ];
+    }
+
+    /**
      * Menghasilkan tautan tambah acara ke Google Calendar.
      */
     public function getGoogleCalendarUrlAttribute(): string
     {
-        $tz = config('app.timezone', 'Asia/Makassar');
+        $range = $this->utcTimeRange();
 
-        if ($this->start_time) {
-            $startDt = Carbon::parse($this->start_date->format('Y-m-d').' '.$this->start_time, $tz);
-            $endDateStr = $this->effective_end_date->format('Y-m-d');
-            $endTimeStr = $this->end_time ?: $startDt->copy()->addHour()->format('H:i:s');
-            $endDt = Carbon::parse($endDateStr.' '.$endTimeStr, $tz);
-
-            $dates = $startDt->utc()->format('Ymd\THis\Z').'/'.$endDt->utc()->format('Ymd\THis\Z');
-        } else {
-            // Acara seharian: tanggal akhir Google Calendar bersifat eksklusif (+1 hari)
-            $startStr = $this->start_date->format('Ymd');
-            $endStr = $this->effective_end_date->copy()->addDay()->format('Ymd');
-            $dates = "{$startStr}/{$endStr}";
-        }
+        // Acara seharian: tanggal akhir Google Calendar bersifat eksklusif (+1 hari)
+        $dates = $range
+            ? "{$range['start']->format('Ymd\THis\Z')}/{$range['end']->format('Ymd\THis\Z')}"
+            : "{$this->start_date->format('Ymd')}/{$this->effective_end_date->copy()->addDay()->format('Ymd')}";
 
         $details = trim(implode("\n\n", array_filter([
             $this->organizer ? "Penyelenggara: {$this->organizer}" : null,

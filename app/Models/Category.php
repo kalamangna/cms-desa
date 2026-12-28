@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Category extends Model
 {
-    use HasSlug, SoftDeletes;
+    use HasSlug;
+    use SoftDeletes;
 
     protected $fillable = ['name', 'slug'];
 

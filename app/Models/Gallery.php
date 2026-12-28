@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Cache;
 
 class Gallery extends Model
 {
-    use HasSlug, SoftDeletes;
+    use HasSlug;
+    use SoftDeletes;
 
     protected $fillable = ['title', 'slug', 'type', 'image', 'youtube_url', 'description'];
 

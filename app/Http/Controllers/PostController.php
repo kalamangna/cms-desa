@@ -6,10 +6,11 @@ use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\View\View;
 
 class PostController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $categories = Cache::remember('posts_categories_with_count', 3600, function () {
             return Category::withCount(['posts' => function ($query) {
@@ -41,7 +42,7 @@ class PostController extends Controller
         return view('posts.index', compact('posts', 'categories', 'selectedCategory'));
     }
 
-    public function show($slug)
+    public function show(string $slug): View
     {
         $post = Post::with('category')
             ->where('slug', $slug)

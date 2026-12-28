@@ -3,16 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Complaint;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class ComplaintController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         return view('pages.pengaduan', $this->getPublicComplaintListing($request));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],

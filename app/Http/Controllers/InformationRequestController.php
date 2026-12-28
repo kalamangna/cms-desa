@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\InformationRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class InformationRequestController extends Controller
 {
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'applicant_name' => ['required', 'string', 'max:255'],

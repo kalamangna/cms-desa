@@ -5,14 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Agenda;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Carbon;
+use Illuminate\View\View;
 
 class AgendaController extends Controller
 {
     /**
      * Menampilkan halaman kalender kegiatan dan daftar agenda desa.
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $today = now()->toDateString();
 
@@ -72,21 +72,17 @@ class AgendaController extends Controller
     {
         abort_unless($agenda->is_published, 404);
 
-        $tz = config('app.timezone', 'Asia/Makassar');
         $uid = $agenda->slug.'@'.parse_url(config('app.url', 'http://localhost'), PHP_URL_HOST);
         $dtStamp = now()->utc()->format('Ymd\THis\Z');
+        $range = $agenda->utcTimeRange();
 
-        if ($agenda->start_time) {
-            $startDt = Carbon::parse($agenda->start_date->format('Y-m-d').' '.$agenda->start_time, $tz);
-            $endTimeStr = $agenda->end_time ?: $startDt->copy()->addHour()->format('H:i:s');
-            $endDt = Carbon::parse($agenda->effective_end_date->format('Y-m-d').' '.$endTimeStr, $tz);
+        $dtStartLine = $range
+            ? "DTSTART:{$range['start']->format('Ymd\THis\Z')}"
+            : "DTSTART;VALUE=DATE:{$agenda->start_date->format('Ymd')}";
 
-            $dtStartLine = 'DTSTART:'.$startDt->utc()->format('Ymd\THis\Z');
-            $dtEndLine = 'DTEND:'.$endDt->utc()->format('Ymd\THis\Z');
-        } else {
-            $dtStartLine = 'DTSTART;VALUE=DATE:'.$agenda->start_date->format('Ymd');
-            $dtEndLine = 'DTEND;VALUE=DATE:'.$agenda->effective_end_date->copy()->addDay()->format('Ymd');
-        }
+        $dtEndLine = $range
+            ? "DTEND:{$range['end']->format('Ymd\THis\Z')}"
+            : "DTEND;VALUE=DATE:{$agenda->effective_end_date->copy()->addDay()->format('Ymd')}";
 
         $escape = fn (string $text): string => str_replace(
             ['\\', ';', ',', "\r\n", "\n", "\r"],

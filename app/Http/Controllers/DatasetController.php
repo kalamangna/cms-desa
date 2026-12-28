@@ -10,6 +10,7 @@ use App\Models\Setting;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\View\View;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
@@ -19,7 +20,7 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class DatasetController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $query = Dataset::latest();
 

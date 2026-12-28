@@ -11,7 +11,9 @@ use Illuminate\Support\Facades\Cache;
 
 class Post extends Model
 {
-    use Auditable, HasSlug, SoftDeletes;
+    use Auditable;
+    use HasSlug;
+    use SoftDeletes;
 
     protected $fillable = [
         'category_id',

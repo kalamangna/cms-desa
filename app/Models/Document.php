@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Storage;
 
 class Document extends Model
 {
-    use HasSlug, SoftDeletes;
+    use HasSlug;
+    use SoftDeletes;
 
     private const FILE_STYLE_MAP = [
         'pdf' => ['icon' => 'fa-file-pdf', 'bg' => 'bg-red-50 dark:bg-red-500/10', 'text' => 'text-red-600 dark:text-red-400'],
