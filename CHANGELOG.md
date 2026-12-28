@@ -4,6 +4,11 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.43.4] - 2026-12-28
+
+### Diperbaiki
+- **Jarak & Struktur Wrapper Beranda (`home.blade.php`)**: Memindahkan `<x-public-info-widget />` dan section **Sinergi Program** ke luar wrapper `<div>` **Galeri** (menjaga lightbox modal di dalam `x-data` galeri) agar tombol **Semua Galeri** memiliki padding bawah normal sebelum **Informasi Terkini** dan menghilangkan *double padding* sebelum footer.
+
 ## [1.43.3] - 2026-12-28
 
 ### Diperbaiki
