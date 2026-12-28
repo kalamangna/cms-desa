@@ -2,6 +2,7 @@
 
 @section('title', 'Verifikasi Surat | Desa ' . ($site_settings['village_name'] ?? ''))
 @section('meta_description', 'Verifikasi keaslian surat elektronik Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 @php

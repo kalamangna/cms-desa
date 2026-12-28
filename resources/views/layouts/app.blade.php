@@ -63,19 +63,25 @@
         $metaImage       = $__env->yieldContent('meta_image') ?: asset('img/meta.webp');
         $metaCanonical   = $__env->yieldContent('canonical') ?: url()->current();
         $metaOgType      = $__env->yieldContent('og_type') ?: 'website';
+        $metaRobots      = trim(strip_tags((string) $__env->yieldContent('meta_robots'))) ?: 'index, follow';
+        $rawThemeColor   = trim((string) ($site_settings['primary_color'] ?? ''));
+        $metaThemeColor  = preg_match('/^#[0-9a-fA-F]{6}$/', $rawThemeColor) ? $rawThemeColor : '#10b981';
     @endphp
     <title>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     <meta name="keywords" content="{{ $metaKeywords }}">
     <meta name="author" content="{{ $metaAuthor }}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="{{ $metaRobots }}">
+    <meta name="theme-color" content="{{ $metaThemeColor }}" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ $metaCanonical }}">
     <link rel="alternate" type="application/rss+xml" title="{{ $metaSiteName }}" href="{{ url('/feed') }}">
 
-    <!-- Favicon -->
+    <!-- Favicon & App Icon -->
     <link rel="icon" type="image/webp" href="{{ asset('img/sinjai.webp') }}">
+    <link rel="apple-touch-icon" href="{{ asset('img/sinjai.webp') }}">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="{{ $metaOgType }}">

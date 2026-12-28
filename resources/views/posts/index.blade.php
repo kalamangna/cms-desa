@@ -3,6 +3,9 @@
 @section('title', (request('search') ? 'Hasil Pencarian: "' . request('search') . '"' : ($selectedCategory ? 'Kategori: ' . $selectedCategory->name : 'Berita Desa')) . ' | Desa ' . ($site_settings['village_name'] ?? ''))
 @section('meta_description', request('search') ? 'Menampilkan hasil pencarian berita dengan kata kunci "' . request('search') . '" pada portal resmi Desa ' . ($site_settings['village_name'] ?? '') . '.' : ($selectedCategory ? 'Kumpulan berita resmi Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . ' untuk kategori ' . $selectedCategory->name . '.' : 'Kabar kegiatan, pembangunan, dan informasi terkini Desa ' . ($site_settings['village_name'] ?? '') . '.'))
 @section('meta_image', asset('img/meta.webp'))
+@if(request()->filled('search'))
+    @section('meta_robots', 'noindex, follow')
+@endif
 
 @section('content')
 

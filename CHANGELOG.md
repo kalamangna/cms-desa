@@ -4,6 +4,14 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.43.3] - 2026-12-28
+
+### Diperbaiki
+- **Direktif `meta_robots` & Perlindungan Indeksasi (`layouts/app.blade.php`, `verifikasi-surat.blade.php`, `errors/404.blade.php`, `posts/index.blade.php`)**: Membaca `@yield('meta_robots')` pada layout utama (default `index, follow`) agar halaman pencarian `/cari` memakai `noindex, follow`, menambahkan `noindex, follow` saat filter `?search=` aktif pada `/berita`, serta menambahkan `noindex, nofollow` pada halaman token verifikasi surat dan halaman `404` beserta `meta_description`.
+
+### Ditambahkan
+- **Ikon Aplikasi & Warna Tema Browser (`layouts/app.blade.php`)**: Menambahkan `<link rel="apple-touch-icon">` serta `<meta name="theme-color">` terpisah untuk mode terang (tervalidasi hex dari `primary_color`, fallback `#10b981`) dan mode gelap (`#020617`).
+
 ## [1.43.2] - 2026-12-28
 
 ### Diubah
