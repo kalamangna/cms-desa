@@ -4,6 +4,14 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.43.5] - 2026-12-30
+
+### Ditambahkan
+- **Mode *Merge* Impor Excel Keluarga & Penduduk (`ImportMergeHelper`, `ListFamilies`, `ListCitizens`)**: Menambahkan toggle **Pertahankan data lama jika kolom kosong** (aktif bawaan) pada modal `Import Excel` agar pembaruan berdasarkan `No KK`/`NIK` melewati kolom yang tidak ada atau sel kosong di Excel tanpa menimpa data lama admin (termasuk mencegah reset angka ke `0`, `null`, `family_member_count`, dan `status`). Dilengkapi unit test `ImportMergeHelperTest`.
+
+### Diperbaiki
+- **Pesan Validasi Unggahan Berkas Bahasa Indonesia (`lang/id/validation.php`, `VillagePotentialForm.php`)**: Menambahkan terjemahan `mimetypes`, `file`, `uploaded`, dan `dimensions` yang sebelumnya hilang agar pesan kesalahan tidak tampil mentah sebagai `validation.mimetypes`, serta memperjelas pesan dan petunjuk format foto (`JPG, PNG, atau WebP`, maksimal `2 MB`) pada unggahan foto Potensi Desa. Dilengkapi pengujian `test_mimetypes_validation_message_is_translated_in_indonesian`.
+
 ## [1.43.4] - 2026-12-28
 
 ### Diperbaiki

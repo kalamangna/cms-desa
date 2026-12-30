@@ -10,6 +10,7 @@ use App\Models\Post;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 class CMSContentTest extends TestCase
@@ -106,5 +107,22 @@ class CMSContentTest extends TestCase
             $this->assertGreaterThan($h, $w, 'Lebar gambar hasil harus lebih besar daripada tinggi (16:9)');
             $this->assertEquals(round(16 / 9, 1), round($w / $h, 1));
         }
+    }
+
+    public function test_mimetypes_validation_message_is_translated_in_indonesian(): void
+    {
+        app()->setLocale('id');
+        $file = UploadedFile::fake()->create('dokumen.pdf', 10, 'application/pdf');
+        $validator = Validator::make(
+            ['image' => $file],
+            ['image' => ['mimetypes:image/jpeg,image/png,image/webp']],
+            [],
+            ['image' => 'Foto Pendukung']
+        );
+
+        $this->assertTrue($validator->fails());
+        $message = $validator->errors()->first('image');
+        $this->assertNotSame('validation.mimetypes', $message);
+        $this->assertStringContainsString('Foto Pendukung', $message);
     }
 }
