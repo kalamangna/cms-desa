@@ -38,8 +38,8 @@ class BackupNotificationAggregatorTest extends TestCase
         $payload = $googleNotif->toTelegram(new \stdClass)->toArray();
         $text = $payload['text'] ?? '';
 
-        $this->assertStringContainsString('BACKUP SUKSES', $text);
-        $this->assertStringContainsString('Local:', $text);
+        $this->assertStringContainsString('BACKUP BERHASIL', $text);
+        $this->assertStringContainsString('Lokal:', $text);
         $this->assertStringContainsString('Google Drive:', $text);
     }
 
@@ -57,7 +57,7 @@ class BackupNotificationAggregatorTest extends TestCase
         $text = $payload['text'] ?? '';
 
         $this->assertStringContainsString('BACKUP SEBAGIAN GAGAL', $text);
-        $this->assertStringContainsString('Local:', $text);
+        $this->assertStringContainsString('Lokal:', $text);
         $this->assertStringContainsString('Google Drive:', $text);
         $this->assertStringContainsString('Quota exceeded', $text);
     }
@@ -96,9 +96,9 @@ class BackupNotificationAggregatorTest extends TestCase
         config()->set('backup.backup.destination.disks', ['local', 'google']);
 
         $cases = [
-            'db' => ['BACKUP DATABASE SUKSES', '📌 Backup Database'],
-            'files' => ['BACKUP BERKAS SUKSES', '📌 Backup Berkas'],
-            'full' => ['BACKUP LENGKAP SUKSES', '📌 Backup Lengkap'],
+            'db' => ['BACKUP DATABASE BERHASIL', '📌 Backup Database'],
+            'files' => ['BACKUP BERKAS BERHASIL', '📌 Backup Berkas'],
+            'full' => ['BACKUP LENGKAP BERHASIL', '📌 Backup Lengkap'],
         ];
 
         foreach ($cases as $scope => [$expectedTitle, $redundantLabel]) {

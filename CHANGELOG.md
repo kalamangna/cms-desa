@@ -4,6 +4,14 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.1] - 2027-01-01
+
+### Diubah
+- **Penyeragaman Copy & Format Notifikasi Telegram (`AppServiceProvider`, `bootstrap/app.php`, `HasTelegramNotification`, `TelegramHelper`, `BackupNotificationAggregatorTest`)**: Ganti baris emoji saja dengan label singkat (`Pengguna:`, `Peran:`, `IP:`, `Perangkat:`, `Akun:`, `Oleh:`, `Jenis:`, `Lokasi:`, `Pesan:`, `Alamat:`, `Dihapus:`, `Tersimpan:`, `Berkas:`, `Ukuran:`); format slug peran dengan `Str::headline()`; seragamkan judul (`BERHASIL MASUK`, `GAGAL MASUK`, `AKUN BARU`, `AKUN DIHAPUS`, `GANGGUAN SISTEM`, `PEMBERSIHAN BERHASIL`, `BACKUP ... BERHASIL`, `Lokal`); sesuaikan zona waktu footer dengan `config('app.timezone')`.
+
+### Diperbaiki
+- **Keamanan HTML & Anti-Spam Telegram (`AppServiceProvider`, `bootstrap/app.php`, `SystemMonitorNotification`, `HasTelegramNotification`)**: Escape seluruh nilai dinamis dan judul dengan `e()` sebelum dikirim ke `parse_mode: HTML`; ganti `substr()` dengan `mb_substr()`; strip karakter kontrol `\x00-\x1F`/`\x7F` dari username `login_failed`; ganti `request()->fullUrl()` dengan `request()->url()` agar query string tidak bocor; tambah cooldown `login_failed` per IP (`180` detik via `Cache::add()`); catat kegagalan kirim Telegram dengan `Log::warning()`.
+
 ## [1.47.0] - 2027-01-01
 
 ### Ditambahkan

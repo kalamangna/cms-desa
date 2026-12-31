@@ -76,7 +76,7 @@ class SystemMonitorNotification extends Notification
         };
 
         // ── Header ────────────────────────────────────────────
-        $content = "{$emoji} <b>{$this->title}</b>\n\n";
+        $content = "{$emoji} <b>".e($this->title)."</b>\n\n";
 
         // ── Konten ────────────────────────────────────────────
         $content .= $this->message;

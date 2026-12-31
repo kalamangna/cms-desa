@@ -51,18 +51,18 @@ trait HasTelegramNotification
 
         // Determine title & emoji based on notification class
         if (str_contains($className, 'Cleanup')) {
-            $type = 'Cleanup Backup';
+            $type = 'Pembersihan Backup';
             $emoji = $isSuccess ? '🧹' : '❌';
-            $title = $isSuccess ? 'CLEANUP SUKSES' : 'CLEANUP GAGAL';
+            $title = $isSuccess ? 'PEMBERSIHAN BERHASIL' : 'PEMBERSIHAN GAGAL';
         } elseif (str_contains($className, 'Healthy') || str_contains($className, 'Unhealthy')) {
-            $type = 'Health Check';
+            $type = 'Pemeriksaan Backup';
             $emoji = $isSuccess ? '🩺' : '⚠️';
             $title = $isSuccess ? 'BACKUP SEHAT' : 'BACKUP KRITIS';
         } else {
             $labels = $this->resolveBackupContextLabels($scope);
             $type = $labels['typeLabel'];
             $emoji = $isSuccess ? '✅' : '❌';
-            $title = $isSuccess ? "{$labels['titlePrefix']} SUKSES" : "{$labels['titlePrefix']} GAGAL";
+            $title = $isSuccess ? "{$labels['titlePrefix']} BERHASIL" : "{$labels['titlePrefix']} GAGAL";
         }
 
         // ── Konten ────────────────────────────────────────────
@@ -78,7 +78,7 @@ trait HasTelegramNotification
 
         if ($diskName) {
             $diskIcon = $diskName === 'google' ? '☁️' : '🗄';
-            $diskLabel = $diskName === 'google' ? 'Google Drive' : 'Local';
+            $diskLabel = $diskName === 'google' ? 'Google Drive' : 'Lokal';
             $content .= "{$diskIcon} <b>{$diskLabel}</b>\n";
         }
 
@@ -93,18 +93,18 @@ trait HasTelegramNotification
                     $usedStorage = Format::humanReadableSize($dest->fresh()->usedStorage());
 
                     if ($freedCount > 0) {
-                        $content .= "🗑 <b>Ruang Dihapus:</b> {$freedFormatted} ({$freedCount} file backup)\n";
+                        $content .= "Dihapus: {$freedFormatted} ({$freedCount} berkas)\n";
                     } else {
-                        $content .= "🗑 <b>Ruang Dihapus:</b> 0 B (Tidak ada file kedaluwarsa)\n";
+                        $content .= "Dihapus: 0 B (tidak ada berkas lama)\n";
                     }
-                    $content .= "💾 <b>Total Backup Tersimpan:</b> {$usedStorage}\n";
+                    $content .= "Tersimpan: {$usedStorage}\n";
                 }
 
                 $newest = $dest->newestBackup();
                 if ($newest && ! str_contains($className, 'Cleanup')) {
                     $size = Format::humanReadableSize($newest->sizeInBytes());
-                    $content .= '📦 <code>'.basename($newest->path())."</code>\n";
-                    $content .= "💾 {$size}\n";
+                    $content .= 'Berkas: <code>'.e(basename($newest->path()))."</code>\n";
+                    $content .= "Ukuran: {$size}\n";
                 }
             } catch (\Exception $e) {
                 // ignore if backup info unavailable
@@ -123,7 +123,7 @@ trait HasTelegramNotification
 
             $content .= "\n⚠️ <b>Masalah:</b>\n{$failureLines}";
         } elseif (! $isSuccess && isset($this->event->exception)) {
-            $content .= "\n⚠️ <code>".htmlspecialchars(substr($this->event->exception->getMessage(), 0, 200), ENT_QUOTES, 'UTF-8').'</code>';
+            $content .= "\n⚠️ <code>".htmlspecialchars(mb_substr($this->event->exception->getMessage(), 0, 200), ENT_QUOTES, 'UTF-8').'</code>';
         }
 
         // ── Footer ────────────────────────────────────────────
@@ -148,7 +148,7 @@ trait HasTelegramNotification
 
         if ($successCount === $totalCount) {
             $emoji = '✅';
-            $title = "{$labels['titlePrefix']} SUKSES";
+            $title = "{$labels['titlePrefix']} BERHASIL";
         } elseif ($successCount === 0) {
             $emoji = '❌';
             $title = "{$labels['titlePrefix']} GAGAL";
@@ -165,7 +165,11 @@ trait HasTelegramNotification
         foreach ($batch as $item) {
             $diskName = $item['diskName'];
             $diskIcon = $diskName === 'google' ? '☁️' : '🗄';
-            $diskLabel = $diskName === 'google' ? 'Google Drive' : ucfirst($diskName);
+            $diskLabel = match ($diskName) {
+                'google' => 'Google Drive',
+                'local' => 'Lokal',
+                default => ucfirst((string) $diskName),
+            };
             $statusIcon = $item['isSuccess'] ? '✅' : '❌';
 
             $content .= "\n{$diskIcon} <b>{$diskLabel}:</b> {$statusIcon}\n";
