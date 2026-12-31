@@ -88,9 +88,9 @@ Do **not** modify these without explicit instruction:
 - `composer.json` / `package.json` (dependency manifests)
 
 ### Pre-push checklist (only when explicitly asked to push)
-1. **Format Code**: Run `./vendor/bin/pint`
+1. **Format Code (Optional)**: Do NOT run `./vendor/bin/pint` before `push`/`deploy` unless explicitly requested by the user.
 2. **Compile CSS**: If CSS/Tailwind classes changed, run `npm run build` exactly once. (Do NOT run build repeatedly during the `npm run dev` coding phase). Skip this if no CSS changes.
-3. **Run Tests**: Run `composer test` (or `php -d memory_limit=512M vendor/bin/phpunit` if memory limit is exceeded) and ensure all tests pass.
+3. **Run Tests (Optional)**: Do NOT run `composer test` / `vendor/bin/phpunit` before `push`/`deploy` unless explicitly requested by the user.
 4. **Documentation**: Update `CHANGELOG.md` (Keep a Changelog format, in Indonesian), sync `'version'` in `config/app.php`, and update `README.md` (if config changed).
    - **Versioning Guidelines (SemVer `MAJOR.MINOR.PATCH`)**:
      - **PATCH (`+1`)**: Bug fix, perapian UI kecil, penyesuaian teks/label, optimasi minor.
