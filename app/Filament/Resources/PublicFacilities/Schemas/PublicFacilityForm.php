@@ -101,6 +101,8 @@ class PublicFacilityForm
                             ])
                             ->columnSpanFull(),
                         TextInput::make('address')->label('Alamat')
+                            ->placeholder('Jalan Merdeka No. 1, Dusun Tengah')
+                            ->helperText('Cukup jalan dan dusun. Jangan ulang nama desa, kecamatan, kabupaten, atau kode pos.')
                             ->columnSpanFull(),
                         Textarea::make('description')->label('Catatan Fasilitas')
                             ->rows(3)
