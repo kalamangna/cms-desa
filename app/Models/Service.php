@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\Auditable;
 use App\Traits\HasSlug;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Cache;
 
 class Service extends Model
 {
+    use Auditable;
     use HasSlug;
 
     public const CATEGORIES = [

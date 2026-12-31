@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use App\Helpers\ImageHelper;
+use App\Traits\Auditable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
 
 class Official extends Model
 {
+    use Auditable;
     use SoftDeletes;
 
     protected $fillable = [
