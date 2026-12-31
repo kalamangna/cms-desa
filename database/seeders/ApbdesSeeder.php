@@ -8,22 +8,30 @@ use Illuminate\Database\Seeder;
 
 class ApbdesSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $this->command->info('Membersihkan dan membuat data APBDes...');
+        if (app()->isProduction()) {
+            throw new \RuntimeException('ApbdesSeeder tidak boleh dijalankan di lingkungan production.');
+        }
 
-        // Membersihkan data lama APBDes
+        $this->command?->info('Membersihkan dan membuat data contoh APBDes...');
+
         BudgetRealization::withTrashed()->forceDelete();
-        BudgetCategory::withTrashed()->forceDelete();
 
-        // 1. APBDes (Kategori)
-        $catPendapatan = BudgetCategory::create(['name' => 'Pendapatan', 'slug' => 'pendapatan']);
-        $catBelanja = BudgetCategory::create(['name' => 'Belanja', 'slug' => 'belanja']);
+        // Pertahankan kategori dasar (Pendapatan, Belanja, Pembiayaan) dari MasterCategorySeeder
+        $catPendapatan = BudgetCategory::withTrashed()->firstOrCreate(
+            ['slug' => 'pendapatan'],
+            ['name' => 'Pendapatan']
+        );
+        $catBelanja = BudgetCategory::withTrashed()->firstOrCreate(
+            ['slug' => 'belanja'],
+            ['name' => 'Belanja']
+        );
+        BudgetCategory::withTrashed()->firstOrCreate(
+            ['slug' => 'pembiayaan'],
+            ['name' => 'Pembiayaan']
+        );
 
-        // 1a. APBDes (Realisasi Pendapatan)
         $pendapatanData = [
             ['title' => 'Pendapatan Asli Desa (PADes)', 'budget_amount' => 150000000, 'realization_amount' => 145000000],
             ['title' => 'Dana Desa (DD)', 'budget_amount' => 850000000, 'realization_amount' => 850000000],
@@ -32,7 +40,7 @@ class ApbdesSeeder extends Seeder
             ['title' => 'Bantuan Keuangan Provinsi', 'budget_amount' => 130000000, 'realization_amount' => 130000000],
         ];
 
-        $currentYear = date('Y');
+        $currentYear = now()->year;
 
         foreach ($pendapatanData as $p) {
             BudgetRealization::create([
@@ -44,7 +52,6 @@ class ApbdesSeeder extends Seeder
             ]);
         }
 
-        // 1b. APBDes (Realisasi Belanja)
         $belanjaData = [
             ['title' => 'Penyelenggaraan Pemerintahan Desa', 'budget_amount' => 480000000, 'realization_amount' => 450000000],
             ['title' => 'Pelaksanaan Pembangunan Desa', 'budget_amount' => 650000000, 'realization_amount' => 600000000],
@@ -63,8 +70,6 @@ class ApbdesSeeder extends Seeder
             ]);
         }
 
-        // Open Data (Dataset) sengaja tidak di-seed agar data terbuka tetap dikelola manual/ril desa.
-
-        $this->command->info('Berhasil menyuntikkan data APBDes.');
+        $this->command?->info('Berhasil menyuntikkan data contoh APBDes.');
     }
 }

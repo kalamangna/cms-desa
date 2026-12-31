@@ -10,18 +10,13 @@ class SettingSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->command->info('Menyiapkan pengaturan dasar netral untuk website desa baru...');
+        $this->command?->info('Menyiapkan pengaturan dasar netral untuk website desa baru...');
 
         $settings = [
-            // Wilayah administratif dasar
             ['key' => 'province_name', 'value' => 'Sulawesi Selatan'],
             ['key' => 'regency_name', 'value' => 'Kabupaten Sinjai'],
-            ['key' => 'village_area_unit', 'value' => 'Hektar'],
-
-            // Tampilan bawaan
+            ['key' => 'village_area_unit', 'value' => 'Ha'],
             ['key' => 'primary_color', 'value' => '#10b981'],
-
-            // Pengaturan awal surat dan TTE
             ['key' => 'tte_village_code', 'value' => 'DESA'],
             ['key' => 'tte_letter_number_format', 'value' => LetterNumberService::DEFAULT_FORMAT],
         ];
@@ -33,6 +28,6 @@ class SettingSeeder extends Seeder
             );
         }
 
-        $this->command->info('Berhasil menyiapkan '.count($settings).' pengaturan dasar website desa.');
+        $this->command?->info('Berhasil menyiapkan '.count($settings).' pengaturan dasar website desa.');
     }
 }

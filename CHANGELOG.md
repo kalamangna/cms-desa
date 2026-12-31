@@ -4,6 +4,19 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.9] - 2027-01-01
+
+### Ditambahkan
+- **Helper Media Sosial (`SocialLinkHelper`)**: Pusatkan daftar platform media sosial (`Facebook`, `Instagram`, `YouTube`, `TikTok`), validasi URL `http`/`https`, ikon, dan kelas warna brand untuk footer, halaman `/kontak`, serta JSON-LD `sameAs`.
+- **Checklist Instalasi Server Baru (`CHECKLIST_INSTALASI.md`)**: Dokumentasikan tahapan persiapan server, konfigurasi lengkap variabel `.env`, migrasi, seeder, izin akses, cron job, pengaturan admin, data spasial, dan verifikasi akhir.
+
+### Diubah
+- **Footer & Halaman Kontak (`layouts/app`, `kontak`)**: Sembunyikan ikon media sosial yang belum diatur pada footer, tampilkan kanal aktif lewat `@foreach` dengan `flex-wrap`, fokus keyboard `focus-visible:ring-2`, `aria-label` menyebut nama desa dan `(buka di tab baru)`, warna ikon `text-slate-200` dengan hover warna brand resmi, serta hapus `mb-6` pada `<address>` saat tidak ada kanal aktif.
+- **Validasi Tautan Media Sosial (`ManageSettings`)**: Tambah validasi `->url()->rule('url:http,https')->maxLength(255)` pada input Facebook, Instagram, YouTube, dan TikTok.
+
+### Diperbaiki
+- **Seeder Basis Data (`database/seeders/*`)**: Ubah `village_area_unit` bawaan pada `SettingSeeder` dari `Hektar` ke `Ha` agar cocok dengan opsi `ManageProfile`, hapus duplikasi `primary_color` pada `DefaultDataSeeder`, tambah guard `app()->isProduction()` pada `DemoDataSeeder` serta seluruh seeder demo, pertahankan kategori `Pembiayaan` pada `ApbdesSeeder`, bersihkan teks hardcoded `Desa Tompobulu`/`WIB`/`2024` pada `ArticleSeeder`, hapus penghapusan `PublicFacility` dan tautan video Rickroll pada `GalleryAndPotentialSeeder`, hapus penghapusan `Dusun` pada `VillageProfileSeeder`, dan perbaiki pesan galat `PopulationSeeder`.
+
 ## [1.47.8] - 2027-01-01
 
 ### Diubah

@@ -9,14 +9,14 @@ use Illuminate\Support\Str;
 
 class DocumentSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $this->command->info('Membersihkan dan membuat data Dokumen Publik...');
+        if (app()->isProduction()) {
+            throw new \RuntimeException('DocumentSeeder tidak boleh dijalankan di lingkungan production.');
+        }
 
-        // Membersihkan data lama dokumen
+        $this->command?->info('Membersihkan dan membuat data contoh Dokumen Publik...');
+
         Document::withTrashed()->forceDelete();
 
         // 1. Dokumen
@@ -59,8 +59,6 @@ class DocumentSeeder extends Seeder
             }
         }
 
-        // Publikasi Data sengaja tidak di-seed agar tetap dikelola manual/ril desa.
-
-        $this->command->info('Berhasil menyuntikkan 5 Dokumen Publik.');
+        $this->command?->info('Berhasil menyuntikkan 5 Dokumen Publik.');
     }
 }

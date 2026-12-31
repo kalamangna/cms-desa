@@ -13,24 +13,23 @@ class ArticleSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->command->info('Membersihkan dan membuat data Kategori, Artikel, dan Pengumuman...');
+        if (app()->isProduction()) {
+            throw new \RuntimeException('ArticleSeeder tidak boleh dijalankan di lingkungan production.');
+        }
+
+        $this->command?->info('Membersihkan dan membuat data contoh Artikel dan Pengumuman...');
 
         Post::withTrashed()->forceDelete();
         Announcement::withTrashed()->forceDelete();
-        Category::withTrashed()->forceDelete();
 
         $faker = Faker::create('id_ID');
 
-        // 1. Kategori
-        $newsCategories = [
-            'Berita Utama', 'Program Desa',
-        ];
-
-        foreach ($newsCategories as $name) {
-            Category::create(['name' => $name, 'slug' => Str::slug($name)]);
-        }
-
-        $newsCatModels = Category::all();
+        $newsCatModels = collect(['Berita Utama', 'Program Desa'])->map(
+            fn (string $name) => Category::withTrashed()->firstOrCreate(
+                ['slug' => Str::slug($name)],
+                ['name' => $name]
+            )
+        );
 
         // 2. Berita (Posts)
         $villageNews = [
@@ -75,22 +74,20 @@ class ArticleSeeder extends Seeder
             ]);
         }
 
-        // 3. Pengumuman
         $announcements = [
             [
-                'title' => 'Pendaftaran Lomba 17 Agustus 2024 Dibuka',
-                'slug' => 'pendaftaran-lomba-17-agustus-2024',
-                'content' => '<p>Diberitahukan kepada seluruh warga Desa Tompobulu, pendaftaran perlombaan memperingati HUT RI ke-79 telah dibuka. Perlombaan meliputi tarik tambang, balap karung, dan panjat pinang. Silakan mendaftar ke Ketua RT masing-masing paling lambat tanggal 10 Agustus.</p>',
+                'title' => 'Pendaftaran Lomba 17 Agustus '.now()->year.' Dibuka',
+                'content' => '<p>Diberitahukan kepada seluruh warga desa bahwa pendaftaran perlombaan memperingati HUT RI telah dibuka. Perlombaan meliputi tarik tambang, balap karung, dan panjat pinang. Silakan mendaftar ke Ketua RT masing-masing paling lambat tanggal 10 Agustus.</p>',
                 'published_at' => now()->subDays(2),
             ],
             [
                 'title' => 'Jadwal Pemadaman Listrik Sementara',
-                'content' => '<p>Berdasarkan informasi dari PLN UP3 setempat, akan dilakukan pemadaman listrik sementara pada hari <strong>Kamis, 15 September</strong> mulai pukul 09.00 s/d 14.00 WIB untuk keperluan pemeliharaan jaringan distribusi. Harap warga bersiap.</p>',
+                'content' => '<p>Berdasarkan informasi dari PLN UP3 setempat, akan dilakukan pemadaman listrik sementara pada hari <strong>Kamis, 15 September</strong> mulai pukul 09.00 s/d 14.00 WITA untuk keperluan pemeliharaan jaringan distribusi. Harap warga bersiap.</p>',
                 'published_at' => now()->subDays(5),
             ],
             [
                 'title' => 'Kerja Bakti Massal Sambut Musim Hujan',
-                'content' => '<p>Dihimbau kepada seluruh Kepala Keluarga untuk mengikuti kegiatan Kerja Bakti Massal membersihkan selokan dan drainase lingkungan pada hari <strong>Minggu, 20 Oktober</strong> mulai pukul 07.00 WIB. Titik kumpul di balai dusun masing-masing.</p>',
+                'content' => '<p>Dihimbau kepada seluruh Kepala Keluarga untuk mengikuti kegiatan Kerja Bakti Massal membersihkan selokan dan drainase lingkungan pada hari <strong>Minggu, 20 Oktober</strong> mulai pukul 07.00 WITA. Titik kumpul di balai dusun masing-masing.</p>',
                 'published_at' => now()->subDays(10),
             ],
         ];
@@ -100,6 +97,6 @@ class ArticleSeeder extends Seeder
             Announcement::create($announcement);
         }
 
-        $this->command->info('Berhasil membuat 2 kategori, 7 berita, dan 3 pengumuman.');
+        $this->command?->info('Berhasil membuat 2 kategori, 7 berita, dan 3 pengumuman.');
     }
 }

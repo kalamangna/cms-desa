@@ -10,23 +10,23 @@ use Illuminate\Database\Seeder;
 
 class PopulationSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $this->command->info('Membuat data Keluarga dan Penduduk...');
+        if (app()->isProduction()) {
+            throw new \RuntimeException('PopulationSeeder tidak boleh dijalankan di lingkungan production.');
+        }
+
+        $this->command?->info('Membuat data contoh Keluarga dan Penduduk...');
 
         Citizen::withTrashed()->forceDelete();
         Family::withTrashed()->forceDelete();
 
         $faker = Faker::create('id_ID');
 
-        // Ambil dusun yang sudah ada
         $dusuns = Dusun::all();
 
         if ($dusuns->isEmpty()) {
-            $this->command->error('Tidak ada data Dusun! Jalankan VillageProfileSeeder terlebih dahulu.');
+            $this->command?->error('Tidak ada data Dusun. Tambahkan minimal satu Dusun sebelum menjalankan PopulationSeeder.');
 
             return;
         }
@@ -153,6 +153,6 @@ class PopulationSeeder extends Seeder
             }
         }
 
-        $this->command->info('Berhasil menyuntikkan 20 Data Keluarga dan anggota keluarganya.');
+        $this->command?->info('Berhasil menyuntikkan 20 Data Keluarga dan anggota keluarganya.');
     }
 }

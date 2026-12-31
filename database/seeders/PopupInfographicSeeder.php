@@ -8,17 +8,15 @@ use Illuminate\Support\Facades\Storage;
 
 class PopupInfographicSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $this->command->info('Membersihkan dan membuat data Popup Infografis...');
+        if (app()->isProduction()) {
+            throw new \RuntimeException('PopupInfographicSeeder tidak boleh dijalankan di lingkungan production.');
+        }
 
-        // Membersihkan data lama popup
+        $this->command?->info('Membersihkan dan membuat data contoh Popup Infografis...');
+
         PopupInfographic::query()->delete();
-
-        // Kategori Statistik sengaja tidak di-seed agar tetap dikelola manual/ril desa.
 
         // Pastikan direktori popup-infographics ada
         if (! Storage::disk('public')->exists('popup-infographics')) {
@@ -43,6 +41,6 @@ class PopupInfographicSeeder extends Seeder
             PopupInfographic::create($popup);
         }
 
-        $this->command->info('Berhasil menyuntikkan 1 Popup Infografis.');
+        $this->command?->info('Berhasil menyuntikkan 1 Popup Infografis.');
     }
 }

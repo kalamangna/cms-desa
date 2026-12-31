@@ -11,7 +11,7 @@ class MasterCategorySeeder extends Seeder
 {
     public function run(): void
     {
-        $this->command->info('Menyiapkan kategori berita dan kategori APBDes dasar...');
+        $this->command?->info('Menyiapkan kategori berita dan kategori APBDes dasar...');
 
         $newsCategories = [
             'Berita Utama',
@@ -38,6 +38,6 @@ class MasterCategorySeeder extends Seeder
             );
         }
 
-        $this->command->info('Berhasil menyiapkan kategori berita dan APBDes dasar.');
+        $this->command?->info('Berhasil menyiapkan kategori berita dan APBDes dasar.');
     }
 }

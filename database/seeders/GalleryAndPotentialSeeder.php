@@ -3,38 +3,36 @@
 namespace Database\Seeders;
 
 use App\Models\Gallery;
-use App\Models\PublicFacility;
 use App\Models\VillagePotential;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 class GalleryAndPotentialSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $this->command->info('Membersihkan dan membuat data modul tambahan (Galeri, Potensi)...');
+        if (app()->isProduction()) {
+            throw new \RuntimeException('GalleryAndPotentialSeeder tidak boleh dijalankan di lingkungan production.');
+        }
 
-        // Membersihkan data lama
+        $this->command?->info('Membersihkan dan membuat data contoh Galeri dan Potensi...');
+
         Gallery::withTrashed()->forceDelete();
         VillagePotential::query()->delete();
-        PublicFacility::query()->delete();
 
         // 1. Galeri
         $galleries = [
             ['title' => 'Kegiatan Gotong Royong Warga', 'type' => 'foto', 'description' => 'Kegiatan rutin gotong royong membersihkan lingkungan desa setiap akhir pekan.'],
             ['title' => 'Peresmian Balai Desa Baru', 'type' => 'foto', 'description' => 'Acara peresmian balai desa yang dihadiri oleh Bupati dan aparatur desa.'],
             ['title' => 'Panen Raya Padi', 'type' => 'foto', 'description' => 'Masyarakat merayakan panen raya padi dengan hasil yang melimpah tahun ini.'],
-            ['title' => 'Profil Desa (Video)', 'type' => 'video', 'youtube_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'description' => 'Video dokumenter singkat mengenai profil dan potensi alam desa.'],
+            ['title' => 'Profil Desa (Video)', 'type' => 'video', 'youtube_url' => 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', 'description' => 'Video dokumenter singkat mengenai profil dan potensi alam desa.'],
             ['title' => 'Lomba 17 Agustus', 'type' => 'foto', 'description' => 'Kemeriahan peringatan hari kemerdekaan dengan berbagai lomba tradisional.'],
             ['title' => 'Penyaluran Bantuan Sosial', 'type' => 'foto', 'description' => 'Pembagian sembako kepada warga kurang mampu di balai desa.'],
             ['title' => 'Pelatihan UMKM Desa', 'type' => 'foto', 'description' => 'Workshop peningkatan kualitas produk lokal untuk ibu-ibu PKK.'],
             ['title' => 'Posyandu Balita & Lansia', 'type' => 'foto', 'description' => 'Kegiatan cek kesehatan gratis yang diadakan setiap bulan di setiap dusun.'],
             ['title' => 'Pembangunan Jalan Desa', 'type' => 'foto', 'description' => 'Proyek betonisasi jalan penghubung antardusun menggunakan dana desa.'],
             ['title' => 'Pesta Panen Mappadendang', 'type' => 'foto', 'description' => 'Upacara adat syukuran atas hasil bumi yang dirayakan setiap tahun setelah panen.'],
-            ['title' => 'Wisata Air Terjun Batu Barae (Video)', 'type' => 'video', 'youtube_url' => 'https://www.youtube.com/watch?v=jNQXAC9IVRw', 'description' => 'Jelajah pesona keindahan air terjun dan alam sekitar desa.'],
+            ['title' => 'Wisata Air Terjun Batu Barae (Video)', 'type' => 'video', 'youtube_url' => 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', 'description' => 'Jelajah pesona keindahan air terjun dan alam sekitar desa.'],
             ['title' => 'Pasar Tradisional Desa', 'type' => 'foto', 'description' => 'Aktivitas jual beli warga di pasar desa yang buka setiap hari Minggu.'],
         ];
 
@@ -70,8 +68,6 @@ class GalleryAndPotentialSeeder extends Seeder
             VillagePotential::create($p);
         }
 
-        // Fasilitas Umum sengaja tidak di-seed agar tetap dikelola manual/ril desa.
-
-        $this->command->info('Berhasil menyuntikkan data Galeri dan Potensi Desa.');
+        $this->command?->info('Berhasil menyuntikkan data contoh Galeri dan Potensi Desa.');
     }
 }

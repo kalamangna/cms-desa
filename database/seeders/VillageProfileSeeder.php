@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Dusun;
 use App\Models\Institution;
 use App\Models\Official;
 use Illuminate\Database\Seeder;
@@ -10,17 +9,14 @@ use Illuminate\Support\Str;
 
 class VillageProfileSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $this->command->info('Membersihkan dan membuat data Perangkat Desa dan Kelembagaan...');
+        if (app()->isProduction()) {
+            throw new \RuntimeException('VillageProfileSeeder tidak boleh dijalankan di lingkungan production.');
+        }
 
-        // 1. Data Dusun (Dikosongkan agar wilayah diisi manual/riil oleh desa)
-        Dusun::query()->delete();
+        $this->command?->info('Membersihkan dan membuat data contoh Perangkat Desa dan Kelembagaan...');
 
-        // 2. Data Perangkat Desa (Hanya Kepala Desa)
         Official::withTrashed()->forceDelete();
         Official::create([
             'name' => 'Andi Syamsuddin',
@@ -74,6 +70,6 @@ class VillageProfileSeeder extends Seeder
             Institution::updateOrCreate(['name' => $inst['name']], $inst);
         }
 
-        $this->command->info('Berhasil membuat data Profil Desa (Kepala Desa dan Lembaga).');
+        $this->command?->info('Berhasil membuat data contoh Profil Desa (Kepala Desa dan Lembaga).');
     }
 }

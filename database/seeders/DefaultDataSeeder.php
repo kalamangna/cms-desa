@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -13,9 +12,6 @@ use Spatie\Permission\PermissionRegistrar;
 
 class DefaultDataSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         // 1. Roles & Permissions Setup
@@ -66,11 +62,5 @@ class DefaultDataSeeder extends Seeder
         }
 
         $user->assignRole($superAdminRole);
-
-        // 2. Default Theme Color Setup
-        Setting::firstOrCreate(
-            ['key' => 'primary_color'],
-            ['value' => '#10b981']
-        );
     }
 }

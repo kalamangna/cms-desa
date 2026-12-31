@@ -11,6 +11,10 @@ class DemoDataSeeder extends Seeder
      */
     public function run(): void
     {
+        if (app()->isProduction()) {
+            throw new \RuntimeException('DemoDataSeeder tidak boleh dijalankan di lingkungan production.');
+        }
+
         config(['services.telegram-bot-api.chat_id' => null]);
 
         $this->call([
