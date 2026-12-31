@@ -24,6 +24,7 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
@@ -65,6 +66,7 @@ class AdminPanelProvider extends PanelProvider
                         color="gray"
                         size="sm"
                         outlined
+                        labeled-from="sm"
                         aria-label="Lihat Website (buka di tab baru)"
                         title="Lihat Website"
                     >
@@ -150,13 +152,17 @@ class AdminPanelProvider extends PanelProvider
 
             ->brandName(function () {
                 try {
-                    if (Schema::hasTable('settings')) {
-                        $name = Setting::where('key', 'village_name')->value('value');
-                        if (! empty($name)) {
-                            $cleanName = preg_replace('/^desa\s+/i', '', trim((string) $name));
+                    $cached = Cache::get('site_settings_all');
+                    $name = is_array($cached) ? ($cached['village_name'] ?? null) : null;
 
-                            return 'Desa '.Str::title($cleanName);
-                        }
+                    if (empty($name) && ! is_array($cached) && Schema::hasTable('settings')) {
+                        $name = Setting::where('key', 'village_name')->value('value');
+                    }
+
+                    if (! empty($name)) {
+                        $cleanName = preg_replace('/^desa\s+/i', '', trim((string) $name));
+
+                        return 'Desa '.Str::title($cleanName);
                     }
                 } catch (\Throwable $e) {
                 }

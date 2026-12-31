@@ -5,6 +5,7 @@ namespace App\Filament\Widgets;
 use App\Models\VisitorLog;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Illuminate\Support\Facades\Cache;
 
 class VisitorStatsOverviewWidget extends BaseWidget
 {
@@ -12,18 +13,29 @@ class VisitorStatsOverviewWidget extends BaseWidget
 
     protected function getStats(): array
     {
-        $todayStr = now()->toDateString();
-        $yesterdayStr = now()->subDay()->toDateString();
+        $metrics = Cache::remember('visitor_stats_overview', 300, function (): array {
+            $todayStr = now()->toDateString();
+            $yesterdayStr = now()->subDay()->toDateString();
+            $monthStart = now()->startOfMonth()->toDateString();
+            $monthEnd = now()->endOfMonth()->toDateString();
 
-        $today = VisitorLog::where('visit_date', $todayStr)->distinct('ip_hash')->count('ip_hash');
-        $yesterday = VisitorLog::where('visit_date', $yesterdayStr)->distinct('ip_hash')->count('ip_hash');
+            $today = VisitorLog::where('visit_date', $todayStr)->distinct('ip_hash')->count('ip_hash');
+            $yesterday = VisitorLog::where('visit_date', $yesterdayStr)->distinct('ip_hash')->count('ip_hash');
 
-        $thisMonth = VisitorLog::whereYear('visit_date', now()->year)
-            ->whereMonth('visit_date', now()->month)
-            ->distinct('ip_hash')
-            ->count('ip_hash');
+            // Range query agar index visit_date tetap terpakai (bukan whereYear/whereMonth)
+            $thisMonth = VisitorLog::whereBetween('visit_date', [$monthStart, $monthEnd])
+                ->distinct('ip_hash')
+                ->count('ip_hash');
 
-        $totalUnique = VisitorLog::distinct('ip_hash')->count('ip_hash');
+            $totalUnique = VisitorLog::distinct('ip_hash')->count('ip_hash');
+
+            return compact('today', 'yesterday', 'thisMonth', 'totalUnique');
+        });
+
+        $today = $metrics['today'];
+        $yesterday = $metrics['yesterday'];
+        $thisMonth = $metrics['thisMonth'];
+        $totalUnique = $metrics['totalUnique'];
 
         // Persentase pertumbuhan dibanding kemarin
         $diff = $today - $yesterday;

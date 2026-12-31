@@ -18,7 +18,8 @@ class BudgetRealizationsTable
             ->columns([
                 TextColumn::make('category.name')->label('Kategori')
                     ->sortable()
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('external_code')->label('Kode Rekening')
                     ->searchable()
                     ->placeholder('-')
@@ -41,7 +42,8 @@ class BudgetRealizationsTable
                     ->label('Terakhir Disinkronkan')
                     ->dateTime('d/m/Y H:i')
                     ->placeholder('-')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')->label('Dibuat')
                     ->dateTime('d/m/Y H:i')
                     ->sortable()

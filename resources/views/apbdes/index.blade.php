@@ -270,7 +270,7 @@
                             </h4>
                             @if($totalRealization > 0 || ($isBudgetOnlyPembiayaan && $totalBudget > 0))
                             <div class="h-56">
-                                <div id="chart-{{ $category->id }}"></div>
+                                <div id="chart-{{ $category->id }}" role="img" aria-label="Grafik distribusi dana {{ $category->name }}"></div>
                             </div>
                             @else
                             <div class="h-56 flex flex-col items-center justify-center text-center p-4">
@@ -380,96 +380,118 @@
 @endsection
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // Warna teks & tooltip grafik mengikuti mode gelap yang aktif saat halaman dimuat.
-        const isDark = document.documentElement.classList.contains('dark');
-        const chartValueColor = isDark ? '#f1f5f9' : '#0f172a';
-        const chartTheme = isDark ? 'dark' : 'light';
+        const formatRupiahShort = function(val) {
+            if (val >= 1000000000) {
+                return 'Rp ' + parseFloat((val / 1000000000).toFixed(1)) + ' M';
+            }
+            if (val >= 1000000) {
+                return 'Rp ' + parseFloat((val / 1000000).toFixed(1)) + ' Jt';
+            }
+            return 'Rp ' + Number(val).toLocaleString('id-ID');
+        };
 
-        @foreach($categories as $category)
-        @php
-            $chartMetric = $category->slug === 'pembiayaan' && $category->realizations->sum('realization_amount') <= 0
-                ? 'budget_amount'
-                : 'realization_amount';
-        @endphp
-        (function() {
-            const element = document.getElementById('chart-{{ $category->id }}');
-            if (!element) return;
-
-            const options = {
-                chart: {
-                    type: 'donut',
-                    height: '100%',
-                    fontFamily: 'Inter, sans-serif'
-                },
-                dataLabels: {
-                    enabled: false
-                },
+        const chartConfigs = [
+            @foreach($categories as $category)
+            @php
+                $chartMetric = $category->slug === 'pembiayaan' && $category->realizations->sum('realization_amount') <= 0
+                    ? 'budget_amount'
+                    : 'realization_amount';
+            @endphp
+            {
+                id: 'chart-{{ $category->id }}',
                 series: {!! json_encode($category->realizations->pluck($chartMetric)->map(fn($v) => (float)$v)) !!},
                 labels: {!! json_encode($category->realizations->pluck('title')) !!},
-                colors: [
-                    '#10b981', '#0ea5e9', '#f59e0b', '#6366f1', '#ec4899', '#8b5cf6',
-                    '#06b6d4', '#f97316', '#14b8a6', '#3b82f6'
-                ],
-                stroke: { show: false },
-                plotOptions: {
-                    pie: {
-                        donut: {
-                            size: '75%',
-                            labels: {
-                                show: true,
-                                name: { show: false },
-                                value: {
+            },
+            @endforeach
+        ];
+
+        let chartInstances = [];
+
+        function renderApbdesCharts() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const chartValueColor = isDark ? '#f1f5f9' : '#0f172a';
+            const chartLabelColor = isDark ? '#94a3b8' : '#64748b';
+            const chartTheme = isDark ? 'dark' : 'light';
+
+            chartInstances.forEach(instance => {
+                try { instance.destroy(); } catch (e) {}
+            });
+            chartInstances = [];
+
+            chartConfigs.forEach(cfg => {
+                const element = document.getElementById(cfg.id);
+                if (!element) return;
+
+                const options = {
+                    chart: {
+                        type: 'donut',
+                        height: '100%',
+                        fontFamily: 'Inter, sans-serif'
+                    },
+                    dataLabels: {
+                        enabled: false
+                    },
+                    series: cfg.series,
+                    labels: cfg.labels,
+                    colors: [
+                        '#10b981', '#0ea5e9', '#f59e0b', '#6366f1', '#ec4899', '#8b5cf6',
+                        '#06b6d4', '#f97316', '#14b8a6', '#3b82f6'
+                    ],
+                    stroke: { show: false },
+                    plotOptions: {
+                        pie: {
+                            donut: {
+                                size: '75%',
+                                labels: {
                                     show: true,
-                                    fontFamily: 'Inter, sans-serif',
-                                    fontWeight: 800,
-                                    fontSize: '15px',
-                                    color: chartValueColor,
-                                    offsetY: 5,
-                                    formatter: function(val) {
-                                        if (val >= 1000000000) {
-                                            return 'Rp ' + parseFloat((val / 1000000000).toFixed(1)) + ' M';
-                                        } else if (val >= 1000000) {
-                                            return 'Rp ' + parseFloat((val / 1000000).toFixed(1)) + ' Jt';
+                                    name: { show: false },
+                                    value: {
+                                        show: true,
+                                        fontFamily: 'Inter, sans-serif',
+                                        fontWeight: 800,
+                                        fontSize: '15px',
+                                        color: chartValueColor,
+                                        offsetY: 5,
+                                        formatter: formatRupiahShort
+                                    },
+                                    total: {
+                                        show: true,
+                                        showAlways: true,
+                                        label: 'Total',
+                                        color: chartLabelColor,
+                                        formatter: function (w) {
+                                            return formatRupiahShort(w.globals.seriesTotals.reduce((a, b) => a + b, 0));
                                         }
-                                        return 'Rp ' + parseInt(val).toLocaleString('id-ID');
-                                    }
-                                },
-                                total: {
-                                    show: true,
-                                    showAlways: true,
-                                    label: 'Total',
-                                    formatter: function (w) {
-                                        let val = w.globals.seriesTotals.reduce((a, b) => a + b, 0);
-                                        if (val >= 1000000000) {
-                                            return 'Rp ' + parseFloat((val / 1000000000).toFixed(1)) + ' M';
-                                        } else if (val >= 1000000) {
-                                            return 'Rp ' + parseFloat((val / 1000000).toFixed(1)) + ' Jt';
-                                        }
-                                        return 'Rp ' + parseInt(val).toLocaleString('id-ID');
                                     }
                                 }
                             }
                         }
-                    }
-                },
-                legend: { show: false },
-                tooltip: {
-                    theme: chartTheme,
-                    y: {
-                        formatter: function(val) {
-                            return 'Rp ' + val.toLocaleString('id-ID');
+                    },
+                    legend: { show: false },
+                    tooltip: {
+                        theme: chartTheme,
+                        y: {
+                            formatter: function(val) {
+                                return 'Rp ' + Number(val).toLocaleString('id-ID');
+                            }
                         }
                     }
-                }
-            };
+                };
 
-            const chart = new ApexCharts(element, options);
-            chart.render();
-        })();
-        @endforeach
+                const chart = new ApexCharts(element, options);
+                chart.render();
+                chartInstances.push(chart);
+            });
+        }
+
+        renderApbdesCharts();
+
+        new MutationObserver(function() {
+            renderApbdesCharts();
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     });
 </script>
 @endpush

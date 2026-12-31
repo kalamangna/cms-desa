@@ -35,15 +35,18 @@ class VillageIndicesTable
                 TextColumn::make('idm_iks')
                     ->label('IKS')
                     ->tooltip('Indeks Ketahanan Sosial')
-                    ->formatStateUsing(fn ($state): string => filled($state) ? number_format((float) $state, 4, ',', '.') : '-'),
+                    ->formatStateUsing(fn ($state): string => filled($state) ? number_format((float) $state, 4, ',', '.') : '-')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('idm_ike')
                     ->label('IKE')
                     ->tooltip('Indeks Ketahanan Ekonomi')
-                    ->formatStateUsing(fn ($state): string => filled($state) ? number_format((float) $state, 4, ',', '.') : '-'),
+                    ->formatStateUsing(fn ($state): string => filled($state) ? number_format((float) $state, 4, ',', '.') : '-')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('idm_ikl')
                     ->label('IKL')
                     ->tooltip('Indeks Ketahanan Lingkungan')
-                    ->formatStateUsing(fn ($state): string => filled($state) ? number_format((float) $state, 4, ',', '.') : '-'),
+                    ->formatStateUsing(fn ($state): string => filled($state) ? number_format((float) $state, 4, ',', '.') : '-')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('sdgs_score')
                     ->label('Skor SDGs')
                     ->formatStateUsing(fn ($state): string => filled($state) ? number_format((float) $state, 2, ',', '.') : '-')
