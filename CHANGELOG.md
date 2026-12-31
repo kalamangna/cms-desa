@@ -4,6 +4,13 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.7] - 2027-01-01
+
+### Diperbaiki
+- **Koordinat Peta Kontak (`AppServiceProvider`)**: Kirim `$office_facility` ke `pages.kontak` (sebelumnya hanya ke `layouts.app`) agar peta interaktif tampil meski `village_latitude`/`village_longitude` kosong.
+- **Prioritas Kantor Desa (`AppServiceProvider`)**: Prioritaskan fasilitas bernama `kantor desa` pada cache `office_facility_coords` agar pin tidak mengarah ke kantor instansi lain.
+- **URL `hasMap` JSON-LD (`layouts/app`)**: Render URL Google Maps memakai `json_encode` agar query string tidak berubah menjadi `&amp;`.
+
 ## [1.47.6] - 2027-01-01
 
 ### Ditambahkan

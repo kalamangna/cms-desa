@@ -509,7 +509,7 @@ class AppServiceProvider extends ServiceProvider
 
             // Muat statistik pengunjung dan koordinat kantor desa hanya saat layout publik dirender
             // agar request /admin, /livewire, /api, dan artisan CLI tidak terbebani query tambahan.
-            View::composer('layouts.app', function ($view): void {
+            View::composer(['layouts.app', 'pages.kontak'], function ($view): void {
                 $visitorStats = Cache::remember('visitor_stats_summary', 300, function () {
                     try {
                         $todayStr = now()->toDateString();
@@ -545,6 +545,8 @@ class AppServiceProvider extends ServiceProvider
                             })
                             ->whereNotNull('latitude')
                             ->whereNotNull('longitude')
+                            ->orderByRaw("CASE WHEN LOWER(name) LIKE '%kantor desa%' THEN 0 WHEN LOWER(name) LIKE '%kantor%' THEN 1 ELSE 2 END")
+                            ->orderBy('id')
                             ->first();
                     } catch (\Throwable $e) {
                         return null;
