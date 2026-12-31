@@ -161,6 +161,7 @@ class ManageSettings extends Page implements HasForms
                                         TextInput::make('village_address')
                                             ->label('Alamat Kantor')
                                             ->placeholder('Jalan Pendidikan No. 6, Dusun Data')
+                                            ->helperText('Cukup jalan dan dusun. Nama desa, kecamatan, dan kabupaten sudah diatur di tab Identitas Desa.')
                                             ->columnSpan(['default' => 1, 'md' => 2]),
                                         TextInput::make('village_postal_code')
                                             ->label('Kode Pos')

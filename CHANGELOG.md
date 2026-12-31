@@ -4,6 +4,11 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.3] - 2027-01-01
+
+### Diubah
+- **Petunjuk Alamat Kantor (`ManageSettings`)**: Tambah teks bantu pada kolom `Alamat Kantor`: cukup isi jalan dan dusun, karena nama desa, kecamatan, dan kabupaten sudah diatur di tab `Identitas Desa`.
+
 ## [1.47.2] - 2027-01-01
 
 ### Ditambahkan
