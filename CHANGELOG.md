@@ -4,6 +4,11 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.46.2] - 2026-12-31
+
+### Diubah
+- **Nama Berkas PDF Rekap & Surat (`ServiceRecapPdfService`, `ServiceRecapPdfController`, `LetterDocumentService`)**: Mengganti slug modul Inggris pada nama unduhan rekap menjadi bahasa Indonesia beserta rentang tanggal dan akhiran `-tte` sebelum `.pdf` (mis. `rekap-permohonan-layanan-20261201-20261231-tte.pdf`), serta memangkas tanda hubung berlebih hasil `Str::limit()` pada nama surat layanan.
+
 ## [1.46.1] - 2026-12-31
 
 ### Diubah
