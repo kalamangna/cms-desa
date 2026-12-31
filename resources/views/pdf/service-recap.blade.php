@@ -5,7 +5,7 @@
     <title>{{ $title }}</title>
     <style>
         @page {
-            margin: 1.4cm 1.6cm 1.8cm 1.6cm;
+            margin: 1.4cm 1.6cm 2.2cm 1.6cm;
         }
         body {
             font-family: "Times New Roman", Times, serif;
@@ -61,7 +61,7 @@
         }
         .title-block {
             text-align: center;
-            margin: 8px 0 14px 0;
+            margin: 10px 0 14px 0;
             page-break-after: avoid;
         }
         .title-block h1 {
@@ -83,17 +83,25 @@
         .summary-table {
             width: 100%;
             table-layout: fixed;
-            border-collapse: separate;
-            border-spacing: 6px 0;
+            border-collapse: collapse;
             margin: 0 0 12px 0;
             font-family: Arial, Helvetica, sans-serif;
+        }
+        .summary-card-cell {
+            padding: 0 3px;
+            vertical-align: top;
+        }
+        .summary-card-cell:first-child {
+            padding-left: 0;
+        }
+        .summary-card-cell:last-child {
+            padding-right: 0;
         }
         .summary-card {
             border: 1px solid #94a3b8;
             background-color: #f8fafc;
             padding: 6px 8px;
             text-align: center;
-            vertical-align: middle;
         }
         .summary-label {
             font-size: 7pt;
@@ -180,8 +188,8 @@
         .signature-date {
             margin-bottom: 4px;
         }
-        .signature-space {
-            height: 54px;
+        .draft-signature-space {
+            height: 58px;
         }
         .signature-name {
             font-weight: bold;
@@ -197,45 +205,56 @@
             background-color: #f8fafc;
             page-break-inside: avoid;
         }
+        .specimen-card.is-mock {
+            border-color: #b45309;
+            background-color: #fffbeb;
+        }
         .specimen-qr-cell {
-            width: 72px;
-            padding: 7px;
+            width: 80px;
+            padding: 8px;
             vertical-align: middle;
             text-align: center;
             border-right: 1px solid #cbd5e1;
         }
+        .specimen-card.is-mock .specimen-qr-cell {
+            border-right-color: #fcd34d;
+        }
         .specimen-qr-cell img {
-            width: 64px;
-            height: 64px;
+            width: 72px;
+            height: 72px;
             display: block;
             margin: 0 auto;
         }
         .specimen-info-cell {
-            padding: 7px 10px;
+            padding: 8px 10px;
             vertical-align: middle;
             font-family: Arial, Helvetica, sans-serif;
             line-height: 1.35;
         }
         .specimen-label {
-            font-size: 7.5pt;
+            font-size: 8pt;
             color: #475569;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
+        }
+        .specimen-card.is-mock .specimen-label {
+            color: #92400e;
+            font-weight: bold;
         }
         .specimen-position {
-            font-size: 8.5pt;
+            font-size: 9pt;
             font-weight: bold;
             color: #0f172a;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .specimen-name {
-            font-size: 9pt;
+            font-size: 9.5pt;
             font-weight: bold;
             color: #0f172a;
             text-decoration: underline;
         }
         .footer-note {
             position: fixed;
-            bottom: -1.05cm;
+            bottom: -1.2cm;
             left: 0;
             right: 0;
             border-top: 0.75px solid #cbd5e1;
@@ -245,19 +264,16 @@
             color: #475569;
             line-height: 1.35;
         }
+        .footer-note-mock {
+            color: #92400e;
+            font-weight: bold;
+        }
         .footer-note-table {
             width: 100%;
             border-collapse: collapse;
         }
         .footer-note-table td:first-child {
-            padding-right: 12px;
-        }
-        .page-number {
-            text-align: right;
-            white-space: nowrap;
-        }
-        .page-number::after {
-            content: "Halaman " counter(page) " dari " counter(pages);
+            padding-right: 96px;
         }
     </style>
 </head>
@@ -302,9 +318,11 @@
         <table class="summary-table">
             <tr>
                 @foreach($summary as $item)
-                    <td class="summary-card">
-                        <p class="summary-label">{{ $item['label'] }}</p>
-                        <p class="summary-value">{{ $item['value'] }}</p>
+                    <td class="summary-card-cell">
+                        <div class="summary-card">
+                            <p class="summary-label">{{ $item['label'] }}</p>
+                            <p class="summary-value">{{ $item['value'] }}</p>
+                        </div>
                     </td>
                 @endforeach
             </tr>
@@ -350,21 +368,21 @@
                 <td class="signature-box">
                     <div class="signature-date">{{ $villageName ?: 'Desa' }}, {{ $signDate }}</div>
                     @if($showTteVisual ?? false)
-                        <table class="specimen-card">
+                        <table class="specimen-card{{ ($isMockTte ?? false) ? ' is-mock' : '' }}">
                             <tr>
                                 @if(! empty($qrCodeDataUri))
                                     <td class="specimen-qr-cell">
                                         @if(! empty($verificationUrl))
                                             <a href="{{ $verificationUrl }}" style="display: inline-block; text-decoration: none;">
-                                                <img src="{{ $qrCodeDataUri }}" alt="QR verifikasi dokumen">
+                                                <img src="{{ $qrCodeDataUri }}" alt="QR Verifikasi TTE">
                                             </a>
                                         @else
-                                            <img src="{{ $qrCodeDataUri }}" alt="QR verifikasi dokumen">
+                                            <img src="{{ $qrCodeDataUri }}" alt="QR Verifikasi TTE">
                                         @endif
                                     </td>
                                 @endif
                                 <td class="specimen-info-cell">
-                                    <div class="specimen-label">Ditandatangani secara elektronik oleh:</div>
+                                    <div class="specimen-label">{{ ($isMockTte ?? false) ? 'Simulasi TTE (uji coba):' : 'Ditandatangani secara elektronik oleh:' }}</div>
                                     <div class="specimen-position">{{ $signerPosition }}</div>
                                     <div class="specimen-name">{{ $signerName }}</div>
                                 </td>
@@ -372,7 +390,7 @@
                         </table>
                     @else
                         <div><strong>{{ $signerPosition }}</strong></div>
-                        <div class="signature-space"></div>
+                        <div class="draft-signature-space"></div>
                         <p class="signature-name">{{ $signerName }}</p>
                     @endif
                 </td>
@@ -385,12 +403,12 @@
             <tr>
                 <td>
                     @if(($showTteVisual ?? false) && ! empty($footerText))
-                        {{ $footerText }}
+                        {{ $title }} &bull; {{ $periodLabel }}<br>
+                        <span class="{{ ($isMockTte ?? false) ? 'footer-note-mock' : '' }}">{{ $footerText }}</span>
                     @else
                         {{ $title }} &bull; {{ $periodLabel }}
                     @endif
                 </td>
-                <td class="page-number"></td>
             </tr>
         </table>
     </div>

@@ -214,9 +214,10 @@ class ServiceRecapPdfService
             'user_agent' => request()?->userAgent(),
         ]);
 
-        $binary = Pdf::loadView('pdf.service-recap', $viewData)
-            ->setPaper('a4', 'landscape')
-            ->output();
+        $pdf = Pdf::loadView('pdf.service-recap', $viewData)
+            ->setPaper('a4', 'landscape');
+        LetterDocumentService::stampPageNumbers($pdf, 1.6, 1.0);
+        $binary = $pdf->output();
 
         return [
             'binary' => $binary,
@@ -243,14 +244,18 @@ class ServiceRecapPdfService
         $token = Str::random(40);
         $verificationUrl = route('letters.verify', $token);
 
+        $isMockTte = (bool) config('bsre.mock');
+
         $viewData['showTteVisual'] = true;
+        $viewData['isMockTte'] = $isMockTte;
         $viewData['verificationUrl'] = $verificationUrl;
         $viewData['qrCodeDataUri'] = $this->letterDocumentService->generateQrCodeDataUri($verificationUrl);
-        $viewData['footerText'] = LetterDocumentService::FOOTER_TEXT;
+        $viewData['footerText'] = $isMockTte ? LetterDocumentService::MOCK_FOOTER_TEXT : LetterDocumentService::FOOTER_TEXT;
 
-        $toSignPdfBinary = Pdf::loadView('pdf.service-recap', $viewData)
-            ->setPaper('a4', 'landscape')
-            ->output();
+        $toSignPdf = Pdf::loadView('pdf.service-recap', $viewData)
+            ->setPaper('a4', 'landscape');
+        LetterDocumentService::stampPageNumbers($toSignPdf, 1.6, 1.0);
+        $toSignPdfBinary = $toSignPdf->output();
 
         $tmpRelativePath = self::SIGNED_DIRECTORY."/tmp-{$token}.pdf";
         Storage::disk(self::DISK)->put($tmpRelativePath, $toSignPdfBinary);
