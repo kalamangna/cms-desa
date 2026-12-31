@@ -4,6 +4,15 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.10] - 2027-01-01
+
+### Ditambahkan
+- **Konfigurasi Kode Desa Siskeudes (`config/services`, `.env.example`, `SiskeudesService`)**: Tambah variabel `SISKEUDES_KD_DESA` beserta helper `resolveKdDesa()` yang memprioritaskan `.env` dengan fallback ke `settings.siskeudes_kd_desa`.
+
+### Diubah
+- **Pengaturan Admin (`ManageSettings`, `ListBudgetRealizations`, `SyncSiskeudesCommand`)**: Hapus tab `Integrasi Siskeudes` dan input portal PPID induk, kunci seluruh field pada tab `Identitas Desa` khusus `super_admin` (`disabled` dan `dehydrated(false)`), serta tambah validasi tahun integer (`1945` hingga `2100`, akhir tidak boleh kurang dari mulai) pada `village_period_start` dan `village_period_end`.
+- **Halaman PPID & Checklist (`pages/ppid`, `CHECKLIST_INSTALASI.md`)**: Samakan fallback tombol portal PPID induk ke `https://ppidkab.sinjaikab.go.id/` (`PPID Sinjai`) dan perbarui panduan `SISKEUDES_KD_DESA`, akses `Identitas Desa`, serta PPID.
+
 ## [1.47.9] - 2027-01-01
 
 ### Ditambahkan

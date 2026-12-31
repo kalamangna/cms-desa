@@ -47,6 +47,7 @@ return [
     'siskeudes' => [
         'base_url' => env('SISKEUDES_API_URL', 'https://aplikasi.sinjaikab.go.id/siskeudes-api'),
         'api_key' => env('SISKEUDES_API_KEY'),
+        'kd_desa' => env('SISKEUDES_KD_DESA'),
         'timeout' => (int) env('SISKEUDES_TIMEOUT', 60),
         'verify_ssl' => filter_var(env('SISKEUDES_VERIFY_SSL', true), FILTER_VALIDATE_BOOLEAN),
     ],

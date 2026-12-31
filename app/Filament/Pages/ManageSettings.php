@@ -3,12 +3,10 @@
 namespace App\Filament\Pages;
 
 use App\Exceptions\BsreException;
-use App\Exceptions\SiskeudesException;
 use App\Models\Official;
 use App\Models\Setting;
 use App\Services\BsreService;
 use App\Services\LetterNumberService;
-use App\Services\SiskeudesService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
@@ -75,7 +73,9 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_name')
                                     ->label('Nama Desa')
-                                    ->helperText('Nama resmi desa, tanpa kata "Desa".')
+                                    ->helperText('Nama resmi desa, tanpa kata "Desa". Hanya dapat diubah oleh Super Admin.')
+                                    ->disabled(fn (): bool => ! auth()->user()?->hasRole('super_admin'))
+                                    ->dehydrated(fn (): bool => (bool) auth()->user()?->hasRole('super_admin'))
                                     ->columnSpanFull(),
                                 Grid::make(['default' => 1, 'md' => 3])
                                     ->schema([
@@ -90,6 +90,8 @@ class ManageSettings extends Page implements HasForms
 
                                                 return $opts;
                                             })
+                                            ->disabled(fn (): bool => ! auth()->user()?->hasRole('super_admin'))
+                                            ->dehydrated(fn (): bool => (bool) auth()->user()?->hasRole('super_admin'))
                                             ->searchable()
                                             ->preload()
                                             ->live()
@@ -108,7 +110,8 @@ class ManageSettings extends Page implements HasForms
 
                                                 return $opts;
                                             })
-                                            ->disabled(fn (Get $get) => ! $get('province_name'))
+                                            ->disabled(fn (Get $get): bool => ! auth()->user()?->hasRole('super_admin') || ! $get('province_name'))
+                                            ->dehydrated(fn (): bool => (bool) auth()->user()?->hasRole('super_admin'))
                                             ->searchable()
                                             ->preload()
                                             ->live()
@@ -124,7 +127,8 @@ class ManageSettings extends Page implements HasForms
 
                                                 return $opts;
                                             })
-                                            ->disabled(fn (Get $get) => ! $get('regency_name'))
+                                            ->disabled(fn (Get $get): bool => ! auth()->user()?->hasRole('super_admin') || ! $get('regency_name'))
+                                            ->dehydrated(fn (): bool => (bool) auth()->user()?->hasRole('super_admin'))
                                             ->searchable()
                                             ->preload(),
                                     ])
@@ -136,10 +140,24 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_period_start')
                                     ->label('Tahun Mulai Jabatan')
-                                    ->numeric(),
+                                    ->numeric()
+                                    ->integer()
+                                    ->minValue(1945)
+                                    ->maxValue(2100)
+                                    ->extraInputAttributes(['inputmode' => 'numeric']),
                                 TextInput::make('village_period_end')
                                     ->label('Tahun Akhir Jabatan')
-                                    ->numeric(),
+                                    ->numeric()
+                                    ->integer()
+                                    ->minValue(1945)
+                                    ->maxValue(2100)
+                                    ->rule(fn (Get $get): \Closure => function (string $attribute, mixed $value, \Closure $fail) use ($get): void {
+                                        $start = $get('village_period_start');
+                                        if ($value !== null && $value !== '' && $start !== null && $start !== '' && (int) $value < (int) $start) {
+                                            $fail('Tahun akhir jabatan tidak boleh lebih kecil dari tahun mulai jabatan.');
+                                        }
+                                    })
+                                    ->extraInputAttributes(['inputmode' => 'numeric']),
                                 RichEditor::make('village_head_greeting')->label('Sambutan Kepala Desa')
                                     ->helperText('Pesan Kepala Desa kepada warga yang tampil di beranda.')
                                     ->columnSpanFull(),
@@ -298,49 +316,6 @@ class ManageSettings extends Page implements HasForms
                                             })
                                     ),
                             ]),
-                        Tabs\Tab::make('Integrasi Siskeudes')
-                            ->icon('heroicon-o-banknotes')
-                            ->columns(['default' => 1, 'md' => 2])
-                            ->components([
-                                TextInput::make('siskeudes_kd_desa')
-                                    ->label('Kode Desa Siskeudes')
-                                    ->placeholder('01.2003.')
-                                    ->helperText('Kode desa sesuai format Siskeudes Kabupaten Sinjai.')
-                                    ->maxLength(30)
-                                    ->suffixAction(
-                                        Action::make('checkSiskeudesConnection')
-                                            ->label('Cek Koneksi Siskeudes')
-                                            ->icon('heroicon-o-signal')
-                                            ->color('info')
-                                            ->action(function (?string $state, SiskeudesService $siskeudesService): void {
-                                                $kdDesa = trim((string) $state);
-                                                if ($kdDesa === '') {
-                                                    Notification::make()
-                                                        ->danger()
-                                                        ->title('Kode desa Siskeudes masih kosong')
-                                                        ->body('Isi kode desa sebelum cek koneksi Siskeudes.')
-                                                        ->send();
-
-                                                    return;
-                                                }
-
-                                                try {
-                                                    $village = $siskeudesService->checkVillage($kdDesa);
-                                                    Notification::make()
-                                                        ->success()
-                                                        ->title('Koneksi Siskeudes berhasil')
-                                                        ->body('Terhubung ke '.$village['nama_desa'].' pada '.$village['nama_kecamatan'].'.')
-                                                        ->send();
-                                                } catch (SiskeudesException $e) {
-                                                    Notification::make()
-                                                        ->danger()
-                                                        ->title('Koneksi Siskeudes gagal')
-                                                        ->body($e->getMessage())
-                                                        ->send();
-                                                }
-                                            })
-                                    ),
-                            ]),
                         Tabs\Tab::make('PPID')
                             ->icon('heroicon-o-document-magnifying-glass')
                             ->columns(['default' => 1, 'md' => 2])
@@ -358,14 +333,6 @@ class ManageSettings extends Page implements HasForms
                                     ->downloadable()
                                     ->openable()
                                     ->helperText('Format PDF maksimal 5 MB.'),
-                                TextInput::make('ppid_parent_portal_label')
-                                    ->label('Label Portal PPID Induk')
-                                    ->maxLength(100),
-                                TextInput::make('ppid_parent_portal_url')
-                                    ->label('URL Portal PPID Induk')
-                                    ->placeholder('https://ppid.contohkab.go.id')
-                                    ->url()
-                                    ->maxLength(255),
                                 RichEditor::make('ppid_structure')
                                     ->label('Profil, Tugas, dan Struktur PPID Pelaksana')
                                     ->columnSpanFull(),

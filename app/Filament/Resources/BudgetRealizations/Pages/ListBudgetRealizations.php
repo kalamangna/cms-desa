@@ -4,7 +4,6 @@ namespace App\Filament\Resources\BudgetRealizations\Pages;
 
 use App\Exceptions\SiskeudesException;
 use App\Filament\Resources\BudgetRealizations\BudgetRealizationResource;
-use App\Models\Setting;
 use App\Services\SiskeudesService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
@@ -40,13 +39,13 @@ class ListBudgetRealizations extends ListRecords
                         ->required(),
                 ])
                 ->action(function (array $data, SiskeudesService $siskeudesService): void {
-                    $kdDesa = trim((string) Setting::where('key', 'siskeudes_kd_desa')->value('value'));
+                    $kdDesa = $siskeudesService->resolveKdDesa();
 
                     if ($kdDesa === '') {
                         Notification::make()
                             ->danger()
                             ->title('Kode desa Siskeudes belum diatur')
-                            ->body('Isi kode desa Siskeudes di Pengaturan (tab Integrasi Siskeudes).')
+                            ->body('Isi SISKEUDES_KD_DESA di berkas .env server.')
                             ->send();
 
                         return;

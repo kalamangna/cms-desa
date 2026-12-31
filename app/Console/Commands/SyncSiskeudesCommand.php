@@ -3,7 +3,6 @@
 namespace App\Console\Commands;
 
 use App\Exceptions\SiskeudesException;
-use App\Models\Setting;
 use App\Services\SiskeudesService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
@@ -27,7 +26,7 @@ class SyncSiskeudesCommand extends Command
         $kdDesaOption = $this->option('kd-desa');
         $kdDesa = is_string($kdDesaOption) && trim($kdDesaOption) !== ''
             ? trim($kdDesaOption)
-            : trim((string) Setting::where('key', 'siskeudes_kd_desa')->value('value'));
+            : $siskeudesService->resolveKdDesa();
 
         if ($kdDesa === '') {
             $this->warn('Kode desa Siskeudes belum diatur pada pengaturan aplikasi.');

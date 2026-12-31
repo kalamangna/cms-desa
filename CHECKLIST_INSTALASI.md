@@ -15,7 +15,7 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
   - File GeoJSON batas wilayah desa beserta kode wilayah (`KDEPUM`) dan sumber datanya.
   - Daftar dusun (beserta GeoJSON batas dusun jika tersedia).
   - Email resmi desa, nomor telepon/WhatsApp, dan tautan media sosial yang masih aktif.
-  - Kode desa Siskeudes (`siskeudes_kd_desa`).
+  - Kode desa Siskeudes (`SISKEUDES_KD_DESA`, format `XX.YYYY.` dari kode Kemendagri `73.07.XX.YYYY`, contoh `73.07.04.2006` menjadi `04.2006.`).
   - Data Kepala Desa, masa jabatan, dan NIK Kepala Desa yang terdaftar di BSrE (jika fitur TTE diaktifkan).
   - Nomor dan berkas PDF SK Tim PPID Desa (maksimal 5 MB).
 
@@ -107,6 +107,7 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
   **Integrasi Siskeudes**
   - [ ] `SISKEUDES_API_URL=https://aplikasi.sinjaikab.go.id/siskeudes-api`
   - [ ] `SISKEUDES_API_KEY=`
+  - [ ] `SISKEUDES_KD_DESA=` *(format `XX.YYYY.`, mis. `04.2006.` dari kode Kemendagri `73.07.04.2006`)*
   - [ ] `SISKEUDES_TIMEOUT=60`
   - [ ] `SISKEUDES_VERIFY_SSL=true`
 
@@ -156,7 +157,7 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 
 ## 5. Pengaturan Panel Admin (`/admin`)
 
-### Pengaturan → Identitas Desa
+### Pengaturan → Identitas Desa *(khusus `super_admin`)*
 - [ ] Isi `village_name` tanpa awalan kata `Desa` (contoh: `Saotengnga`, bukan `Desa Saotengnga`).
 - [ ] Pilih `province_name`, `regency_name`, dan `district_name`.
 
@@ -178,16 +179,15 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 - [ ] Isi `tte_village_code` dan sesuaikan `tte_letter_number_format` bila perlu.
 - [ ] Isi `tte_default_signer_nik` (16 digit) lalu klik **Cek Sertifikat BSrE** untuk memastikan status sertifikat valid.
 
-### Pengaturan → Integrasi Siskeudes
-- [ ] Isi `siskeudes_kd_desa`, lalu klik **Cek Koneksi Siskeudes** untuk memverifikasi kecocokan nama desa dan kecamatan.
-- [ ] Jalankan sinkronisasi perdana APBDes:
+### Integrasi Siskeudes (CLI)
+- [ ] Pastikan `SISKEUDES_KD_DESA` sudah terisi di `.env`, lalu jalankan sinkronisasi perdana APBDes:
   ```bash
   /opt/alt/php83/usr/bin/php artisan siskeudes:sync
   ```
 
 ### Pengaturan → PPID
 - [ ] Isi `ppid_sk_number` dan unggah `ppid_sk_file` (PDF maksimal 5 MB).
-- [ ] Isi `ppid_parent_portal_label`, `ppid_parent_portal_url`, `ppid_structure`, `ppid_maklumat`, `ppid_sop`, dan `ppid_exempt_info`.
+- [ ] Isi `ppid_structure`, `ppid_maklumat`, `ppid_sop`, dan `ppid_exempt_info` (tautan portal PPID induk otomatis memakai bawaan `https://ppidkab.sinjaikab.go.id/`).
 
 ### Profil Desa
 - [ ] Isi sejarah (`village_history`), visi (`village_vision`), dan misi (`village_mission`).
