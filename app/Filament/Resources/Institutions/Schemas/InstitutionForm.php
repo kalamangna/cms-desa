@@ -22,7 +22,6 @@ class InstitutionForm
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Nama Lembaga')
-                                    ->placeholder('Badan Permusyawaratan Desa')
                                     ->required(),
                                 FileUpload::make('logo')
                                     ->label('Logo Lembaga')
@@ -47,11 +46,9 @@ class InstitutionForm
                                     ->schema([
                                         TextInput::make('position')
                                             ->label('Jabatan')
-                                            ->placeholder('Ketua')
                                             ->required(),
                                         TextInput::make('name')
                                             ->label('Nama Lengkap')
-                                            ->placeholder('Nama pengurus')
                                             ->required(),
                                     ]),
                             ])

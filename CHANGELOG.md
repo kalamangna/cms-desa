@@ -4,6 +4,12 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.46.1] - 2026-12-31
+
+### Diubah
+- **Placeholder Form Publik & Pencarian (12 halaman)**: Menghapus contoh teks umum pada form buku tamu, pengaduan, PPID, survei IKM, dan pengajuan layanan; menyeragamkan format NIK (`16 digit angka`) dan email (`nama@email.com`); menyeragamkan pencarian menjadi `Cari <objek>`; serta menaikkan kontras ke `placeholder-slate-500 dark:placeholder-slate-400`.
+- **Placeholder Form Panel Admin (31 berkas Filament)**: Menghapus contoh umum, angka, rupiah, dan kata sandi pada form kependudukan, pengaturan, profil, login, layanan, dan konten; mempertahankan format khusus (telepon, NIK, RT/RW, ID PLN, email, URL, kode, nomor surat, GeoJSON, koordinat, dan `published_at`) serta label `Pilih ...` pada `Select`.
+
 ## [1.46.0] - 2026-12-31
 
 ### Ditambahkan

@@ -27,7 +27,6 @@ class VillageIndexForm
                             ->minValue(2015)
                             ->maxValue(2100)
                             ->unique(ignoreRecord: true)
-                            ->placeholder('2026')
                             ->required(),
                         Select::make('idm_status')
                             ->label('Status IDM')

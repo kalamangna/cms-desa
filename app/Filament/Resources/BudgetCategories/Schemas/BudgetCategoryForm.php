@@ -15,7 +15,6 @@ class BudgetCategoryForm
                 Section::make('Informasi Kategori Anggaran')
                     ->schema([
                         TextInput::make('name')->label('Nama Kategori')
-                            ->placeholder('Pendapatan, Belanja, atau Pembiayaan')
                             ->required()
                             ->maxLength(255)
                             ->unique(ignoreRecord: true)

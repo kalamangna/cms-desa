@@ -20,10 +20,8 @@ class OfficialForm
                         Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('name')->label('Nama Lengkap')
-                                    ->placeholder('Andi Muhammad S.Pd')
                                     ->required(),
                                 TextInput::make('position')->label('Jabatan')
-                                    ->placeholder('Kepala Desa')
                                     ->required(),
                             ])
                             ->columnSpanFull(),
@@ -51,7 +49,6 @@ class OfficialForm
                                     ->required(),
                                 TextInput::make('order')
                                     ->label('Urutan Tampilan')
-                                    ->placeholder('1')
                                     ->numeric()
                                     ->default(0)
                                     ->required(),

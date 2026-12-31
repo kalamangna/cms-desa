@@ -22,7 +22,6 @@ class VillagePotentialForm
                         Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('title')->label('Judul Potensi')
-                                    ->placeholder('Wisata Alam Air Terjun')
                                     ->required()
                                     ->maxLength(255),
                                 Select::make('category')->label('Kategori')
@@ -32,7 +31,6 @@ class VillagePotentialForm
                             ])
                             ->columnSpanFull(),
                         RichEditor::make('description')->label('Deskripsi')
-                            ->placeholder('Uraikan keunggulan dan daya tarik potensi desa ini...')
                             ->required()
                             ->columnSpanFull(),
                         FileUpload::make('image')->label('Foto Pendukung')

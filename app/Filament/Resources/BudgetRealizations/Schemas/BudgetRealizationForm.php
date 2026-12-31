@@ -18,7 +18,6 @@ class BudgetRealizationForm
                 Section::make('Informasi Realisasi Anggaran')
                     ->schema([
                         TextInput::make('title')->label('Judul Uraian')
-                            ->placeholder('Dana Desa atau Pembangunan Jalan Tani')
                             ->required()
                             ->maxLength(255)
                             ->columnSpanFull(),
@@ -31,7 +30,6 @@ class BudgetRealizationForm
                                     ->searchable()
                                     ->preload(),
                                 TextInput::make('year')->label('Tahun')
-                                    ->placeholder('2026')
                                     ->numeric()
                                     ->integer()
                                     ->minValue(2000)
@@ -43,7 +41,6 @@ class BudgetRealizationForm
                         Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('budget_amount')->label('Anggaran')
-                                    ->placeholder('150000000')
                                     ->numeric()
                                     ->minValue(0)
                                     ->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))
@@ -51,7 +48,6 @@ class BudgetRealizationForm
                                     ->prefix('Rp')
                                     ->required(),
                                 TextInput::make('realization_amount')->label('Realisasi')
-                                    ->placeholder('120000000')
                                     ->numeric()
                                     ->minValue(0)
                                     ->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))

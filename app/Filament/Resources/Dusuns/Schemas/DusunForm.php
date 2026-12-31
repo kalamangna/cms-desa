@@ -19,13 +19,11 @@ class DusunForm
                     ->schema([
                         TextInput::make('name')
                             ->label('Nama Dusun')
-                            ->placeholder('Dusun Selatan')
                             ->helperText('Tulis nama tanpa kata "Dusun".')
                             ->required()
                             ->unique(ignoreRecord: true),
                         TextInput::make('head_name')
                             ->label('Nama Kepala Dusun')
-                            ->placeholder('Andi Amran')
                             ->helperText('Tampil otomatis di daftar dan bagan Aparatur Desa.'),
                         TextInput::make('head_phone')
                             ->label('Kontak Dinas Kepala Dusun')
@@ -38,13 +36,11 @@ class DusunForm
                             ->default(true),
                         TextInput::make('total_rt')
                             ->label('Jumlah RT')
-                            ->placeholder('4')
                             ->numeric()
                             ->default(0)
                             ->required(),
                         TextInput::make('total_rw')
                             ->label('Jumlah RW')
-                            ->placeholder('2')
                             ->numeric()
                             ->default(0)
                             ->required(),
@@ -60,12 +56,10 @@ class DusunForm
                             ->schema([
                                 TextInput::make('role')
                                     ->label('Jabatan Wilayah')
-                                    ->placeholder('Ketua RW 01 atau Ketua RT 001 RW 01')
                                     ->required()
                                     ->maxLength(100),
                                 TextInput::make('name')
                                     ->label('Nama Pengurus')
-                                    ->placeholder('Muh. Yusuf')
                                     ->required()
                                     ->maxLength(120),
                                 TextInput::make('phone')

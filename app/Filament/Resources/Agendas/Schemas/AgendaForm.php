@@ -21,7 +21,6 @@ class AgendaForm
                     ->schema([
                         TextInput::make('title')
                             ->label('Judul')
-                            ->placeholder('Musyawarah Desa Penyusunan RKPDes')
                             ->required()
                             ->maxLength(255)
                             ->columnSpanFull(),
@@ -40,16 +39,13 @@ class AgendaForm
                             ->seconds(false),
                         TextInput::make('location')
                             ->label('Lokasi')
-                            ->placeholder('Aula Kantor Desa / Dusun I')
                             ->maxLength(255),
                         TextInput::make('organizer')
                             ->label('Penyelenggara')
-                            ->placeholder('Pemerintah Desa / BPD / PKK')
                             ->maxLength(255),
                         Textarea::make('description')
                             ->label('Keterangan')
                             ->rows(4)
-                            ->placeholder('Ringkasan agenda, peserta yang diundang, atau catatan penting lainnya.')
                             ->columnSpanFull(),
                         Toggle::make('is_annual')
                             ->label('Agenda Tahunan')

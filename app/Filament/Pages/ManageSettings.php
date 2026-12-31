@@ -75,7 +75,6 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_name')
                                     ->label('Nama Desa')
-                                    ->placeholder('Sukamaju')
                                     ->helperText('Nama resmi desa, tanpa kata "Desa".')
                                     ->columnSpanFull(),
                                 Grid::make(['default' => 1, 'md' => 3])
@@ -137,14 +136,11 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_period_start')
                                     ->label('Tahun Mulai Jabatan')
-                                    ->placeholder('2022')
                                     ->numeric(),
                                 TextInput::make('village_period_end')
                                     ->label('Tahun Akhir Jabatan')
-                                    ->placeholder('2028')
                                     ->numeric(),
                                 RichEditor::make('village_head_greeting')->label('Sambutan Kepala Desa')
-                                    ->placeholder('Selamat datang di portal resmi Desa.')
                                     ->helperText('Pesan Kepala Desa kepada warga yang tampil di beranda.')
                                     ->columnSpanFull(),
                             ]),
@@ -162,7 +158,6 @@ class ManageSettings extends Page implements HasForms
                                     ->tel(),
                                 TextInput::make('village_address')
                                     ->label('Alamat Kantor')
-                                    ->placeholder('Jl. Poros Desa No. 1')
                                     ->columnSpanFull(),
                             ]),
                         Tabs\Tab::make('Media Sosial')
@@ -240,7 +235,7 @@ class ManageSettings extends Page implements HasForms
                                     }),
                                 TextInput::make('tte_default_signer_nik')
                                     ->label('NIK Kepala Desa Penanda Tangan')
-                                    ->placeholder('16 digit NIK')
+                                    ->placeholder('16 digit angka')
                                     ->helperText('NIK pejabat yang terdaftar pada layanan BSrE BSSN.')
                                     ->maxLength(16)
                                     ->rule('digits:16')
@@ -341,7 +336,6 @@ class ManageSettings extends Page implements HasForms
                                     ->helperText('Format PDF maksimal 5 MB.'),
                                 TextInput::make('ppid_parent_portal_label')
                                     ->label('Label Portal PPID Induk')
-                                    ->placeholder('Portal PPID Daerah')
                                     ->maxLength(100),
                                 TextInput::make('ppid_parent_portal_url')
                                     ->label('URL Portal PPID Induk')
