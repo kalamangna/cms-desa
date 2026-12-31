@@ -4,6 +4,23 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.43.6] - 2026-12-31
+
+### Diubah
+- **Penyesuaian Tampilan & Kejelasan Halaman Publik (`resources/views/`)**: Menyeragamkan target sentuh minimal `44px` (`min-h-11`), kontras WCAG AA `4.5:1`, angka `tabular-nums`, viewport `dvh`, escaping deskripsi kartu, serta teks tombol, tab, empty state, dan breadcrumb di seluruh halaman publik.
+- **Standarisasi Meta Description**: Menyesuaikan panjang deskripsi SEO seluruh halaman publik ke rentang 120 sampai 155 karakter.
+- **Panel Admin Filament (`app/Filament/`, `AdminPanelProvider`, `resources/views/filament/`)**: Membuat seluruh grid, tab, dan `CheckboxList` responsif di layar ponsel, menambahkan `tel()` dan `inputmode` yang sesuai, menghapus 184 `helperText` dan 29 deskripsi section redundan, menerjemahkan status `AuditLogResource` ke bahasa Indonesia, serta menyeragamkan label `Draf`, `Username`, `Alamat IP`, `RT/RW`, dan badge ketersediaan berkas `Dataset`.
+- **Komponen Reusable**: Memperbarui `page-header`, `empty-state`, `success-modal`, `public-info-widget`, `agendas/partials/card`, `attachments-list`, dan `tte-status` agar memiliki semantik heading berurutan, fokus keyboard, pengumuman `aria-live`, dan teks yang lebih ringkas.
+- **Dokumentasi & Penyederhanaan Prosa**: Merapikan prosa `CRON.md`, `DESIGN.md`, `GEMINI.md`, serta menghapus filler, kalimat pasif, dan em-dash pada teks antarmuka publik dan admin.
+
+### Diperbaiki
+- **Bug Scroll-Lock Modal Potensi & Lembaga Desa (`potensi.blade.php`, `institutions/index.blade.php`)**: Mengikat `x-effect` pengunci scroll pada `modalOpen` agar halaman kembali bisa digulir setelah modal ditutup, menambahkan pemulihan fokus keyboard, serta memakai `aspect-video` murni di modal potensi desa.
+- **Rasio & Fokus Modal Lainnya (`officials/index`, `galleries/index`, `home`, `pages/layanan`)**: Menambahkan pengembalian fokus pada seluruh dialog dan lightbox, memakai `object-contain` di lightbox aparatur, melonggarkan tinggi video pada layar ponsel landscape, dan membenahi penutupan blok JS modal pengajuan layanan.
+- **Ikon & Tautan Rusak di Admin (`FamilyForm`, `ServiceRequestForm`, `ComplaintForm`, `InformationRequestForm`)**: Mengganti tag Blade `<x-filament::icon>` mentah di `HtmlString` dan ikon Font Awesome yang tidak dimuat di Filament dengan helper `renderPhotoLink()` serta gaya warna `color-mix` / `light-dark` ramah mode gelap dengan `rel="noopener noreferrer"`.
+- **Default Tingkat Jabatan Aparatur (`OfficialForm`)**: Menghapus `default(4)` pada `Tingkat Jabatan` agar admin memilih tingkat secara eksplisit karena Kepala Dusun disinkronkan dari menu Dusun.
+- **Keamanan Login & Sesi Idle (`Login`, `AdminPanelProvider`)**: Menghapus `tabindex="1"` positif, mengganti placeholder `admin`, menambahkan `autocomplete="username"`, menambahkan peringatan `?timeout=1` saat logout idle di sisi klien, dan mencegah duplikasi awalan `Desa ` pada judul panel.
+- **Aset Tidak Terpakai & Skrip Aksesibilitas**: Menghapus `public/img/bupati_wakil_sinjai.png` dan `public/img/meta.png`, menghapus gerakan hover yang mengganggu pada tombol dan tautan, serta mengunci SHA commit skrip `a11y-sinjaikab`.
+
 ## [1.43.5] - 2026-12-30
 
 ### Ditambahkan

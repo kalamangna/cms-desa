@@ -26,11 +26,11 @@ class DusunForm
                         TextInput::make('head_name')
                             ->label('Nama Kepala Dusun')
                             ->placeholder('Andi Amran')
-                            ->helperText('Nama pejabat Kepala Dusun. Otomatis tampil pada daftar dan bagan Aparatur Desa.'),
+                            ->helperText('Tampil otomatis di daftar dan bagan Aparatur Desa.'),
                         TextInput::make('head_phone')
                             ->label('Kontak Dinas Kepala Dusun')
                             ->placeholder('081234567890')
-                            ->helperText('Nomor telepon atau WhatsApp dinas Kepala Dusun.')
+                            ->tel()
                             ->maxLength(30),
                         Toggle::make('show_public_contacts')
                             ->label('Tampilkan Kontak di Halaman Publik')
@@ -39,23 +39,21 @@ class DusunForm
                         TextInput::make('total_rt')
                             ->label('Jumlah RT')
                             ->placeholder('4')
-                            ->helperText('Jumlah RT di dusun ini.')
                             ->numeric()
                             ->default(0)
                             ->required(),
                         TextInput::make('total_rw')
                             ->label('Jumlah RW')
                             ->placeholder('2')
-                            ->helperText('Jumlah RW di dusun ini.')
                             ->numeric()
                             ->default(0)
                             ->required(),
                     ])
-                    ->columns(2)
+                    ->columns(['default' => 1, 'md' => 2])
                     ->columnSpanFull(),
 
                 Section::make('Pengurus RW dan RT')
-                    ->description('Daftar ketua RW dan RT di dusun ini untuk direktori pelayanan warga.')
+                    ->description('Daftar ketua RW dan RT untuk direktori warga.')
                     ->schema([
                         Repeater::make('rt_rw_directory')
                             ->label('Daftar Pengurus RW dan RT')
@@ -73,9 +71,10 @@ class DusunForm
                                 TextInput::make('phone')
                                     ->label('Kontak Dinas')
                                     ->placeholder('081234567890')
+                                    ->tel()
                                     ->maxLength(30),
                             ])
-                            ->columns(3)
+                            ->columns(['default' => 1, 'md' => 3])
                             ->addActionLabel('Tambah Pengurus')
                             ->defaultItems(0)
                             ->collapsible(),
@@ -84,12 +83,11 @@ class DusunForm
                     ->columnSpanFull(),
 
                 Section::make('Peta Spasial Batas Wilayah')
-                    ->description('Masukkan koordinat GeoJSON; warna area akan diacak otomatis.')
+                    ->description('Tempel batas wilayah dusun dalam format GeoJSON.')
                     ->schema([
                         Textarea::make('geojson')
                             ->label('Data GeoJSON Poligon')
                             ->placeholder('{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [...]}}')
-                            ->helperText('Tempel data GeoJSON polygon batas dusun.')
                             ->rows(6)
                             ->nullable(),
                     ])

@@ -47,31 +47,28 @@ class ManageProfile extends Page implements HasForms
                     ->tabs([
                         Tabs\Tab::make('Sejarah & Visi Misi')
                             ->icon('heroicon-o-book-open')
-                            ->columns(2)
+                            ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 RichEditor::make('village_history')->label('Sejarah Desa')
-                                    ->helperText('Uraian riwayat terbentuknya desa.')
                                     ->columnSpanFull(),
                                 TextInput::make('village_vision')->label('Visi Desa')
                                     ->placeholder('Terwujudnya desa yang mandiri, sejahtera, dan berbudaya')
-                                    ->helperText('Rumusan cita-cita utama pembangunan desa.')
                                     ->columnSpanFull(),
                                 RichEditor::make('village_mission')->label('Misi Desa')
-                                    ->helperText('Langkah-langkah strategis pencapaian visi.')
                                     ->columnSpanFull(),
                             ]),
                         Tabs\Tab::make('Karakteristik & Wilayah')
                             ->icon('heroicon-o-globe-asia-australia')
-                            ->columns(2)
+                            ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 TextInput::make('village_area')
                                     ->label('Luas Wilayah')
                                     ->placeholder('12,5')
-                                    ->helperText('Luas total wilayah desa.'),
+                                    ->helperText('Gunakan angka, contoh: 12,5.')
+                                    ->extraInputAttributes(['inputmode' => 'decimal']),
                                 Select::make('village_area_unit')
                                     ->label('Satuan Luas')
                                     ->placeholder('Pilih Satuan')
-                                    ->helperText('Satuan pengukuran luas wilayah.')
                                     ->options([
                                         'km²' => 'km² - Kilometer Persegi',
                                         'Ha' => 'Ha - Hektar',
@@ -81,7 +78,6 @@ class ManageProfile extends Page implements HasForms
                                 Select::make('village_topography')
                                     ->label('Topografi Wilayah')
                                     ->placeholder('Pilih Topografi')
-                                    ->helperText('Bentuk bentang alam wilayah desa.')
                                     ->options([
                                         'Dataran Rendah' => 'Dataran Rendah',
                                         'Dataran Tinggi' => 'Dataran Tinggi',
@@ -135,8 +131,8 @@ class ManageProfile extends Page implements HasForms
 
         Notification::make()
             ->success()
-            ->title('Berhasil')
-            ->body('Profil, sejarah, dan karakteristik wilayah desa berhasil disimpan.')
+            ->title('Profil desa tersimpan')
+            ->body('Profil, sejarah, dan wilayah desa diperbarui.')
             ->send();
     }
 }

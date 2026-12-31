@@ -17,7 +17,7 @@ class VillageIndexForm
         return $schema
             ->components([
                 Section::make('Capaian Indeks Desa')
-                    ->columns(2)
+                    ->columns(['default' => 1, 'md' => 2])
                     ->columnSpanFull()
                     ->schema([
                         TextInput::make('year')
@@ -36,7 +36,7 @@ class VillageIndexForm
                             ->native(false),
                         self::decimalScoreInput('idm_score', 'Skor IDM', '0,7854', 0, 1, 4, 'Skala 0 sampai 1.'),
                         self::decimalScoreInput('sdgs_score', 'Skor SDGs Desa', '72,45', 0, 100, 2, 'Skala 0 sampai 100.'),
-                        Grid::make(3)
+                        Grid::make(['default' => 1, 'md' => 3])
                             ->columnSpanFull()
                             ->schema([
                                 self::decimalScoreInput('idm_iks', 'Indeks Ketahanan Sosial', '0,8120', 0, 1, 4, 'Skala 0 sampai 1.'),

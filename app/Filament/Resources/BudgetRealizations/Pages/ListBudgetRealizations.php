@@ -46,7 +46,7 @@ class ListBudgetRealizations extends ListRecords
                         Notification::make()
                             ->danger()
                             ->title('Kode desa Siskeudes belum diatur')
-                            ->body('Atur kode desa Siskeudes pada menu Pengaturan tab Integrasi Siskeudes terlebih dahulu.')
+                            ->body('Isi kode desa Siskeudes di Pengaturan (tab Integrasi Siskeudes).')
                             ->send();
 
                         return;
@@ -58,7 +58,7 @@ class ListBudgetRealizations extends ListRecords
                         Notification::make()
                             ->success()
                             ->title('Sinkronisasi APBDes Siskeudes berhasil')
-                            ->body("Data APBDes tahun {$result['year']} berhasil disinkronkan. {$result['synced_count']} pos anggaran diperbarui.")
+                            ->body("APBDes {$result['year']} disinkronkan ({$result['synced_count']} pos diperbarui).")
                             ->send();
                     } catch (SiskeudesException $e) {
                         Notification::make()

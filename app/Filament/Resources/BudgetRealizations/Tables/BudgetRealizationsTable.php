@@ -34,9 +34,9 @@ class BudgetRealizationsTable
                     ->money('IDR')
                     ->sortable(),
                 TextColumn::make('percentage')
-                    ->label('%')
+                    ->label('Serapan')
                     ->suffix('%')
-                    ->getStateUsing(fn ($record) => number_format($record->percentage, 2)),
+                    ->getStateUsing(fn ($record) => number_format($record->percentage, 2, ',', '.')),
                 TextColumn::make('synced_at')
                     ->label('Terakhir Disinkronkan')
                     ->dateTime('d/m/Y H:i')

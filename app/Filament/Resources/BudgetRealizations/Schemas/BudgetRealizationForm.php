@@ -19,22 +19,19 @@ class BudgetRealizationForm
                     ->schema([
                         TextInput::make('title')->label('Judul Uraian')
                             ->placeholder('Dana Desa atau Pembangunan Jalan Tani')
-                            ->helperText('Pos penerimaan atau pengeluaran APBDes.')
                             ->required()
                             ->maxLength(255)
                             ->columnSpanFull(),
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 Select::make('budget_category_id')->label('Kategori Anggaran')
                                     ->placeholder('Pilih Kategori')
-                                    ->helperText('Kategori APBDes untuk pos anggaran ini.')
                                     ->relationship('category', 'name')
                                     ->required()
                                     ->searchable()
                                     ->preload(),
                                 TextInput::make('year')->label('Tahun')
                                     ->placeholder('2026')
-                                    ->helperText('Tahun anggaran penetapan APBDes.')
                                     ->numeric()
                                     ->integer()
                                     ->minValue(2000)
@@ -43,11 +40,10 @@ class BudgetRealizationForm
                                     ->required(),
                             ])
                             ->columnSpanFull(),
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('budget_amount')->label('Anggaran')
                                     ->placeholder('150000000')
-                                    ->helperText('Jumlah alokasi anggaran yang ditetapkan dalam Rupiah.')
                                     ->numeric()
                                     ->minValue(0)
                                     ->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))
@@ -56,7 +52,6 @@ class BudgetRealizationForm
                                     ->required(),
                                 TextInput::make('realization_amount')->label('Realisasi')
                                     ->placeholder('120000000')
-                                    ->helperText('Total realisasi serapan anggaran dalam Rupiah.')
                                     ->numeric()
                                     ->minValue(0)
                                     ->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))

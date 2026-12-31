@@ -17,34 +17,30 @@ class OfficialForm
             ->components([
                 Section::make('Informasi Aparatur Desa')
                     ->schema([
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('name')->label('Nama Lengkap')
                                     ->placeholder('Andi Muhammad S.Pd')
-                                    ->helperText('Nama lengkap aparatur beserta gelar resmi.')
                                     ->required(),
                                 TextInput::make('position')->label('Jabatan')
                                     ->placeholder('Kepala Desa')
-                                    ->helperText('Nama jabatan resmi dalam struktur desa.')
                                     ->required(),
                             ])
                             ->columnSpanFull(),
                         Select::make('parent_id')
                             ->label('Atasan Langsung')
                             ->placeholder('Pilih Atasan Langsung')
-                            ->helperText('Atasan langsung dalam bagan struktur organisasi.')
                             ->relationship('parent', 'name')
                             ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->name} ({$record->position})")
                             ->searchable()
                             ->preload()
                             ->nullable()
                             ->columnSpanFull(),
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 Select::make('level')
                                     ->label('Tingkat Jabatan')
                                     ->placeholder('Pilih Tingkat Jabatan')
-                                    ->helperText('Tingkat hierarki jabatan dalam struktur organisasi.')
                                     ->options([
                                         1 => 'Tingkat 1 - Kepala Desa',
                                         2 => 'Tingkat 2 - Sekretaris Desa',
@@ -52,19 +48,17 @@ class OfficialForm
                                         4 => 'Tingkat 4 - Kepala Dusun',
                                         5 => 'Tingkat 5 - Staf Seksi, Staf Urusan, atau Pendukung',
                                     ])
-                                    ->default(4)
                                     ->required(),
                                 TextInput::make('order')
                                     ->label('Urutan Tampilan')
                                     ->placeholder('1')
-                                    ->helperText('Nomor urut pada bagan struktur.')
                                     ->numeric()
                                     ->default(0)
                                     ->required(),
                             ])
                             ->columnSpanFull(),
                         FileUpload::make('photo')->label('Foto')
-                            ->helperText('Unggah pasfoto resmi aparatur. Maksimal 2 MB.')
+                            ->helperText('Unggah pasfoto resmi format JPG, PNG, atau WebP. Maksimal 2 MB.')
                             ->disk('public')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

@@ -33,7 +33,7 @@ class SEOTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('<title>Pemerintah Desa</title>', false);
-        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Pemerintah Desa.">', false);
+        $response->assertSee('<meta name="description" content="Portal resmi Pemerintah Desa. Akses layanan surat, APBDes, statistik warga, berita, dan dokumen publik.">', false);
         $response->assertSee('<meta property="og:title" content="Pemerintah Desa">', false);
         $response->assertDontSee('&amp;amp;', false);
         $response->assertDontSee('Desa  |', false);
@@ -50,7 +50,7 @@ class SEOTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('<title>Desa Alenangka | Kabupaten Sinjai</title>', false);
-        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Desa Alenangka, Kecamatan Sinjai Selatan, Kabupaten Sinjai.">', false);
+        $response->assertSee('<meta name="description" content="Portal resmi Desa Alenangka, Kecamatan Sinjai Selatan, Kabupaten Sinjai. Akses layanan surat, APBDes, statistik warga, berita, dan dokumen publik.">', false);
         $response->assertDontSee('Kabupaten Kabupaten', false);
     }
 
@@ -69,7 +69,7 @@ class SEOTest extends TestCase
         $filledResponse = $this->get('/profil');
         $filledResponse->assertStatus(200);
         $filledResponse->assertSee('<title>Profil Desa | Desa Alenangka</title>', false);
-        $filledResponse->assertSee('<meta name="description" content="Visi, misi, sejarah, dan gambaran umum wilayah Desa Alenangka.">', false);
+        $filledResponse->assertSee('<meta name="description" content="Visi, misi, sejarah, luas wilayah, serta gambaran umum pemerintahan dan kondisi geografis Desa Alenangka bagi seluruh publik.">', false);
         $filledResponse->assertSee('<meta property="og:title" content="Profil Desa | Desa Alenangka">', false);
     }
 }

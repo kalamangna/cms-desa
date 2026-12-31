@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'APBDes ' . $selectedYear . ' | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Transparansi anggaran dan realisasi APBDes Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Transparansi perencanaan, pendapatan, belanja, dan realisasi APBDes tahunan Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . ' bagi seluruh warga.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -39,7 +39,7 @@
         <div class="flex flex-col items-start md:items-end gap-2.5">
             <div class="flex flex-wrap items-center gap-3">
                 <div class="inline-flex items-center gap-2.5 min-h-11 bg-white/5 backdrop-blur border border-white/10 rounded-2xl px-4 py-2.5 w-fit">
-                    <i class="fa-solid fa-shield-halved text-emerald-400 text-xs"></i>
+                    <i class="fa-solid fa-shield-halved text-emerald-400 text-xs" aria-hidden="true"></i>
                     <span class="text-white text-xs font-black uppercase tracking-widest">Integrasi Siskeudes</span>
                 </div>
                 @if($availableYears->count() > 1)
@@ -52,7 +52,7 @@
                                 @endforeach
                             </select>
                             <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-300">
-                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                                <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
                             </div>
                         </div>
                     </form>
@@ -76,7 +76,7 @@
             <x-empty-state
                 icon="fa-solid fa-scale-balanced"
                 title="Data APBDes Belum Tersedia"
-                description="Belum ada data APBDes untuk tahun ini. Periksa kembali secara berkala."
+                description="Belum ada data APBDes untuk tahun ini. Cek kembali nanti."
             />
         </div>
     @else
@@ -134,7 +134,7 @@
                 {{-- Icon + category title --}}
                 <div class="flex items-center gap-3.5 mb-5 sm:mb-6">
                     <div class="w-11 h-11 rounded-xl {{ $theme['icon-bg'] }} flex items-center justify-center text-lg flex-shrink-0">
-                        <i class="{{ $theme['icon'] }}"></i>
+                        <i class="{{ $theme['icon'] }}" aria-hidden="true"></i>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ $category->name }}</h3>
                 </div>
@@ -158,7 +158,7 @@
                     <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
                         <div class="flex justify-between items-center mb-3">
                             <span class="text-sm font-bold text-slate-700 dark:text-slate-200">Persentase Capaian</span>
-                            <span class="text-lg font-black {{ $theme['text'] }}">{{ number_format($percentage, 1, ',', '.') }}%</span>
+                            <span class="text-lg font-black tabular-nums {{ $theme['text'] }}">{{ number_format($percentage, 1, ',', '.') }}%</span>
                         </div>
                         {{-- Segmented progress bar --}}
                         <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
@@ -174,7 +174,7 @@
                     @else
                     <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
                         <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                            Pagu pembiayaan dan penyeimbang SILPA desa
+                            Pagu pembiayaan dan sisa lebih anggaran (SILPA) desa
                         </p>
                         <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-2">
                             {{ $category->realizations->count() }} pos anggaran
@@ -241,7 +241,7 @@
                 <div class="flex flex-col lg:flex-row gap-8 lg:gap-10 xl:gap-16 items-start">
 
                     {{-- LEFT: sticky sidebar --}}
-                    <div class="lg:w-72 xl:w-80 w-full lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto flex-shrink-0">
+                    <div class="lg:w-72 xl:w-80 w-full lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto flex-shrink-0">
                         <h3 class="text-2xl md:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100 mb-5 leading-tight">
                             {{ $category->name }}
                         </h3>

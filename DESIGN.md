@@ -110,9 +110,9 @@ components:
 
 ## Overview
 **Creative North Star: "Layanan Desa Terbuka"**
-Portal desa membantu warga membaca berita, memeriksa anggaran, mengunduh arsip dokumen, dan mengajukan surat tanpa hambatan. Desain memprioritaskan keterbacaan, kontras terang dan gelap yang jelas, serta sasaran sentuh nyaman di ponsel.
+Warga menggunakan portal desa untuk membaca berita, memeriksa anggaran, mengunduh arsip dokumen, dan mengajukan surat. Tata letak mengutamakan keterbacaan, kontras terang dan gelap, serta sasaran sentuh nyaman di ponsel.
 
-Seluruh token tema hidup di blok `@theme` pada `resources/css/app.css` (Tailwind v4, tanpa `tailwind.config.js`). Setiap desa dapat mengganti warna aksen utama lewat pengaturan `primary_color` di panel admin; skrip tata letak menghitung skala turunan dengan `color-mix()` sehingga komponen tetap seragam di setiap desa.
+Token tema berada di blok `@theme` pada `resources/css/app.css` (Tailwind v4, tanpa `tailwind.config.js`). Admin desa mengganti warna aksen utama lewat pengaturan `primary_color`; skrip tata letak menghitung skala turunan dengan `color-mix()` agar komponen konsisten antar desa.
 
 **Key Characteristics:**
 - Mobile-first dengan breakpoint Tailwind bawaan (`sm`, `md`, `lg`, `xl`)
@@ -156,7 +156,7 @@ Palet menggabungkan aksen hijau zamrud sebagai warna default layanan publik deng
 **Display / Heading Font:** Poppins (`600`, `700`, `800`) dengan fallback `ui-sans-serif, system-ui, sans-serif`.
 **Body / Label Font:** Inter (`400`, `500`, `600`, `700`) dengan fallback `ui-sans-serif, system-ui, sans-serif`.
 
-Kombinasi Poppins pada judul dan Inter pada isi memberi pemisahan visual yang tegas antara kepala halaman, data tabel, dan teks bacaan panjang.
+Poppins dipakai untuk judul, sedangkan Inter dipakai untuk isi agar kepala halaman, data tabel, dan teks bacaan panjang mudah dibedakan.
 
 ### Hierarchy
 - **Display** (`800`, `3rem` / `48px`, line-height `1.15`, tracking `-0.025em`): judul hero utama di beranda dan kepala halaman besar.
@@ -182,7 +182,7 @@ Antarmuka memadukan garis batas tipis (`1px solid`) dan bayangan bertingkat lemb
   - `shadow-2xl`: overlay lightbox galeri dan tombol CTA hero utama.
 
 ## Shapes
-Sudut membulat menciptakan rasa ramah layanan warga sambil menjaga konsistensi antar komponen:
+Radius sudut menjaga konsistensi antar komponen:
 - **8px (`rounded-lg`)**: kontrol toggle grafik dan item navigasi fokus.
 - **12px (`rounded-xl`)**: tombol aksi, input formulir, dan tab filter.
 - **16px (`rounded-2xl`)**: kartu agenda, kartu dokumen, dan tombol utama mobile.

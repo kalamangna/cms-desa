@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Indeks Desa | Desa ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Capaian Indeks Desa dan SDGs Desa ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Capaian status Indeks Desa Membangun, skor IKS, IKE, IKL, serta pemeringkatan SDGs tahunan di wilayah Pemerintah Desa ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -98,7 +98,7 @@
                     </div>
                     <div>
                         <p class="font-bold text-slate-900 dark:text-slate-100 mb-1">SDGs Desa</p>
-                        <p>Mengukur capaian pembangunan berkelanjutan tingkat desa pada skala 0 hingga 100 mencakup aspek kesejahteraan, layanan dasar, dan tata kelola.</p>
+                        <p>Skor 0 sampai 100 untuk capaian kesejahteraan, layanan dasar, dan tata kelola desa.</p>
                     </div>
                 </div>
             </section>
@@ -112,13 +112,13 @@
                         <table class="w-full text-left text-sm whitespace-nowrap">
                             <thead class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60">
                                 <tr>
-                                    <th class="px-4 sm:px-6 py-3">Tahun</th>
-                                    <th class="px-4 sm:px-6 py-3">Status IDM</th>
-                                    <th class="px-4 sm:px-6 py-3">Skor IDM</th>
-                                    <th class="px-4 sm:px-6 py-3">IKS</th>
-                                    <th class="px-4 sm:px-6 py-3">IKE</th>
-                                    <th class="px-4 sm:px-6 py-3">IKL</th>
-                                    <th class="px-4 sm:px-6 py-3">Skor SDGs</th>
+                                    <th scope="col" class="px-4 sm:px-6 py-3">Tahun</th>
+                                    <th scope="col" class="px-4 sm:px-6 py-3">Status IDM</th>
+                                    <th scope="col" class="px-4 sm:px-6 py-3">Skor IDM</th>
+                                    <th scope="col" class="px-4 sm:px-6 py-3" title="Indeks Ketahanan Sosial">Sosial (IKS)</th>
+                                    <th scope="col" class="px-4 sm:px-6 py-3" title="Indeks Ketahanan Ekonomi">Ekonomi (IKE)</th>
+                                    <th scope="col" class="px-4 sm:px-6 py-3" title="Indeks Ketahanan Lingkungan">Lingkungan (IKL)</th>
+                                    <th scope="col" class="px-4 sm:px-6 py-3">Skor SDGs</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-200 tabular-nums">
@@ -142,7 +142,7 @@
             <x-empty-state
                 icon="fa-solid fa-chart-bar"
                 title="Belum ada data Indeks Desa"
-                actionLabel="Buka Profil Desa"
+                actionLabel="Lihat Profil Desa"
                 :actionHref="url('/profil')"
             />
         @endif

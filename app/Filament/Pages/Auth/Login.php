@@ -5,6 +5,7 @@ namespace App\Filament\Pages\Auth;
 use App\Models\Setting;
 use Filament\Auth\Pages\Login as BaseLogin;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
@@ -12,6 +13,21 @@ use Illuminate\Validation\ValidationException;
 
 class Login extends BaseLogin
 {
+    public function mount(): void
+    {
+        parent::mount();
+
+        if (request()->boolean('timeout')) {
+            $timeoutMinutes = (int) config('session.admin_idle_timeout', 30);
+
+            Notification::make()
+                ->warning()
+                ->title('Sesi admin berakhir')
+                ->body('Tidak ada aktivitas selama '.$timeoutMinutes.' menit. Masuk kembali.')
+                ->send();
+        }
+    }
+
     public function getHeading(): string
     {
         return 'Login Sistem';
@@ -23,7 +39,9 @@ class Login extends BaseLogin
             if (\Illuminate\Support\Facades\Schema::hasTable('settings')) {
                 $name = Setting::where('key', 'village_name')->value('value');
                 if (! empty($name)) {
-                    return 'Pemerintah Desa '.Str::title($name);
+                    $cleanName = preg_replace('/^desa\s+/i', '', trim((string) $name));
+
+                    return 'Pemerintah Desa '.Str::title($cleanName);
                 }
             }
         } catch (\Throwable $e) {
@@ -46,11 +64,10 @@ class Login extends BaseLogin
     {
         return TextInput::make('login')
             ->label('Username')
-            ->placeholder('admin')
+            ->placeholder('Masukkan username')
             ->required()
-            ->autocomplete()
-            ->autofocus()
-            ->extraInputAttributes(['tabindex' => 1]);
+            ->autocomplete('username')
+            ->autofocus();
     }
 
     protected function getCredentialsFromFormData(array $data): array
