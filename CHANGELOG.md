@@ -4,6 +4,11 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.2] - 2027-01-01
+
+### Ditambahkan
+- **Field Kode Pos (`ManageSettings`, `kontak`, `layouts/app`, `service-letter`, `statistics/index`)**: Tambah input opsional `village_postal_code` (`Kode Pos`, validasi `digits:5`, `inputmode="numeric"`) pada tab `Kontak & Lokasi`, serta tampilkan di halaman kontak, footer, kop surat PDF, kop PDF statistik, dan JSON-LD `PostalAddress.postalCode` saat terisi.
+
 ## [1.47.1] - 2027-01-01
 
 ### Diubah
