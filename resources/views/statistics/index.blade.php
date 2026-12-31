@@ -1224,7 +1224,7 @@ async function exportTableExcel(tableId, categoryName, villageName) {
         'villageName' => trim((string) preg_replace('/^(?:Desa|Kelurahan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? '')))),
         'address' => implode(', ', array_filter([
             trim((string) ($site_settings['village_address'] ?? '')),
-            trim((string) ($site_settings['village_postal_code'] ?? '')),
+            trim((string) ($site_settings['village_postal_code'] ?? '')) !== '' ? 'Kode Pos ' . trim((string) $site_settings['village_postal_code']) : '',
         ])),
         'email' => trim((string) ($site_settings['village_email'] ?? '')),
         'website' => (string) preg_replace('/^www\./i', '', (string) (parse_url(url('/'), PHP_URL_HOST) ?: '')),

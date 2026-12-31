@@ -4,6 +4,11 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.5] - 2027-01-01
+
+### Diubah
+- **Format Kode Pos (`layouts/app`, `service-letter`, `statistics/index`)**: Tampilkan kode pos dengan label `Kode Pos` pada footer dan kop surat PDF dan kop PDF statistik, sama seperti halaman kontak.
+
 ## [1.47.4] - 2027-01-01
 
 ### Diperbaiki
