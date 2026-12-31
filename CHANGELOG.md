@@ -4,10 +4,15 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.4] - 2027-01-01
+
+### Diperbaiki
+- **Contoh Isian Alamat dan Kode Pos (`ManageSettings`)**: Ganti placeholder `Alamat Kantor` dan `Kode Pos` dengan contoh generik, karena placeholder lama memuat alamat dan kode pos nyata satu wilayah.
+
 ## [1.47.3] - 2027-01-01
 
 ### Diubah
-- **Petunjuk Alamat Kantor (`ManageSettings`)**: Tambah teks bantu pada kolom `Alamat Kantor`: cukup isi jalan dan dusun, karena nama desa, kecamatan, dan kabupaten sudah diatur di tab `Identitas Desa`.
+- **Petunjuk Alamat Kantor (`ManageSettings`)**: Tambah teks bantu pada kolom `Alamat Kantor` yang meminta admin mengisi jalan dan dusun saja. Admin mengatur nama desa, kecamatan, dan kabupaten di tab `Identitas Desa`.
 
 ## [1.47.2] - 2027-01-01
 
