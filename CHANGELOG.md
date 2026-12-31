@@ -4,6 +4,12 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.44.1] - 2026-12-31
+
+### Diperbaiki
+- **Ikon Switch Dark Mode (`layouts/app.blade.php`)**: Mengganti kontrol tampil/sembunyi `x-show`/`x-cloak` pada ikon matahari dan bulan dengan CSS `html.dark` (`theme-icon-light`, `theme-icon-dark`) agar ikon tidak berkedip saat berpindah halaman dan tidak tertimpa aturan `display` Font Awesome.
+- **Sinkronisasi State & Label Tombol Tema (`layouts/app.blade.php`)**: Memindahkan state `dark` dan fungsi `toggleTheme()` (dengan `try/catch` pada `localStorage`) ke `<nav x-data>` agar `aria-label` dan `title` tombol desktop serta mobile tetap sinkron saat ukuran layar berubah.
+
 ## [1.44.0] - 2026-12-31
 
 ### Ditambahkan
