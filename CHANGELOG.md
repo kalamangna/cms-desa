@@ -4,6 +4,20 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.46.0] - 2026-12-31
+
+### Ditambahkan
+- **Rekap PDF per Layanan dengan TTE BSrE**: Menambahkan tombol `Rekap PDF` di 5 halaman daftar menu Layanan (`ServiceRequests`, `Complaints`, `InformationRequests`, `ServiceSurveys`, `GuestBooks`) dengan filter rentang tanggal, pratinjau inline A4 landscape (maks. 500 baris), penyamaran NIK/telepon/email sesuai UU PDP, indikator SLA PPID dan skor IKM, serta pencatatan log audit `exported_recap`.
+- **Arsip & Verifikasi Rekap TTE**: Menambahkan tabel `service_recap_documents`, model `ServiceRecapDocument`, opsi tanda tangan elektronik BSrE dengan passphrase tanpa penyimpanan, arsip PDF privat per dokumen, serta dukungan verifikasi QR publik di `/verifikasi/{token}` tanpa data pribadi pemohon.
+
+### Diubah
+- **Format & Penulisan PDF**: Menyelaraskan kop surat, ringkasan, tabel, spesi TTE, dan penomoran halaman pada `service-recap.blade.php`; menambahkan `page-break` guard, `alt` logo dinamis, perbaikan kontras cetak, dan penyederhanaan kalimat aktif di `service-letter.blade.php`, `service-recap.blade.php`, `keluarga.blade.php`, serta `penduduk.blade.php`.
+- **Halaman Verifikasi Publik (`verifikasi-surat.blade.php`)**: Menambahkan dukungan verifikasi rekap, label zona waktu (`WIB`/`WITA`/`WIT`), peringatan mode simulasi BSrE, `break-words` untuk nama panjang, dan `select-all` pada hash SHA-256.
+- **Label Log Audit (`AuditLogResource.php`)**: Memetakan event `exported_recap` menjadi label `Ekspor Rekap` dengan lencana `info`.
+
+### Diperbaiki
+- **Penanganan Galat & File Orphan Rekap TTE**: Menghapus berkas PDF privat secara otomatis di `ServiceRecapPdfService::signWithBsre()` bila penyimpanan ke basis data gagal, serta menyembunyikan pesan galat internal pada notifikasi `ServiceRecapAction`.
+
 ## [1.45.1] - 2026-12-31
 
 ### Diperbaiki
