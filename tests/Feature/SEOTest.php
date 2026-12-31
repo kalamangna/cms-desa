@@ -17,6 +17,8 @@ class SEOTest extends TestCase
         $response->assertStatus(200);
         $this->assertStringContainsString('text/xml', $response->headers->get('Content-Type'));
         $response->assertSee('<urlset', false);
+        $response->assertSee('/agenda', false);
+        $response->assertSee('/survei', false);
     }
 
     public function test_robots_txt_is_accessible(): void
@@ -25,6 +27,9 @@ class SEOTest extends TestCase
         $response->assertStatus(200);
         $response->assertHeader('Content-Type', 'text/plain; charset=UTF-8');
         $response->assertSee('User-agent: *');
+        $response->assertSee('Disallow: /verifikasi/');
+        $response->assertSee('Disallow: /ppid/lacak');
+        $response->assertSee('Disallow: /layanan/lacak');
         $response->assertSee('Sitemap:');
     }
 

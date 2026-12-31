@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\Auditable;
 use Illuminate\Database\Eloquent\Model;
 
 class Complaint extends Model
 {
+    use Auditable;
+
     protected $fillable = ['ticket_number', 'name', 'phone', 'title', 'content', 'status', 'response'];
 
     protected static function booted()

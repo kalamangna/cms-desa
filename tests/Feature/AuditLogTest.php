@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Filament\Resources\AuditLogs\AuditLogResource;
 use App\Models\AuditLog;
 use App\Models\Category;
+use App\Models\Citizen;
+use App\Models\InformationRequest;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -77,5 +79,50 @@ class AuditLogTest extends TestCase
         $this->assertEquals('Windows • Firefox', AuditLogResource::parseUserAgent($firefoxWin));
         $this->assertEquals('iOS • Safari', AuditLogResource::parseUserAgent($safariIos));
         $this->assertEquals('-', AuditLogResource::parseUserAgent(null));
+    }
+
+    public function test_sensitive_citizen_and_ppid_fields_are_stripped_from_audit_logs(): void
+    {
+        $citizen = Citizen::create([
+            'nik' => '7307010101010001',
+            'name' => 'Warga Uji',
+            'gender' => 'Laki-laki',
+            'illness_diabetes' => 1,
+            'disability_physical' => 1,
+            'income_salary' => 2500000,
+        ]);
+
+        $citizenLog = AuditLog::where('auditable_type', Citizen::class)
+            ->where('auditable_id', (string) $citizen->id)
+            ->where('event', 'created')
+            ->first();
+
+        $this->assertNotNull($citizenLog);
+        $this->assertArrayNotHasKey('nik', $citizenLog->new_values);
+        $this->assertArrayNotHasKey('illness_diabetes', $citizenLog->new_values);
+        $this->assertArrayNotHasKey('disability_physical', $citizenLog->new_values);
+        $this->assertArrayNotHasKey('income_salary', $citizenLog->new_values);
+
+        $request = InformationRequest::create([
+            'applicant_name' => 'Pemohon Uji',
+            'applicant_phone' => '081234567890',
+            'applicant_email' => 'pemohon@contoh.id',
+            'applicant_address' => 'Jalan Mawar 1',
+            'information_requested' => 'Salinan RKPDes',
+            'purpose' => 'Pengawasan',
+            'delivery_format' => 'Digital',
+            'delivery_method' => 'Email',
+        ]);
+
+        $ppidLog = AuditLog::where('auditable_type', InformationRequest::class)
+            ->where('auditable_id', (string) $request->id)
+            ->where('event', 'created')
+            ->first();
+
+        $this->assertNotNull($ppidLog);
+        $this->assertArrayNotHasKey('applicant_phone', $ppidLog->new_values);
+        $this->assertArrayNotHasKey('applicant_email', $ppidLog->new_values);
+        $this->assertArrayNotHasKey('applicant_address', $ppidLog->new_values);
+        $this->assertSame('Menunggu', $ppidLog->new_values['status']);
     }
 }

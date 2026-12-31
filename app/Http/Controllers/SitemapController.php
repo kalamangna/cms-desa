@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Announcement;
 use App\Models\Post;
+use App\Models\Publication;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\View;
@@ -16,10 +18,10 @@ class SitemapController extends Controller
                 ->where('published_at', '<=', now())
                 ->select(['slug', 'updated_at'])
                 ->get();
-            $announcements = collect();
-            $publications = collect();
+            $announcementLastmod = Announcement::where('published_at', '<=', now())->max('updated_at');
+            $publicationLastmod = Publication::max('updated_at');
 
-            return view('sitemap', compact('posts', 'announcements', 'publications'))->render();
+            return view('sitemap', compact('posts', 'announcementLastmod', 'publicationLastmod'))->render();
         });
 
         return response($content, 200)
@@ -28,9 +30,22 @@ class SitemapController extends Controller
 
     public function robots()
     {
-        $content = "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin/*\n\nSitemap: ".url('/sitemap.xml');
+        $lines = [
+            'User-agent: *',
+            'Allow: /',
+            'Disallow: /admin',
+            'Disallow: /admin/*',
+            'Disallow: /verifikasi/',
+            'Disallow: /cari',
+            'Disallow: /layanan/lacak',
+            'Disallow: /ppid/lacak',
+            'Disallow: /ppid/unduh',
+            'Disallow: /pengaduan/lacak',
+            '',
+            'Sitemap: '.url('/sitemap.xml'),
+        ];
 
-        return response($content, 200)
+        return response(implode("\n", $lines), 200)
             ->header('Content-Type', 'text/plain');
     }
 

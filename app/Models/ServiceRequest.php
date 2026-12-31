@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use App\Services\ServiceAttachmentService;
+use App\Traits\Auditable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ServiceRequest extends Model
 {
+    use Auditable;
+
     public const TTE_NONE = 'none';
 
     public const TTE_DRAFT = 'draft';

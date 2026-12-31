@@ -37,4 +37,27 @@ class DatasetTest extends TestCase
 
         $this->assertSoftDeleted($dataset);
     }
+
+    public function test_csv_download_excludes_sensitive_columns_and_hardcoded_village(): void
+    {
+        $dataset = Dataset::create([
+            'title' => 'Data Penduduk Publik',
+            'slug' => 'data-penduduk-publik',
+            'year' => 2025,
+            'source_table' => 'citizens',
+            'selected_columns' => ['gender', 'rt_rw', 'disability_type'],
+        ]);
+
+        $response = $this->get(route('datasets.download', ['type' => $dataset->slug]));
+        $response->assertOk();
+
+        $disposition = (string) $response->headers->get('Content-Disposition');
+        $this->assertStringNotContainsString('kalamang', strtolower($disposition));
+        $this->assertStringNotContainsString('desa_desa', $disposition);
+
+        $content = $response->streamedContent();
+        $this->assertStringContainsString('Jenis Kelamin', $content);
+        $this->assertStringNotContainsString('RT / RW', $content);
+        $this->assertStringNotContainsString('Disabilitas', $content);
+    }
 }

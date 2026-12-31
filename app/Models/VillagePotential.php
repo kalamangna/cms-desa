@@ -10,6 +10,7 @@ class VillagePotential extends Model
 {
     public const CATEGORIES = [
         'Pariwisata' => 'Pariwisata',
+        'BUMDes' => 'BUMDes',
         'Pertanian & Perkebunan' => 'Pertanian & Perkebunan',
         'Peternakan' => 'Peternakan',
         'Perikanan & Kelautan' => 'Perikanan & Kelautan',
@@ -24,6 +25,7 @@ class VillagePotential extends Model
     {
         return match ($category) {
             'Pariwisata' => 'bg-blue-50/90 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900',
+            'BUMDes' => 'bg-indigo-50/90 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-100 dark:border-indigo-900',
             'Pertanian & Perkebunan' => 'bg-emerald-50/90 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900',
             'Peternakan' => 'bg-amber-50/90 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border-amber-100 dark:border-amber-900',
             'Perikanan & Kelautan' => 'bg-cyan-50/90 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border-cyan-100 dark:border-cyan-900',
