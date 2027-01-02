@@ -15,7 +15,6 @@ class SettingSeeder extends Seeder
         $settings = [
             ['key' => 'province_name', 'value' => 'Sulawesi Selatan'],
             ['key' => 'regency_name', 'value' => 'Kabupaten Sinjai'],
-            ['key' => 'village_area_unit', 'value' => 'km²'],
             ['key' => 'primary_color', 'value' => '#10b981'],
             ['key' => 'tte_village_code', 'value' => 'DESA'],
             ['key' => 'tte_letter_number_format', 'value' => LetterNumberService::DEFAULT_FORMAT],

@@ -4,6 +4,15 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.12] - 2027-01-02
+
+### Diubah
+- **Filter Statistik Pengunjung (`TrackVisitor`)**: Saring User-Agent `webmonsinjai` dan `httpx` agar ping pemantauan serta pemindai otomatis tidak mencemari tabel `visitor_logs`.
+- **Tautan PPID Induk (`layouts/app`, `pages/ppid`)**: Arahkan tautan `PPID Sinjai` langsung ke `https://ppidkab.sinjaikab.go.id/` tanpa membaca key `ppid_parent_portal_url` dan `ppid_parent_portal_label`.
+
+### Dihapus
+- **Kode & Key Usang (`ManageSettings`, `SettingSeeder`)**: Hapus `unset($data['tte_default_signer_official_id'])`, penghapusan `userway_widget_id`, serta entri bawaan `village_area_unit`.
+
 ## [1.47.11] - 2027-01-02
 
 ### Diubah
