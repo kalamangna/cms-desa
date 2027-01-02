@@ -44,8 +44,8 @@ class ListBudgetRealizations extends ListRecords
                     if ($kdDesa === '') {
                         Notification::make()
                             ->danger()
-                            ->title('Kode desa Siskeudes belum diatur')
-                            ->body('Isi SISKEUDES_KD_DESA di berkas .env server.')
+                            ->title('Kode desa Siskeudes belum tersedia')
+                            ->body('Lengkapi Identitas Desa atau isi SISKEUDES_KD_DESA di berkas .env server.')
                             ->send();
 
                         return;

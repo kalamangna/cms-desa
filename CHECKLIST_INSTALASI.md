@@ -12,10 +12,10 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
   - Nama resmi desa, kecamatan, kabupaten/kota, dan provinsi.
   - Alamat kantor desa (cukup jalan dan dusun). Titik koordinat `latitude, longitude` disiapkan hanya jika desa belum tercatat di `database/data/village_profiles.json` (saat ini `26/67` desa sudah terisi).
   - Topografi wilayah hanya jika desa berada di Kecamatan Sinjai Timur atau Sinjai Selatan (`45/67` desa lain sudah terisi otomatis).
-  - Daftar dusun (beserta GeoJSON batas dusun jika tersedia).
+  - Daftar dusun (nama, kepala dusun, serta jumlah RW dan RT).
   - Kode pos (`67/67`) dan GeoJSON batas wilayah desa (`67/67`) sudah tersedia di `database/data/village_profiles.json` dan terisi otomatis.
   - Email resmi desa, nomor telepon/WhatsApp, dan tautan media sosial yang masih aktif.
-  - Kode desa Siskeudes (`SISKEUDES_KD_DESA`, format `XX.YYYY.` dari kode Kemendagri `73.07.XX.YYYY`, contoh `73.07.04.2006` menjadi `04.2006.`).
+  - Kode desa Siskeudes (`67/67`) sudah tersedia di `database/data/village_profiles.json` dan dipakai otomatis; `SISKEUDES_KD_DESA` di `.env` hanya diperlukan untuk menimpa nilai bawaan.
   - Data Kepala Desa, masa jabatan, dan NIK Kepala Desa yang terdaftar di BSrE (jika fitur TTE diaktifkan).
   - Nomor dan berkas PDF SK Tim PPID Desa (maksimal 5 MB).
 
@@ -88,8 +88,8 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
   - [ ] `GOOGLE_DRIVE_REFRESH_TOKEN=`
   - [ ] `GOOGLE_DRIVE_FOLDER_ID=`
 
-  **Monitoring Telemetri (Opsional)**
-  - [ ] `MONITORING_API_KEY=`
+  **Monitoring Telemetri & Sinkron Kecamatan**
+  - [ ] `MONITORING_API_KEY=` *(dipakai dasbor monitoring serta `cms-kecamatan` untuk menyinkronkan nama Kepala Desa dari `/api/v1/internal/telemetry`)*
 
   **TTE BSrE**
   - [ ] `BSRE_BASE_URL=https://tte.sinjaikab.go.id/bridge`
@@ -107,7 +107,7 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
   **Integrasi Siskeudes**
   - [ ] `SISKEUDES_API_URL=https://aplikasi.sinjaikab.go.id/siskeudes-api`
   - [ ] `SISKEUDES_API_KEY=`
-  - [ ] `SISKEUDES_KD_DESA=` *(format `XX.YYYY.`, mis. `04.2006.` dari kode Kemendagri `73.07.04.2006`)*
+  - [ ] `SISKEUDES_KD_DESA=` *(opsional; bila kosong, kode diambil otomatis dari `database/data/village_profiles.json`)*
   - [ ] `SISKEUDES_TIMEOUT=60`
   - [ ] `SISKEUDES_VERIFY_SSL=true`
 
@@ -180,7 +180,7 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 - [ ] Isi `tte_default_signer_nik` (16 digit) lalu klik **Cek Sertifikat BSrE** untuk memastikan status sertifikat valid.
 
 ### Integrasi Siskeudes (CLI)
-- [ ] Pastikan `SISKEUDES_KD_DESA` sudah terisi di `.env`, lalu jalankan sinkronisasi perdana APBDes:
+- [ ] Setelah **Identitas Desa** tersimpan (atau `SISKEUDES_KD_DESA` terisi di `.env`), jalankan sinkronisasi perdana APBDes (jadwal otomatis berjalan harian antara `05:00`–`05:49` per kode desa, dan ikut menyinkronkan tahun lalu sepanjang Januari):
   ```bash
   /opt/alt/php83/usr/bin/php artisan siskeudes:sync
   ```
@@ -195,15 +195,15 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 
 ## 6. Data Spasial, Fasilitas Umum, dan Konten Awal
 
-- [ ] Tambahkan data **Aparatur Desa** (`Official`) terlebih dahulu, minimal Kepala Desa pada `level = 1` agar tampil sebagai penanda tangan bawaan pada tab Surat & TTE.
-- [ ] Tambahkan daftar **Dusun** beserta data batas wilayah `geojson` bila sudah tersedia.
+- [ ] Tambahkan data **Aparatur Desa** (`Official`) terlebih dahulu, minimal Kepala Desa pada `level = 1` agar tampil sebagai penanda tangan bawaan pada tab Surat & TTE serta terbaca oleh sinkronisasi direktori `cms-kecamatan`.
+- [ ] Tambahkan daftar **Dusun** (nama, kepala dusun, serta jumlah RW dan RT).
 - [ ] Tambahkan entri **`Kantor Desa <Nama Desa>`** di menu **Fasilitas Umum**:
   - Kategori: `Pemerintahan`.
   - Koordinat `latitude` dan `longitude` memakai tanda titik (`.`) sebagai desimal (pencarian koordinat `/kontak` memprioritaskan nama yang memuat `kantor desa`).
   - Alamat: cukup jalan dan dusun, selaras dengan `village_address`.
 - [ ] Pastikan `village_area`, `village_topography`, `village_postal_code`, `village_geojson`, `village_latitude`, dan `village_longitude` sudah terisi otomatis setelah menyimpan **Pengaturan → Identitas Desa** (form memuat ulang otomatis bila ada data baru yang terisi dari `database/data/village_profiles.json`; saat `db:seed` awal, nilai ini baru terisi apabila `district_name` dan `village_name` sudah ada di tabel `settings`):
   - `village_latitude` & `village_longitude` (desimal; isi manual di tabel `settings` bila desa belum memiliki koordinat di `village_profiles.json`).
-  - `village_geojson` (format GeoJSON Feature/FeatureCollection; cantumkan properti `code` dan `source`, misalnya status `Batas Indikatif`).
+  - `village_geojson` (`67/67` otomatis dari `village_profiles.json`; perbarui hanya melalui berkas JSON di Git, bukan dari formulir admin).
 - [ ] Uji apakah koordinat `Kantor Desa` berada di dalam poligon `village_geojson`, lalu bersihkan cache dengan `php artisan cache:clear`.
 - [ ] Lengkapi konten awal agar situs tidak tampak kosong saat rilis: layanan surat dan persyaratannya, lembaga desa, fasilitas umum utama, indikator statistik, berita/pengumuman perdana, dan galeri.
 

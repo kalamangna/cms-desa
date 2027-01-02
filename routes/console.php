@@ -42,9 +42,13 @@ Schedule::call(fn () => Artisan::call('model:prune'))
     ->daily()
     ->at('04:00');
 
+// Sebar jadwal sinkronisasi antara 05:00–05:49 per kode desa agar seluruh server tidak menembak API serentak
+$siskeudesSeed = (string) (config('services.siskeudes.kd_desa') ?: config('app.url'));
+$siskeudesMinute = abs(crc32($siskeudesSeed)) % 50;
+
 Schedule::call(fn () => Artisan::call('siskeudes:sync'))
     ->name('siskeudes-sync')
-    ->dailyAt('05:00')
+    ->dailyAt(sprintf('05:%02d', $siskeudesMinute))
     ->withoutOverlapping();
 
 // Menjalankan antrean (queue) di proses yang sama agar tidak membutuhkan proc_open di shared hosting

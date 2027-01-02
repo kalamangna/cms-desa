@@ -14,7 +14,7 @@ class BudgetRealizationsTable
         return $table
             ->defaultSort('year', 'desc')
             ->emptyStateHeading('Belum ada data APBDes')
-            ->emptyStateDescription('Atur Kode Desa Siskeudes di menu Pengaturan lalu klik Sinkronkan Siskeudes.')
+            ->emptyStateDescription('Pastikan Identitas Desa sudah diisi (atau SISKEUDES_KD_DESA di .env), lalu klik Sinkronkan Siskeudes.')
             ->columns([
                 TextColumn::make('category.name')->label('Kategori')
                     ->sortable()

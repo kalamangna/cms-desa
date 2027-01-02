@@ -5,7 +5,10 @@ namespace App\Services;
 use App\Exceptions\SiskeudesException;
 use App\Models\BudgetCategory;
 use App\Models\BudgetRealization;
+use App\Models\Setting;
+use App\Support\VillageProfileData;
 use Carbon\Carbon;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -39,11 +42,24 @@ class SiskeudesService
     }
 
     /**
-     * Ambil kode desa Siskeudes dari konfigurasi lingkungan (SISKEUDES_KD_DESA).
+     * Ambil kode desa Siskeudes dari .env (SISKEUDES_KD_DESA) atau fallback statis village_profiles.json.
      */
     public function resolveKdDesa(): string
     {
-        return trim((string) config('services.siskeudes.kd_desa'));
+        $configured = trim((string) config('services.siskeudes.kd_desa'));
+        if ($configured !== '') {
+            return $configured;
+        }
+
+        try {
+            $district = Setting::where('key', 'district_name')->value('value');
+            $village = Setting::where('key', 'village_name')->value('value');
+            $adm4 = (string) (VillageProfileData::find($district, $village)['adm4_code'] ?? '');
+
+            return preg_match('/^73\.07\.(\d{2}\.\d{4})$/', $adm4, $m) ? $m[1].'.' : '';
+        } catch (Throwable) {
+            return '';
+        }
     }
 
     /**
@@ -447,7 +463,9 @@ class SiskeudesService
             'X-API-Key' => $apiKey,
             'Accept' => 'application/json',
         ])
+            ->connectTimeout(15)
             ->timeout($timeout)
+            ->retry(2, 2000, fn (Throwable $e): bool => $e instanceof ConnectionException, throw: false)
             ->withOptions(['verify' => $verifySsl]);
     }
 }

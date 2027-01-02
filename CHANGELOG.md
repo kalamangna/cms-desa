@@ -4,6 +4,19 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.48.1] - 2027-01-02
+
+### Ditambahkan
+- **Kode `adm4_code` & Domain di JSON (`database/data/village_profiles.json`, `VillageProfileData`)**: Satukan kode wilayah Kemendagri `adm4_code` (`67/67` desa) dan `domain` resmi (`67/67` desa) ke `village_profiles.json` (`109 KB`), lalu turunkan kode desa Siskeudes (`XX.YYYY.`) langsung dari `adm4_code`.
+
+### Diubah
+- **Integrasi Siskeudes (`SiskeudesService`, `SyncSiskeudesCommand`, `routes/console`, `BudgetRealizationsTable`, `ListBudgetRealizations`)**: Baca fallback kode desa dari `village_profiles.json` bila `SISKEUDES_KD_DESA` kosong, sinkronkan juga tahun sebelumnya sepanjang Januari untuk revisi SPJ akhir tahun, sebar jadwal cron harian antara `05:00`–`05:49` per kode desa, tambahkan `connectTimeout(15)` dan retry `ConnectionException` (`throw: false`), serta perbarui pesan UI dan `CHECKLIST_INSTALASI.md`.
+- **Sumber Kode Wilayah BMKG (`PublicWidgetService`)**: Hapus peta duplikat `SINJAI_ADM4_BY_DISTRICT_VILLAGE` dan arahkan `resolveAdm4Code()` ke `VillageProfileData`.
+- **Halaman Berita (`posts/index`)**: Selaraskan perbaikan aksesibilitas dan microcopy dengan `cms-kecamatan` (kontras dark mode `dark:text-primary-400`, `text-white` pada kartu pengumuman, `focus-visible:ring-2`, `min-h-11`, `aria-current="page"`, `tabular-nums`, placeholder pencarian, teks tautan `Baca berita`/`Baca selengkapnya`, dan deskripsi empty state).
+
+### Diperbaiki
+- **Hitungan `Semua Berita` (`posts/index`)**: Ganti `$posts->total()` menjadi `$categories->sum('posts_count')` agar jumlah total tidak menyusut saat kategori difilter.
+
 ## [1.48.0] - 2027-01-02
 
 ### Ditambahkan

@@ -3,20 +3,20 @@
 namespace App\Support;
 
 /**
- * Pembaca data statis profil (luas km², topografi, kode pos) dan spasial
+ * Pembaca data statis profil (luas km², topografi, kode pos, kode adm4, domain) dan spasial
  * (titik pusat, GeoJSON) desa Kabupaten Sinjai dari database/data/village_profiles.json.
  */
 class VillageProfileData
 {
     /**
-     * @var array<string, array<string, array{area: ?string, topography: ?string, postal_code: ?string, latitude: ?float, longitude: ?float, geojson: mixed}>>|null
+     * @var array<string, array<string, array{area: ?string, topography: ?string, postal_code: ?string, adm4_code: ?string, domain: ?string, latitude: ?float, longitude: ?float, geojson: mixed}>>|null
      */
     private static ?array $cache = null;
 
     /**
      * Seluruh data statis desa per kecamatan.
      *
-     * @return array<string, array<string, array{area: ?string, topography: ?string, postal_code: ?string, latitude: ?float, longitude: ?float, geojson: mixed}>>
+     * @return array<string, array<string, array{area: ?string, topography: ?string, postal_code: ?string, adm4_code: ?string, domain: ?string, latitude: ?float, longitude: ?float, geojson: mixed}>>
      */
     public static function all(): array
     {
@@ -38,7 +38,7 @@ class VillageProfileData
     /**
      * Cari data profil dan spasial berdasarkan nama kecamatan dan desa.
      *
-     * @return array{area: ?string, topography: ?string, postal_code: ?string, latitude: ?float, longitude: ?float, geojson: mixed}|null
+     * @return array{area: ?string, topography: ?string, postal_code: ?string, adm4_code: ?string, domain: ?string, latitude: ?float, longitude: ?float, geojson: mixed}|null
      */
     public static function find(?string $districtName, ?string $villageName): ?array
     {

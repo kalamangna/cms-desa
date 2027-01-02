@@ -41,25 +41,35 @@ class SyncSiskeudesCommand extends Command
         }
 
         $yearOption = $this->option('year');
-        $year = is_scalar($yearOption) && ctype_digit((string) $yearOption)
-            ? (int) $yearOption
-            : (int) date('Y');
-
-        try {
-            $result = $siskeudesService->syncVillageYear($kdDesa, $year);
-            $this->info("Data APBDes tahun {$result['year']} untuk desa {$result['kd_desa']} berhasil disinkronkan. {$result['synced_count']} pos diperbarui, {$result['deleted_count']} pos usang dihapus.");
-
-            return self::SUCCESS;
-        } catch (SiskeudesException $e) {
-            Log::warning('Sinkronisasi Siskeudes gagal.', [
-                'kd_desa' => $kdDesa,
-                'year' => $year,
-                'message' => $e->getMessage(),
-            ]);
-
-            $this->error($e->getMessage());
-
-            return self::FAILURE;
+        if (is_scalar($yearOption) && ctype_digit((string) $yearOption)) {
+            $years = [(int) $yearOption];
+        } else {
+            $currentYear = (int) date('Y');
+            // Sinkronkan juga tahun lalu sepanjang Januari agar revisi SPJ akhir tahun tetap terpantau
+            $years = (int) date('n') === 1
+                ? [$currentYear - 1, $currentYear]
+                : [$currentYear];
         }
+
+        $hasFailure = false;
+
+        foreach ($years as $year) {
+            try {
+                $result = $siskeudesService->syncVillageYear($kdDesa, $year);
+                $this->info("Data APBDes tahun {$result['year']} untuk desa {$result['kd_desa']} berhasil disinkronkan. {$result['synced_count']} pos diperbarui, {$result['deleted_count']} pos usang dihapus.");
+            } catch (SiskeudesException $e) {
+                $hasFailure = true;
+
+                Log::warning('Sinkronisasi Siskeudes gagal.', [
+                    'kd_desa' => $kdDesa,
+                    'year' => $year,
+                    'message' => $e->getMessage(),
+                ]);
+
+                $this->error("Tahun {$year}: {$e->getMessage()}");
+            }
+        }
+
+        return $hasFailure ? self::FAILURE : self::SUCCESS;
     }
 }
