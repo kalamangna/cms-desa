@@ -12,6 +12,7 @@ use App\Models\Post;
 use App\Models\ServiceRequest;
 use App\Models\Setting;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -23,13 +24,13 @@ class TelemetryController extends Controller
     /**
      * Mengembalikan data status dan telemetri sistem untuk dasbor monitoring terpusat.
      */
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
         return response()->json([
             'status' => 'success',
             'timestamp' => now()->toIso8601String(),
             'app' => $this->getAppInfo(),
-            'backup' => $this->getBackupInfo(),
+            'backup' => $request->boolean('light') ? null : $this->getBackupInfo(),
             'content_activity' => $this->getContentActivity(),
             'services_summary' => $this->getServicesSummary(),
             'head_official' => $this->getHeadOfficial(),

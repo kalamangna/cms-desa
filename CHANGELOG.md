@@ -4,6 +4,11 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.48.2] - 2027-01-02
+
+### Ditambahkan
+- **Parameter Telemetri Ringan (`TelemetryController`)**: Tambahkan query `?light=1` pada `GET /api/v1/internal/telemetry` untuk melewati pengecekan cadangan Google Drive dan mengembalikan `backup: null`.
+
 ## [1.48.1] - 2027-01-02
 
 ### Ditambahkan
