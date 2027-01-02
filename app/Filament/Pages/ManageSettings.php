@@ -7,6 +7,7 @@ use App\Models\Official;
 use App\Models\Setting;
 use App\Services\BsreService;
 use App\Services\LetterNumberService;
+use App\Support\VillageProfileData;
 use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
@@ -162,7 +163,7 @@ class ManageSettings extends Page implements HasForms
                                     ->helperText('Pesan Kepala Desa kepada warga yang tampil di beranda.')
                                     ->columnSpanFull(),
                             ]),
-                        Tabs\Tab::make('Kontak & Lokasi')
+                        Tabs\Tab::make('Kontak & Alamat')
                             ->icon('heroicon-o-map-pin')
                             ->columns(['default' => 1, 'md' => 2])
                             ->components([
@@ -245,7 +246,7 @@ class ManageSettings extends Page implements HasForms
                                     ->default('#10b981')
                                     ->required(),
                             ]),
-                        Tabs\Tab::make('Surat dan TTE')
+                        Tabs\Tab::make('Surat & TTE')
                             ->icon('heroicon-o-document-check')
                             ->columns(['default' => 1, 'md' => 2])
                             ->components([
@@ -386,6 +387,8 @@ class ManageSettings extends Page implements HasForms
             Setting::updateOrCreate(['key' => $key], ['value' => $valueToStore]);
         }
 
+        $this->fillDefaultVillageProfile();
+
         // Clear home page cache
         Cache::forget('home_village_head');
 
@@ -394,6 +397,31 @@ class ManageSettings extends Page implements HasForms
             ->title('Pengaturan tersimpan')
             ->body('Pengaturan desa diperbarui.')
             ->send();
+    }
+
+    /**
+     * Isi otomatis luas wilayah dan topografi dari data statis BPS hanya jika masih kosong.
+     */
+    private function fillDefaultVillageProfile(): void
+    {
+        $district = Setting::where('key', 'district_name')->value('value');
+        $village = Setting::where('key', 'village_name')->value('value');
+        $profile = VillageProfileData::find($district, $village);
+
+        if ($profile === null) {
+            return;
+        }
+
+        foreach (['village_area' => $profile['area'], 'village_topography' => $profile['topography']] as $key => $value) {
+            if ($value === null) {
+                continue;
+            }
+
+            $existing = trim((string) Setting::where('key', $key)->value('value'));
+            if ($existing === '') {
+                Setting::updateOrCreate(['key' => $key], ['value' => $value]);
+            }
+        }
     }
 
     /**

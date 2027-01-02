@@ -165,7 +165,7 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 - [ ] Isi `village_period_start` dan `village_period_end`.
 - [ ] Isi `village_head_greeting` (sambutan Kepala Desa untuk beranda).
 
-### Pengaturan → Kontak & Lokasi
+### Pengaturan → Kontak & Alamat
 - [ ] Isi `village_email` dan `village_phone`.
 - [ ] Isi `village_address` hanya dengan jalan dan dusun (contoh: `Jalan Merdeka No. 1, Dusun Tengah`). Jangan ulang nama desa, kecamatan, kabupaten, atau kode pos karena template membentuk alamat lengkap otomatis.
 - [ ] Isi `village_postal_code` dengan 5 digit kode pos resmi.
@@ -174,7 +174,7 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 - [ ] Isi hanya akun media sosial yang aktif (`social_facebook`, `social_instagram`, `social_youtube`, `social_tiktok`).
 - [ ] Pilih `primary_color` sesuai identitas desa.
 
-### Pengaturan → Surat dan TTE
+### Pengaturan → Surat & TTE
 - [ ] Pastikan peringatan mode simulasi BSrE tidak tampil di lingkungan produksi.
 - [ ] Isi `tte_village_code` dan sesuaikan `tte_letter_number_format` bila perlu.
 - [ ] Isi `tte_default_signer_nik` (16 digit) lalu klik **Cek Sertifikat BSrE** untuk memastikan status sertifikat valid.
@@ -190,12 +190,12 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 - [ ] Isi `ppid_structure`, `ppid_maklumat`, `ppid_sop`, dan `ppid_exempt_info` (tautan portal PPID induk otomatis memakai bawaan `https://ppidkab.sinjaikab.go.id/`).
 
 ### Profil Desa
-- [ ] Isi sejarah (`village_history`), visi (`village_vision`), dan misi (`village_mission`).
-- [ ] Isi luas wilayah dalam `km²` (`village_area`, koma untuk desimal) dan topografi (`village_topography`).
+- [ ] Tab **Sejarah & Visi Misi**: isi sejarah (`village_history`), visi (`village_vision`), dan misi (`village_mission`).
+- [ ] Tab **Karakteristik Wilayah**: isi luas wilayah dalam `km²` (`village_area`, koma untuk desimal) dan topografi (`village_topography`).
 
 ## 6. Data Spasial, Fasilitas Umum, dan Konten Awal
 
-- [ ] Tambahkan data **Aparatur Desa** (`Official`) terlebih dahulu, minimal Kepala Desa pada `level = 1` agar tampil sebagai penanda tangan bawaan pada tab Surat dan TTE.
+- [ ] Tambahkan data **Aparatur Desa** (`Official`) terlebih dahulu, minimal Kepala Desa pada `level = 1` agar tampil sebagai penanda tangan bawaan pada tab Surat & TTE.
 - [ ] Tambahkan daftar **Dusun** beserta data batas wilayah `geojson` bila sudah tersedia.
 - [ ] Tambahkan entri **`Kantor Desa <Nama Desa>`** di menu **Fasilitas Umum**:
   - Kategori: `Pemerintahan`.
@@ -221,4 +221,5 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
   ```
 - [ ] Pastikan file ZIP backup terbentuk terenkripsi di penyimpanan lokal dan Google Drive (jika diaktifkan), serta notifikasi Telegram masuk.
 - [ ] Periksa `storage/logs/laravel.log` untuk memastikan tidak ada galat 500 atau exception integrasi.
+- [ ] *(Opsional)* Daftarkan domain desa ke WebMonSinjai bila pemantauan uptime kabupaten aktif (hit `WebMonSinjai` dan `httpx` sudah otomatis disaring oleh `TrackVisitor` agar tidak masuk ke `visitor_logs`).
 - [ ] Hapus berkas sementara di `/tmp` yang dibuat selama proses instalasi dan pastikan tidak ada kredensial tertinggal di riwayat terminal atau berkas publik.

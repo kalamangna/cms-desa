@@ -4,6 +4,14 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.13] - 2027-01-02
+
+### Ditambahkan
+- **Data Statis Profil Desa BPS (`VillageProfileData`, `ManageSettings`)**: Tambah referensi statis luas wilayah (`67/67` desa, checksum `0,00 km²` pada seluruh 8 kecamatan) dan topografi (`45/67` desa) Kabupaten Sinjai dari publikasi resmi BPS, serta isi otomatis `village_area` dan `village_topography` saat kosong ketika `Identitas Desa` disimpan.
+
+### Diubah
+- **Nama Tab & Checklist (`ManageProfile`, `ManageSettings`, `CHECKLIST_INSTALASI.md`)**: Ubah tab `Karakteristik & Wilayah` menjadi `Karakteristik Wilayah`, seragamkan `Kontak & Alamat` dan `Surat & TTE`, serta perbarui panduan tab Profil Desa dan catatan opsional `WebMonSinjai` di checklist instalasi.
+
 ## [1.47.12] - 2027-01-02
 
 ### Diubah
