@@ -4,6 +4,17 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.48.0] - 2027-01-02
+
+### Ditambahkan
+- **Berkas Data Tunggal Profil & Spasial (`database/data/village_profiles.json`, `VillageProfileData`)**: Satukan luas wilayah BPS (`67/67` desa), topografi (`45/67` desa), kode pos (`67/67` desa), koordinat titik pusat terverifikasi (`26/67` desa), dan poligon GeoJSON (`67/67` desa) dalam satu berkas JSON kompak (`105 KB`).
+- **Auto-Fill Seeder & Fallback Kecamatan (`SettingSeeder`, `ManageSettings`)**: Isi bawaan profil/spasial lewat `VillageProfileData::defaultsFor()` tanpa menimpa nilai terisi, muat ulang formulir `Pengaturan` setelah nilai baru terisi otomatis, serta tambahkan fallback lokal 8 kecamatan Kabupaten Sinjai saat API `emsifa.com` gagal.
+- **Pimpinan Desa di Telemetri (`TelemetryController`)**: Sertakan field non-breaking `head_official` (`name`, `position` dari `Official` level 1) pada `GET /api/v1/internal/telemetry` untuk sinkronisasi direktori kecamatan.
+
+### Diubah
+- **Pengelolaan Dusun (`DusunForm`, `DusunsTable`)**: Hapus input `geojson` dari formulir admin (dikelola melalui berkas JSON di Git), tetap izinkan admin desa mengelola data dusun, tambahkan validasi `maxLength(120)` serta `integer()->minValue(0)` pada jumlah RT/RW, urutkan nama secara bawaan, dan ringkas kueri status GeoJSON serta jumlah warga.
+- **Checklist Instalasi (`CHECKLIST_INSTALASI.md`)**: Perbarui daftar persiapan dan pengaturan untuk membedakan kolom otomatis (`village_area`, `village_postal_code`, `village_geojson`, serta `45/67` topografi) dari kolom manual.
+
 ## [1.47.13] - 2027-01-02
 
 ### Ditambahkan

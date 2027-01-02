@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Dusuns\Schemas;
 
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
@@ -21,14 +20,17 @@ class DusunForm
                             ->label('Nama Dusun')
                             ->helperText('Tulis nama tanpa kata "Dusun".')
                             ->required()
+                            ->maxLength(120)
                             ->unique(ignoreRecord: true),
                         TextInput::make('head_name')
                             ->label('Nama Kepala Dusun')
-                            ->helperText('Tampil otomatis di daftar dan bagan Aparatur Desa.'),
+                            ->helperText('Tampil otomatis di daftar dan bagan Aparatur Desa.')
+                            ->maxLength(120),
                         TextInput::make('head_phone')
                             ->label('Kontak Dinas Kepala Dusun')
                             ->placeholder('081234567890')
                             ->tel()
+                            ->extraInputAttributes(['inputmode' => 'tel'])
                             ->maxLength(30),
                         Toggle::make('show_public_contacts')
                             ->label('Tampilkan Kontak di Halaman Publik')
@@ -36,12 +38,16 @@ class DusunForm
                             ->default(true),
                         TextInput::make('total_rt')
                             ->label('Jumlah RT')
-                            ->numeric()
+                            ->integer()
+                            ->minValue(0)
+                            ->extraInputAttributes(['inputmode' => 'numeric'])
                             ->default(0)
                             ->required(),
                         TextInput::make('total_rw')
                             ->label('Jumlah RW')
-                            ->numeric()
+                            ->integer()
+                            ->minValue(0)
+                            ->extraInputAttributes(['inputmode' => 'numeric'])
                             ->default(0)
                             ->required(),
                     ])
@@ -66,24 +72,13 @@ class DusunForm
                                     ->label('Kontak Dinas')
                                     ->placeholder('081234567890')
                                     ->tel()
+                                    ->extraInputAttributes(['inputmode' => 'tel'])
                                     ->maxLength(30),
                             ])
-                            ->columns(['default' => 1, 'md' => 3])
+                            ->columns(['default' => 1, 'sm' => 2, 'md' => 3])
                             ->addActionLabel('Tambah Pengurus')
                             ->defaultItems(0)
                             ->collapsible(),
-                    ])
-                    ->columns(1)
-                    ->columnSpanFull(),
-
-                Section::make('Peta Spasial Batas Wilayah')
-                    ->description('Tempel batas wilayah dusun dalam format GeoJSON.')
-                    ->schema([
-                        Textarea::make('geojson')
-                            ->label('Data GeoJSON Poligon')
-                            ->placeholder('{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [...]}}')
-                            ->rows(6)
-                            ->nullable(),
                     ])
                     ->columns(1)
                     ->columnSpanFull(),

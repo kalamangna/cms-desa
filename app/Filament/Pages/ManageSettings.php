@@ -50,6 +50,14 @@ class ManageSettings extends Page implements HasForms
 
     public function mount(): void
     {
+        $this->form->fill($this->loadSettingsForForm());
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function loadSettingsForForm(): array
+    {
         $settings = Setting::pluck('value', 'key')->toArray();
         foreach ($settings as $key => $value) {
             if (is_string($value) && str_starts_with($value, '[') && str_ends_with($value, ']')) {
@@ -59,7 +67,8 @@ class ManageSettings extends Page implements HasForms
                 }
             }
         }
-        $this->form->fill($settings);
+
+        return $settings;
     }
 
     public function form(Schema $schema): Schema
@@ -387,7 +396,10 @@ class ManageSettings extends Page implements HasForms
             Setting::updateOrCreate(['key' => $key], ['value' => $valueToStore]);
         }
 
-        $this->fillDefaultVillageProfile();
+        $filledCount = $this->fillDefaultVillageProfile();
+        if ($filledCount > 0) {
+            $this->form->fill($this->loadSettingsForForm());
+        }
 
         // Clear home page cache
         Cache::forget('home_village_head');
@@ -395,33 +407,30 @@ class ManageSettings extends Page implements HasForms
         Notification::make()
             ->success()
             ->title('Pengaturan tersimpan')
-            ->body('Pengaturan desa diperbarui.')
+            ->body($filledCount > 0
+                ? "Pengaturan desa diperbarui ({$filledCount} data bawaan desa terisi otomatis)."
+                : 'Pengaturan desa diperbarui.')
             ->send();
     }
 
     /**
-     * Isi otomatis luas wilayah dan topografi dari data statis BPS hanya jika masih kosong.
+     * Isi otomatis luas wilayah, topografi, kode pos, dan data spasial dari JSON statis hanya jika masih kosong.
      */
-    private function fillDefaultVillageProfile(): void
+    private function fillDefaultVillageProfile(): int
     {
         $district = Setting::where('key', 'district_name')->value('value');
         $village = Setting::where('key', 'village_name')->value('value');
-        $profile = VillageProfileData::find($district, $village);
+        $filled = 0;
 
-        if ($profile === null) {
-            return;
-        }
-
-        foreach (['village_area' => $profile['area'], 'village_topography' => $profile['topography']] as $key => $value) {
-            if ($value === null) {
-                continue;
-            }
-
+        foreach (VillageProfileData::defaultsFor($district, $village) as $key => $value) {
             $existing = trim((string) Setting::where('key', $key)->value('value'));
             if ($existing === '') {
                 Setting::updateOrCreate(['key' => $key], ['value' => $value]);
+                $filled++;
             }
         }
+
+        return $filled;
     }
 
     /**
@@ -553,7 +562,14 @@ class ManageSettings extends Page implements HasForms
         );
 
         if ($districts === null) {
-            return [];
+            if ($regId !== '7307') {
+                return [];
+            }
+
+            $local = array_keys(VillageProfileData::all());
+            sort($local);
+
+            return array_combine($local, $local) ?: [];
         }
 
         $options = [];

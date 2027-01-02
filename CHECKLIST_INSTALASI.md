@@ -10,10 +10,10 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 - [ ] Pasang SSH key untuk akses deployment otomatis dan catat port, user, host, serta path direktori aplikasi.
 - [ ] Kumpulkan data resmi desa sebelum mengisi panel admin:
   - Nama resmi desa, kecamatan, kabupaten/kota, dan provinsi.
-  - Kode pos 5 digit yang sudah diverifikasi sesuai kecamatan.
-  - Alamat kantor desa (cukup jalan dan dusun) serta titik koordinat desimal `latitude, longitude`.
-  - File GeoJSON batas wilayah desa beserta kode wilayah (`KDEPUM`) dan sumber datanya.
+  - Alamat kantor desa (cukup jalan dan dusun). Titik koordinat `latitude, longitude` disiapkan hanya jika desa belum tercatat di `database/data/village_profiles.json` (saat ini `26/67` desa sudah terisi).
+  - Topografi wilayah hanya jika desa berada di Kecamatan Sinjai Timur atau Sinjai Selatan (`45/67` desa lain sudah terisi otomatis).
   - Daftar dusun (beserta GeoJSON batas dusun jika tersedia).
+  - Kode pos (`67/67`) dan GeoJSON batas wilayah desa (`67/67`) sudah tersedia di `database/data/village_profiles.json` dan terisi otomatis.
   - Email resmi desa, nomor telepon/WhatsApp, dan tautan media sosial yang masih aktif.
   - Kode desa Siskeudes (`SISKEUDES_KD_DESA`, format `XX.YYYY.` dari kode Kemendagri `73.07.XX.YYYY`, contoh `73.07.04.2006` menjadi `04.2006.`).
   - Data Kepala Desa, masa jabatan, dan NIK Kepala Desa yang terdaftar di BSrE (jika fitur TTE diaktifkan).
@@ -168,7 +168,7 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 ### Pengaturan → Kontak & Alamat
 - [ ] Isi `village_email` dan `village_phone`.
 - [ ] Isi `village_address` hanya dengan jalan dan dusun (contoh: `Jalan Merdeka No. 1, Dusun Tengah`). Jangan ulang nama desa, kecamatan, kabupaten, atau kode pos karena template membentuk alamat lengkap otomatis.
-- [ ] Isi `village_postal_code` dengan 5 digit kode pos resmi.
+- [ ] Pastikan `village_postal_code` terisi otomatis (`67/67` desa) setelah menyimpan **Identitas Desa**, lalu periksa kesesuaian 5 digitnya.
 
 ### Pengaturan → Media Sosial dan Tema
 - [ ] Isi hanya akun media sosial yang aktif (`social_facebook`, `social_instagram`, `social_youtube`, `social_tiktok`).
@@ -191,7 +191,7 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 
 ### Profil Desa
 - [ ] Tab **Sejarah & Visi Misi**: isi sejarah (`village_history`), visi (`village_vision`), dan misi (`village_mission`).
-- [ ] Tab **Karakteristik Wilayah**: isi luas wilayah dalam `km²` (`village_area`, koma untuk desimal) dan topografi (`village_topography`).
+- [ ] Tab **Karakteristik Wilayah**: periksa `village_area` (`67/67` otomatis) dan `village_topography` (`45/67` otomatis). Isi `village_topography` secara manual hanya bila masih kosong (desa di Kecamatan Sinjai Timur dan Sinjai Selatan).
 
 ## 6. Data Spasial, Fasilitas Umum, dan Konten Awal
 
@@ -201,9 +201,8 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
   - Kategori: `Pemerintahan`.
   - Koordinat `latitude` dan `longitude` memakai tanda titik (`.`) sebagai desimal (pencarian koordinat `/kontak` memprioritaskan nama yang memuat `kantor desa`).
   - Alamat: cukup jalan dan dusun, selaras dengan `village_address`.
-- [ ] Isi kunci peta dan batas wilayah desa di tabel `settings` (ketiga kunci ini belum tersedia di formulir admin):
-  - `village_latitude` (desimal, titik pusat peta `/peta` dan cadangan pin `/kontak`).
-  - `village_longitude` (desimal).
+- [ ] Pastikan `village_area`, `village_topography`, `village_postal_code`, `village_geojson`, `village_latitude`, dan `village_longitude` sudah terisi otomatis setelah menyimpan **Pengaturan → Identitas Desa** (form memuat ulang otomatis bila ada data baru yang terisi dari `database/data/village_profiles.json`; saat `db:seed` awal, nilai ini baru terisi apabila `district_name` dan `village_name` sudah ada di tabel `settings`):
+  - `village_latitude` & `village_longitude` (desimal; isi manual di tabel `settings` bila desa belum memiliki koordinat di `village_profiles.json`).
   - `village_geojson` (format GeoJSON Feature/FeatureCollection; cantumkan properti `code` dan `source`, misalnya status `Batas Indikatif`).
 - [ ] Uji apakah koordinat `Kantor Desa` berada di dalam poligon `village_geojson`, lalu bersihkan cache dengan `php artisan cache:clear`.
 - [ ] Lengkapi konten awal agar situs tidak tampak kosong saat rilis: layanan surat dan persyaratannya, lembaga desa, fasilitas umum utama, indikator statistik, berita/pengumuman perdana, dan galeri.
