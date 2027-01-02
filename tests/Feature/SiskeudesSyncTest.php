@@ -7,7 +7,6 @@ use App\Filament\Resources\BudgetCategories\BudgetCategoryResource;
 use App\Filament\Resources\BudgetRealizations\BudgetRealizationResource;
 use App\Models\BudgetCategory;
 use App\Models\BudgetRealization;
-use App\Models\Setting;
 use App\Services\SiskeudesService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
@@ -249,15 +248,15 @@ class SiskeudesSyncTest extends TestCase
             ]),
         ]);
 
-        Setting::where('key', 'siskeudes_kd_desa')->delete();
+        config(['services.siskeudes.kd_desa' => null]);
 
         $this->artisan('siskeudes:sync', ['--year' => 2026])
-            ->expectsOutput('Kode desa Siskeudes belum diatur pada pengaturan aplikasi.')
+            ->expectsOutput('Kode desa Siskeudes (SISKEUDES_KD_DESA) belum diatur pada berkas lingkungan.')
             ->assertExitCode(0);
 
         $this->assertDatabaseCount('budget_realizations', 0);
 
-        Setting::updateOrCreate(['key' => 'siskeudes_kd_desa'], ['value' => '01.2003.']);
+        config(['services.siskeudes.kd_desa' => '01.2003.']);
 
         $this->artisan('siskeudes:sync', ['--year' => 2026])
             ->assertExitCode(0);

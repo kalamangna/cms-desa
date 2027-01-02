@@ -4,6 +4,12 @@ Daftar perubahan signifikan pada proyek ini.
 
 ## [Unreleased]
 
+## [1.47.11] - 2027-01-02
+
+### Diubah
+- **Kode Desa Siskeudes (`SiskeudesService`, `SyncSiskeudesCommand`, `SiskeudesSyncTest`)**: Hapus fallback ke `settings.siskeudes_kd_desa` sehingga kode desa dibaca eksklusif dari variabel lingkungan `SISKEUDES_KD_DESA`, dan perbarui pesan peringatan serta pengujian terkait.
+- **Satuan Luas Wilayah (`ManageProfile`, `SettingSeeder`, `home`, `pages/profil`, `CHECKLIST_INSTALASI.md`)**: Tetapkan satuan luas wilayah menjadi `km²`, hapus dropdown `village_area_unit`, tambah validasi angka desimal dan konversi titik ke koma saat simpan, serta perbarui default seeder dan checklist instalasi.
+
 ## [1.47.10] - 2027-01-01
 
 ### Ditambahkan

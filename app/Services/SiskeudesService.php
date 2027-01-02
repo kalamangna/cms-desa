@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Exceptions\SiskeudesException;
 use App\Models\BudgetCategory;
 use App\Models\BudgetRealization;
-use App\Models\Setting;
 use Carbon\Carbon;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\DB;
@@ -40,16 +39,11 @@ class SiskeudesService
     }
 
     /**
-     * Ambil kode desa Siskeudes dari konfigurasi lingkungan, dengan fallback ke tabel settings.
+     * Ambil kode desa Siskeudes dari konfigurasi lingkungan (SISKEUDES_KD_DESA).
      */
     public function resolveKdDesa(): string
     {
-        $configured = trim((string) config('services.siskeudes.kd_desa'));
-        if ($configured !== '') {
-            return $configured;
-        }
-
-        return trim((string) Setting::where('key', 'siskeudes_kd_desa')->value('value'));
+        return trim((string) config('services.siskeudes.kd_desa'));
     }
 
     /**

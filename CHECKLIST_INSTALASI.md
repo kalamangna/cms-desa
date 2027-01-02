@@ -191,7 +191,7 @@ Gunakan daftar periksa ini setiap kali menyiapkan situs desa baru berbasis `cms-
 
 ### Profil Desa
 - [ ] Isi sejarah (`village_history`), visi (`village_vision`), dan misi (`village_mission`).
-- [ ] Isi luas wilayah (`village_area`), satuan (`village_area_unit`), dan topografi (`village_topography`).
+- [ ] Isi luas wilayah dalam `km²` (`village_area`, koma untuk desimal) dan topografi (`village_topography`).
 
 ## 6. Data Spasial, Fasilitas Umum, dan Konten Awal
 

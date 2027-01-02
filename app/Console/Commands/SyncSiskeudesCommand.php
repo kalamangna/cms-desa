@@ -29,7 +29,7 @@ class SyncSiskeudesCommand extends Command
             : $siskeudesService->resolveKdDesa();
 
         if ($kdDesa === '') {
-            $this->warn('Kode desa Siskeudes belum diatur pada pengaturan aplikasi.');
+            $this->warn('Kode desa Siskeudes (SISKEUDES_KD_DESA) belum diatur pada berkas lingkungan.');
 
             return $force ? self::FAILURE : self::SUCCESS;
         }
